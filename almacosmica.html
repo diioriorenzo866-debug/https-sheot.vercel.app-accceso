@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alma Cósmica · Tarot · Astrología · Bienestar</title>
+<meta name="description" content="Carta astral, tiradas de tarot, los 22 arcanos mayores, los signos del zodíaco, el ciclo lunar y rituales de bienestar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1d1424; --ink2:#2a1f35; --ink3:#382a47;
+  --bone:#f3ece0; --mute:#b9abc2; --gold:#d9b470; --rose:#e39a86;
+  --line:rgba(243,236,224,.14);
+  --serif:'Cormorant Garamond', Georgia, serif;
+  --sans:'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--ink);color:var(--bone);font:300 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.05;margin:0}
+p{margin:0}
+.glyph,.gl,.w-pl,.w-sign,.sym{font-variant-emoji:text}
+
+/* Cabecera */
+.top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 5vw;background:var(--ink);border-bottom:1px solid var(--line)}
+.brand{font:600 13px var(--sans);letter-spacing:.24em;text-decoration:none;color:var(--gold)}
+.nav{display:flex;gap:24px}
+.nav a{text-decoration:none;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.nav a:hover{color:var(--bone)}
+
+/* Botones */
+.btn{display:inline-block;padding:15px 26px;border:1px solid var(--gold);color:var(--bone);background:transparent;font:500 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s}
+.btn:hover{background:rgba(217,180,112,.14)}
+.btn-primary{background:var(--gold);color:var(--ink)}
+.btn-primary:hover{background:#e6c383}
+
+/* Portada */
+.hero{min-height:calc(100vh - 66px);display:grid;grid-template-columns:1.05fr 1fr;gap:5vw;align-items:center;padding:8vh 5vw}
+.eyebrow{font:500 12px var(--sans);letter-spacing:.34em;color:var(--gold);margin:0 0 30px}
+.hero h1{font-size:clamp(68px,11.5vw,184px);font-weight:500;letter-spacing:.01em;line-height:.88}
+.lead{font-size:18px;color:var(--mute);max-width:32em;margin:34px 0 42px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-sky svg{display:block;width:100%;max-width:600px;height:auto;margin:0 auto}
+.caption{text-align:center;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-top:14px}
+
+/* Secciones */
+.section{padding:120px 5vw}
+.band{background:var(--ink2)}
+.section > *{max-width:1280px;margin-left:auto;margin-right:auto}
+.section > .intro{margin-left:0}
+.kicker{font:500 11px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+h2{font-size:clamp(44px,5.6vw,80px);margin-bottom:20px}
+.intro{color:var(--mute);max-width:40em;font-size:17px;margin-bottom:56px}
+
+/* Pilares */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pillar{border:1px solid var(--line);padding:44px 36px;background:var(--ink2)}
+.pillar .glyph{font-size:34px;color:var(--gold);margin-bottom:22px;line-height:1}
+.pillar h3{font-size:38px;margin-bottom:14px}
+.pillar p{color:var(--mute)}
+
+/* Formulario de carta */
+.form{display:grid;grid-template-columns:1.3fr 1fr .8fr 1.2fr auto;gap:20px;align-items:end;background:var(--ink);padding:34px;border:1px solid var(--line)}
+label{display:flex;flex-direction:column;gap:9px;font:500 10px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+input,select{font:400 16px var(--sans);letter-spacing:0;text-transform:none;color:var(--bone);background:var(--ink2);border:1px solid rgba(243,236,224,.24);padding:13px 14px;border-radius:0;color-scheme:dark;width:100%;min-width:0}
+input:focus,select:focus{outline:2px solid var(--gold);outline-offset:2px}
+.form .btn{height:52px;white-space:nowrap}
+.form-msg{grid-column:1/-1;color:var(--rose);font-size:14px;min-height:1em}
+.note{grid-column:1/-1;font-size:13px;color:var(--mute)}
+
+/* Resultado de la carta */
+.resultado{margin-top:64px}
+.res-head{margin-bottom:40px}
+.res-head h3{font-size:clamp(44px,5vw,70px);margin-bottom:10px}
+.res-head p{color:var(--mute)}
+.res-top{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:start}
+.res-top > svg,.wheel{width:100%;height:auto;display:block}
+.res-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.big-card{border:1px solid var(--line);padding:24px 20px;background:var(--ink)}
+.big-card .gl{font-size:38px;color:var(--gold);line-height:1}
+.big-card h4{font-size:30px;margin:12px 0 6px}
+.big-card small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);line-height:1.5}
+.aspects-title{font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin:36px 0 14px}
+.aspects{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.aspects li{border:1px solid var(--line);padding:8px 12px;font-size:13px}
+.aspects li.pos{border-color:rgba(143,179,176,.6);color:#a8cbc7}
+.aspects li.neg{border-color:rgba(227,154,134,.6);color:var(--rose)}
+.aspects li.neu{border-color:rgba(217,180,112,.6);color:var(--gold)}
+.aspects small{color:var(--mute);font-size:12px}
+table{width:100%;border-collapse:collapse;margin-top:56px;font-size:15px}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 10px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+td .tg{color:var(--gold);font-size:18px;display:inline-block;width:26px}
+.lectura-carta{display:grid;grid-template-columns:1fr 1fr;gap:30px 48px;margin-top:56px}
+.lectura-carta h4{font-size:28px;margin-bottom:8px}
+.lectura-carta p{color:var(--mute);font-size:15px}
+.disclaimer{margin-top:40px;font-size:13px;color:var(--mute);max-width:52em}
+
+/* Tarot */
+.spreads{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px}
+.spread{text-align:left;background:transparent;border:1px solid var(--line);color:var(--mute);padding:26px;cursor:pointer;font:300 14px/1.5 var(--sans);display:flex;flex-direction:column;gap:8px;transition:border-color .2s,background .2s}
+.spread:hover{border-color:rgba(217,180,112,.6)}
+.spread strong{font:500 28px/1.05 var(--serif);color:var(--bone)}
+.spread.is-on{border-color:var(--gold);background:rgba(217,180,112,.08)}
+.table-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:48px}
+.table-actions .btn[hidden]{display:none}
+.tirada{display:flex;flex-wrap:wrap;gap:28px 22px;justify-content:center;min-height:320px}
+.slot{width:180px;text-align:center}
+.slot-label{font:500 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.tcard{perspective:1100px;width:180px;height:300px;cursor:pointer;background:none;border:0;padding:0;display:block;margin:0 auto}
+.tcard-in{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.tcard.is-open .tcard-in{transform:rotateY(180deg)}
+.face,.back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px 14px}
+.back{background:radial-gradient(circle at 50% 50%,rgba(217,180,112,.22) 0 14%,transparent 15%),repeating-linear-gradient(45deg,rgba(217,180,112,.09) 0 2px,transparent 2px 12px),#33233f;justify-content:center}
+.back span{font-size:34px;color:var(--gold)}
+.face{background:var(--bone);color:var(--ink);transform:rotateY(180deg)}
+.face .rom{font:600 15px var(--serif);letter-spacing:.14em}
+.face .sym{font-size:58px;color:#8a4f3a;line-height:1}
+.face .nm{font:600 23px/1.05 var(--serif)}
+.face .st{font:500 9px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#6b5a6e}
+.face.rev .sym{transform:rotate(180deg)}
+.slot-text{margin-top:18px;font-size:14px;color:var(--mute);min-height:6.5em;text-align:left;line-height:1.55}
+.slot-text strong{display:block;font:500 24px/1.1 var(--serif);color:var(--bone);margin-bottom:4px}
+
+/* Arcanos */
+.arcana-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.arc{background:var(--ink);border:1px solid var(--line);padding:18px 16px;text-align:left;color:var(--bone);cursor:pointer;min-height:182px;display:flex;flex-direction:column;justify-content:space-between;font:inherit;transition:border-color .2s}
+.arc:hover{border-color:var(--gold)}
+.arc .rom{font:500 11px var(--sans);letter-spacing:.2em;color:var(--mute)}
+.arc .gl{font-size:30px;color:var(--gold);line-height:1}
+.arc .nm{font:500 23px/1.05 var(--serif)}
+.modal{position:fixed;inset:0;background:rgba(10,6,14,.8);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal[hidden]{display:none}
+.modal-card{background:var(--ink2);border:1px solid var(--gold);max-width:780px;width:100%;max-height:90vh;overflow:auto;padding:52px 48px;position:relative}
+.modal-close{position:absolute;top:10px;right:16px;background:none;border:0;color:var(--bone);font-size:34px;cursor:pointer;line-height:1}
+.m-rom{font:500 12px var(--sans);letter-spacing:.3em;color:var(--gold)}
+.modal h3{font-size:clamp(44px,6vw,64px);margin:10px 0 0}
+.m-glyph{font-size:28px;color:var(--gold);margin-top:6px}
+.modal-cols{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:30px}
+.modal-cols h4{font:500 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.modal-cols .kw{font:500 26px/1.1 var(--serif);margin-bottom:8px}
+.modal-cols p{color:var(--mute);font-size:15px}
+
+/* Signos */
+.signs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.sign{background:var(--ink);border:1px solid var(--line);padding:28px 26px}
+.sign .gl{font-size:46px;color:var(--gold);line-height:1}
+.sign h3{font-size:38px;margin:14px 0 6px}
+.sign .meta{font:500 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:16px;line-height:1.6}
+.sign .kw{display:block;font:italic 500 21px/1.25 var(--serif);margin-bottom:10px}
+.sign p{color:var(--mute);font-size:15px}
+
+/* Luna */
+.moon-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start}
+.moon-card{display:flex;gap:34px;align-items:center;background:var(--ink);padding:38px;border:1px solid var(--line)}
+.moon-card svg{width:170px;height:170px;flex:none}
+.moon-phase{font:500 46px/1 var(--serif);margin-bottom:12px}
+.moon-card p{color:var(--mute);margin-bottom:6px;font-size:15px}
+.moon-events{list-style:none;padding:0;margin:0}
+.moon-events li{display:flex;justify-content:space-between;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
+.moon-events .ev-name{font:500 26px var(--serif)}
+.moon-events .ev-date{color:var(--gold);font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase}
+
+/* Bienestar */
+.rituals{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.ritual{border-top:2px solid;padding-top:26px}
+.ritual .el{font:500 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.ritual h3{font-size:32px;margin-bottom:12px}
+.ritual p{color:var(--mute);font-size:15px}
+.el-fuego{border-color:#e39a86}
+.el-tierra{border-color:#a9b98a}
+.el-aire{border-color:#cfc4e0}
+.el-agua{border-color:#8fb3b0}
+.breath{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:110px}
+.breath-stage{height:380px;display:flex;align-items:center;justify-content:center;position:relative}
+.breath-circle{width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(217,180,112,.55),rgba(217,180,112,.08) 70%);border:1px solid var(--gold);transform:scale(.7);transition:transform .8s ease-in-out}
+.breath-label{position:absolute;bottom:0;font:500 32px var(--serif);color:var(--gold)}
+.breath h3{font-size:clamp(40px,4.4vw,60px);margin-bottom:16px}
+.breath p{color:var(--mute);margin-bottom:28px;max-width:32em}
+.prompts{list-style:none;padding:0;margin:28px 0 0}
+.prompts li{padding:20px 0;border-bottom:1px solid var(--line);font:500 25px/1.3 var(--serif)}
+
+/* Pie */
+.foot{padding:90px 5vw 56px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
+.foot .q{font:italic 400 38px/1.2 var(--serif);max-width:22em;margin-bottom:18px}
+.foot .tag{font:500 11px var(--sans);letter-spacing:.3em;color:var(--gold)}
+.foot small{display:block;color:var(--mute);font-size:12px;max-width:42em;margin-top:10px}
+
+/* Responsive */
+@media (max-width:1080px){
+  .hero{grid-template-columns:1fr;text-align:left}
+  .hero-sky{max-width:560px;width:100%;margin:0 auto}
+  .pillars{grid-template-columns:1fr}
+  .form{grid-template-columns:1fr 1fr}
+  .form .btn{grid-column:1/-1;width:100%}
+  .res-top{grid-template-columns:1fr}
+  .spreads{grid-template-columns:1fr}
+  .moon-wrap{grid-template-columns:1fr}
+  .rituals{grid-template-columns:1fr 1fr}
+  .breath{grid-template-columns:1fr;gap:40px}
+  .foot{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+  .top{flex-wrap:wrap;padding:14px 5vw}
+  .nav{width:100%;overflow-x:auto;gap:18px;padding-bottom:2px}
+  .nav a{white-space:nowrap}
+}
+@media (max-width:600px){
+  .section{padding:84px 5vw}
+  .form{grid-template-columns:1fr;padding:24px}
+  .res-cards{grid-template-columns:1fr}
+  .lectura-carta{grid-template-columns:1fr}
+  .rituals{grid-template-columns:1fr}
+  .modal-cols{grid-template-columns:1fr;gap:26px}
+  .modal-card{padding:40px 26px}
+  .moon-card{flex-direction:column;text-align:center}
+  .tcard{width:150px;height:250px}
+  .slot{width:150px}
+  .tirada{gap:24px 14px}
+  table{font-size:14px}
+  th,td{padding:12px 6px}
+  .tg{width:22px}
+}
+
+/* Rueda astrológica */
+.w-out{fill:none;stroke:var(--gold);stroke-width:1.5}
+.w-band{fill:var(--ink2);stroke:rgba(217,180,112,.55);stroke-width:1}
+.w-inner{fill:var(--ink);stroke:rgba(243,236,224,.18);stroke-width:1}
+.w-line{stroke:rgba(217,180,112,.5);stroke-width:1}
+.w-cusp{stroke:rgba(243,236,224,.22);stroke-width:1}
+.w-asc{stroke:var(--gold);stroke-width:2.2}
+.w-asp{stroke-width:1.1;opacity:.75}
+.w-asp.pos{stroke:#8fb3b0}
+.w-asp.neg{stroke:var(--rose)}
+.w-asp.neu{stroke:var(--gold)}
+.w-sign{font-size:26px;fill:var(--gold);font-family:var(--sans)}
+.w-pl{font-size:26px;fill:var(--bone);font-family:var(--sans)}
+.w-deg{font-size:12px;fill:var(--mute);font-family:var(--sans)}
+.w-house{font-size:13px;fill:var(--mute);font-family:var(--sans)}
+.w-axis{font:600 15px var(--sans);fill:var(--gold);letter-spacing:.06em}
+.w-pl,.w-sign,.gl,.glyph,.sym,.m-glyph,.tg{font-family:'Apple Symbols','Segoe UI Symbol','Noto Sans Symbols 2','DejaVu Sans',var(--sans),sans-serif}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#inicio">ALMA CÓSMICA</a>
+  <nav class="nav" aria-label="Secciones">
+    <a href="#carta">Carta astral</a>
+    <a href="#tarot">Tarot</a>
+    <a href="#arcanos">Arcanos</a>
+    <a href="#signos">Signos</a>
+    <a href="#luna">Luna</a>
+    <a href="#bienestar">Bienestar</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+  <div class="hero-text">
+    <p class="eyebrow">TAROT · ASTROLOGÍA · BIENESTAR</p>
+    <h1>ALMA<br>CÓSMICA</h1>
+    <p class="lead">Un lugar para leer el cielo y las cartas como espejos. Calculá tu carta natal, tirá tarot con intención y encontrá rituales que acompañen tu ritmo.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#carta">Calcular mi carta</a>
+      <a class="btn" href="#tarot">Tirar cartas</a>
+    </div>
+  </div>
+  <div class="hero-sky">
+    <svg id="skyWheel" viewBox="0 0 660 660" role="img" aria-label="Rueda con el cielo de hoy"></svg>
+    <p class="caption" id="skyCaption"></p>
+  </div>
+</section>
+
+<section class="section" id="sobre">
+  <p class="kicker">Qué es Alma Cósmica</p>
+  <h2>Tres lenguajes para escucharte</h2>
+  <p class="intro">Cada herramienta mira la misma pregunta desde otro ángulo: quién sos, qué te está pasando y qué podés hacer con eso.</p>
+  <div class="pillars">
+    <article class="pillar">
+      <div class="glyph">✦</div>
+      <h3>Tarot</h3>
+      <p>Los 22 arcanos mayores con sus significados en derecha e invertida, y tiradas de una, tres o cinco cartas para cada momento.</p>
+    </article>
+    <article class="pillar">
+      <div class="glyph">☉</div>
+      <h3>Astrología</h3>
+      <p>Carta natal con Sol, Luna, Ascendente, planetas, casas y aspectos, calculada con tu fecha, hora y ciudad de nacimiento.</p>
+    </article>
+    <article class="pillar">
+      <div class="glyph">☽</div>
+      <h3>Bienestar</h3>
+      <p>Fases de la Luna, rituales por elemento, preguntas para escribir y un ejercicio de respiración guiada para bajar revoluciones.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section band" id="carta">
+  <p class="kicker">Astrología</p>
+  <h2>Tu carta astral</h2>
+  <p class="intro">Ingresá tu fecha de nacimiento. Con la hora y la ciudad también calculamos tu Ascendente y tus casas.</p>
+  <form class="form" id="formCarta" novalidate>
+    <label>Nombre (opcional)<input name="nombre" type="text" placeholder="Tu nombre" maxlength="40" autocomplete="given-name"></label>
+    <label>Fecha de nacimiento<input name="fecha" type="date" required></label>
+    <label>Hora<input name="hora" type="time" value="12:00"></label>
+    <label>Ciudad<select name="ciudad" id="ciudad"></select></label>
+    <button class="btn btn-primary" type="submit">Calcular mi carta</button>
+    <p class="form-msg" id="formMsg" role="alert"></p>
+    <p class="note">Si no sabés la hora exacta, dejá 12:00: el Ascendente y las casas serán orientativos.</p>
+  </form>
+  <div class="resultado" id="resultado" hidden></div>
+</section>
+
+<section class="section" id="tarot">
+  <p class="kicker">Tarot</p>
+  <h2>Tiradas de tarot</h2>
+  <p class="intro">Elegí una tirada, pensá en tu pregunta y tocá cada carta para revelarla. Algunas aparecen invertidas: también tienen mensaje.</p>
+  <div class="spreads" role="group" aria-label="Tipo de tirada">
+    <button class="spread is-on" data-spread="dia" type="button"><strong>Carta del día</strong><span>Una carta para tu energía de hoy.</span></button>
+    <button class="spread" data-spread="pasado" type="button"><strong>Pasado · presente · futuro</strong><span>Tres cartas para leer un proceso.</span></button>
+    <button class="spread" data-spread="cruz" type="button"><strong>Cruz de cinco</strong><span>Situación, desafío, consejo, influencia y resultado.</span></button>
+  </div>
+  <div class="table-actions">
+    <button class="btn btn-primary" id="barajar" type="button">Barajar y tirar</button>
+    <button class="btn" id="revelarTodas" type="button" hidden>Revelar todas</button>
+  </div>
+  <div class="tirada" id="tirada" aria-live="polite"></div>
+</section>
+
+<section class="section band" id="arcanos">
+  <p class="kicker">Arcanos mayores</p>
+  <h2>Los 22 arcanos</h2>
+  <p class="intro">Tocá una carta para ver su significado en posición derecha e invertida.</p>
+  <div class="arcana-grid" id="grid"></div>
+</section>
+
+<section class="section" id="signos">
+  <p class="kicker">Astrología</p>
+  <h2>Los 12 signos</h2>
+  <p class="intro">Cada signo tiene un elemento, una cualidad y un planeta regente que lo colorea.</p>
+  <div class="signs" id="signosGrid"></div>
+</section>
+
+<section class="section band" id="luna">
+  <p class="kicker">Bienestar · ciclo lunar</p>
+  <h2>La Luna de hoy</h2>
+  <p class="intro">Las fases marcan ritmos: la luna nueva para sembrar, la llena para cerrar y soltar.</p>
+  <div class="moon-wrap">
+    <div class="moon-card">
+      <div id="moonSvg"></div>
+      <div>
+        <p class="moon-phase" id="moonName"></p>
+        <p id="moonIllum"></p>
+        <p id="moonSign"></p>
+      </div>
+    </div>
+    <ul class="moon-events" id="moonEvents"></ul>
+  </div>
+</section>
+
+<section class="section" id="bienestar">
+  <p class="kicker">Bienestar</p>
+  <h2>Rituales para tu ritmo</h2>
+  <p class="intro">Pequeños gestos que llevan la astrología y el tarot a lo cotidiano. Elegí el que coincida con tu energía de hoy.</p>
+  <div class="rituals" id="rituales"></div>
+
+  <div class="breath">
+    <div class="breath-stage">
+      <div class="breath-circle" id="breathCircle"></div>
+      <span class="breath-label" id="breathLabel">Listo cuando quieras</span>
+    </div>
+    <div>
+      <p class="kicker">Ejercicio guiado</p>
+      <h3>Respiración 4 · 7 · 8</h3>
+      <p>Inhalá por la nariz contando cuatro, retené siete y exhalá despacio contando ocho. Tres o cuatro vueltas bastan para notar la diferencia.</p>
+      <button class="btn btn-primary" id="breathBtn" type="button">Empezar</button>
+      <h3 style="margin-top:56px;font-size:clamp(34px,3.6vw,48px)">Preguntas para escribir</h3>
+      <ul class="prompts" id="prompts"></ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div>
+    <p class="q">Las cartas no dicen lo que vas a hacer. Ayudan a escuchar lo que ya sabés.</p>
+    <p class="tag">ALMA CÓSMICA · TAROT · ASTROLOGÍA · BIENESTAR</p>
+  </div>
+  <small>Contenido con fines reflexivos y de entretenimiento. No reemplaza consejo médico, psicológico, legal ni financiero. Los cálculos astronómicos son aproximados.</small>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" type="button" aria-label="Cerrar">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+/* ===== Datos: signos, planetas, casas, aspectos, ciudades, arcanos, rituales ===== */
+const SIGNS = [
+  { n: "Aries", g: "♈", el: "Fuego", mod: "Cardinal", ruler: "Marte", kw: "valiente, directo e impulsivo", txt: "Enciende el camino con coraje: te gusta empezar, competir y abrir puertas antes que nadie." },
+  { n: "Tauro", g: "♉", el: "Tierra", mod: "Fijo", ruler: "Venus", kw: "estable, sensual y tenaz", txt: "Busca seguridad y placer en lo concreto. Cuando algo te importa, lo cuidás para siempre." },
+  { n: "Géminis", g: "♊", el: "Aire", mod: "Mutable", ruler: "Mercurio", kw: "curioso, ágil y comunicativo", txt: "Piensa en voz alta y se nutre de conversaciones, lecturas y cambios de perspectiva." },
+  { n: "Cáncer", g: "♋", el: "Agua", mod: "Cardinal", ruler: "Luna", kw: "sensible, protector y leal", txt: "Su hogar es su refugio: siente profundo y cuida a los suyos con memoria y ternura." },
+  { n: "Leo", g: "♌", el: "Fuego", mod: "Fijo", ruler: "Sol", kw: "generoso, expresivo y cálido", txt: "Brilla cuando da lo mejor de sí y necesita sentirse visto, reconocido y celebrado." },
+  { n: "Virgo", g: "♍", el: "Tierra", mod: "Mutable", ruler: "Mercurio", kw: "analítico, práctico y dedicado", txt: "Perfecciona lo que toca. Encuentra belleza en el detalle y en los procesos bien hechos." },
+  { n: "Libra", g: "♎", el: "Aire", mod: "Cardinal", ruler: "Venus", kw: "armonioso, justo y diplomático", txt: "Busca equilibrio en los vínculos y en la estética. Pesa cada decisión con cuidado." },
+  { n: "Escorpio", g: "♏", el: "Agua", mod: "Fijo", ruler: "Plutón / Marte", kw: "intenso, profundo y magnético", txt: "Va hasta el fondo de las cosas. Su poder está en la transformación y la honestidad emocional." },
+  { n: "Sagitario", g: "♐", el: "Fuego", mod: "Mutable", ruler: "Júpiter", kw: "libre, optimista y aventurero", txt: "Busca sentido y horizontes amplios. Aprende viajando, preguntando y creyendo en lo posible." },
+  { n: "Capricornio", g: "♑", el: "Tierra", mod: "Cardinal", ruler: "Saturno", kw: "ambicioso, disciplinado y responsable", txt: "Construye paso a paso y con paciencia. Su madurez llega con los años y sus logros duran." },
+  { n: "Acuario", g: "♒", el: "Aire", mod: "Fijo", ruler: "Saturno / Urano", kw: "independiente, original y humanitario", txt: "Piensa en colectivo y se mueve por ideas nuevas. Necesita libertad para ser auténtico." },
+  { n: "Piscis", g: "♓", el: "Agua", mod: "Mutable", ruler: "Júpiter / Neptuno", kw: "empático, soñador e intuitivo", txt: "Siente lo que otros callan y une mundos. Su arte y su compasión nacen de la intuición." }
+];
+
+const PLANETS = [
+  { k: "sun", n: "Sol", g: "☉", m: "identidad y vitalidad", frase: "Tu identidad brilla con un estilo " },
+  { k: "moon", n: "Luna", g: "☽", m: "emociones y necesidades íntimas", frase: "Tus emociones tienen un tono " },
+  { k: "mercury", n: "Mercurio", g: "☿", m: "mente, palabra y aprendizaje", frase: "Pensás y te comunicás con un estilo " },
+  { k: "venus", n: "Venus", g: "♀", m: "afectos, placer y valores", frase: "Amás, disfrutás y valorás con un estilo " },
+  { k: "mars", n: "Marte", g: "♂", m: "acción, deseo y energía", frase: "Actuás y deseás con un estilo " },
+  { k: "jupiter", n: "Júpiter", g: "♃", m: "expansión, fe y oportunidades", frase: "Crecés y buscás sentido con un estilo " },
+  { k: "saturn", n: "Saturno", g: "♄", m: "límites, disciplina y tiempo", frase: "Ponés límites y asumís responsabilidades con un estilo " }
+];
+
+const HOUSES = [
+  "Identidad y presencia",
+  "Recursos y valores",
+  "Comunicación y entorno cercano",
+  "Hogar, familia y raíces",
+  "Creatividad, romance y placer",
+  "Salud, trabajo diario y rutinas",
+  "Vínculos y pareja",
+  "Transformación e intimidad",
+  "Viajes, estudio y sentido",
+  "Carrera y reconocimiento",
+  "Amistades y proyectos",
+  "Inconsciente, retiro y sanación"
+];
+
+const ASPECTS = [
+  { n: "Conjunción", ang: 0, orb: 7, k: "neu" },
+  { n: "Sextil", ang: 60, orb: 4, k: "pos" },
+  { n: "Cuadratura", ang: 90, orb: 6, k: "neg" },
+  { n: "Trígono", ang: 120, orb: 6, k: "pos" },
+  { n: "Oposición", ang: 180, orb: 7, k: "neg" }
+];
+
+const CITIES = [
+  { n: "Buenos Aires", lat: -34.6037, lon: -58.3816, tz: -3 },
+  { n: "Córdoba", lat: -31.4201, lon: -64.1888, tz: -3 },
+  { n: "Rosario", lat: -32.9442, lon: -60.6505, tz: -3 },
+  { n: "Mendoza", lat: -32.8895, lon: -68.8458, tz: -3 },
+  { n: "Tucumán", lat: -26.8083, lon: -65.2176, tz: -3 },
+  { n: "Salta", lat: -24.7821, lon: -65.4232, tz: -3 },
+  { n: "Neuquén", lat: -38.9516, lon: -68.0591, tz: -3 },
+  { n: "Bariloche", lat: -41.1335, lon: -71.3103, tz: -3 },
+  { n: "Mar del Plata", lat: -38.0055, lon: -57.5426, tz: -3 },
+  { n: "Ushuaia", lat: -54.8019, lon: -68.3030, tz: -3 },
+  { n: "Montevideo", lat: -34.9011, lon: -56.1645, tz: -3 },
+  { n: "Santiago de Chile", lat: -33.4489, lon: -70.6693, tz: -4 },
+  { n: "Lima", lat: -12.0464, lon: -77.0428, tz: -5 },
+  { n: "Bogotá", lat: 4.7110, lon: -74.0721, tz: -5 },
+  { n: "Ciudad de México", lat: 19.4326, lon: -99.1332, tz: -6 },
+  { n: "Madrid", lat: 40.4168, lon: -3.7038, tz: 1 }
+];
+
+/* Los 22 arcanos mayores: [palabra clave, significado] en derecha (up) e invertida (rev) */
+const ARCANA = [
+  { r: "0", n: "El Loco", g: "♅", up: ["Nuevos comienzos", "Un salto de fe hacia algo nuevo. Confiá en el camino aunque todavía no lo veas completo."], rev: ["Imprudencia, miedo a empezar", "Postergás un paso necesario o saltás sin mirar dónde pisás."] },
+  { r: "I", n: "El Mago", g: "☿", up: ["Poder personal, acción", "Tenés las herramientas que necesitás. Usalas con intención y foco."], rev: ["Dispersión, manipulación", "Talento sin dirección o ideas que nunca llegan a concretarse."] },
+  { r: "II", n: "La Sacerdotisa", g: "☽", up: ["Intuición, misterio", "La respuesta está dentro tuyo. Escuchá lo que no se dice en voz alta."], rev: ["Secretos, desconexión", "Ignorás tu intuición o te cerrás a lo que estás sintiendo."] },
+  { r: "III", n: "La Emperatriz", g: "♀", up: ["Abundancia, creatividad", "Momento fértil para crear, nutrir y disfrutar de lo que ya tenés."], rev: ["Bloqueo creativo, dependencia", "Descuidás tu bienestar o das más de lo que podés sostener."] },
+  { r: "IV", n: "El Emperador", g: "♈", up: ["Estructura, autoridad", "Ordená tu vida con firmeza, límites claros y responsabilidad."], rev: ["Rigidez, control excesivo", "Te aferrás a tener el control o te cuesta confiar en otros."] },
+  { r: "V", n: "El Hierofante", g: "♉", up: ["Tradición, guía", "Buscá maestros o sistemas que den sentido. Los valores compartidos sostienen."], rev: ["Rebeldía, romper el molde", "Necesitás tu propia verdad más que las reglas que heredaste."] },
+  { r: "VI", n: "Los Enamorados", g: "♊", up: ["Vínculos, elección", "Una decisión del corazón alineada con tus valores. Elegí con honestidad."], rev: ["Desarmonía, dudas", "Conflicto entre lo que deseás y lo que creés. Revisá qué te alinea de verdad."] },
+  { r: "VII", n: "El Carro", g: "♋", up: ["Voluntad, avance", "Dirección clara y determinación. Es momento de avanzar con decisión."], rev: ["Falta de rumbo", "Tirás para lados opuestos. Elegí un solo camino y sostenelo."] },
+  { r: "VIII", n: "La Fuerza", g: "♌", up: ["Coraje, dominio interior", "La fuerza suave que domestica el miedo con paciencia y calma."], rev: ["Inseguridad, impulsos", "Dudás de tu fuerza. Volvé a la paciencia y al cuerpo."] },
+  { r: "IX", n: "El Ermitaño", g: "♍", up: ["Introspección, búsqueda", "Un tiempo de pausa para encontrar tu propia luz en la oscuridad."], rev: ["Aislamiento, retraimiento", "Te encerrás demasiado. Pedí compañía antes de que pese."] },
+  { r: "X", n: "La Rueda de la Fortuna", g: "♃", up: ["Ciclos, cambio", "El viento cambia a tu favor. Aprovechá la oportunidad que aparece."], rev: ["Mala racha, resistencia", "Un ciclo difícil. Soltá lo que ya no gira con vos."] },
+  { r: "XI", n: "La Justicia", g: "♎", up: ["Equilibrio, verdad", "Decisiones justas y responsabilidad por tus actos. Mirá con honestidad."], rev: ["Injusticia, evasión", "Evitás asumir consecuencias. Revisá qué parte te toca."] },
+  { r: "XII", n: "El Colgado", g: "♆", up: ["Pausa, nueva mirada", "Mirá la situación desde otro ángulo, sin apuro, y entregate al proceso."], rev: ["Estancamiento, resistencia", "Sufrís sin necesidad. Soltá la urgencia de controlarlo todo."] },
+  { r: "XIII", n: "La Muerte", g: "♏", up: ["Transformación, cierre", "Algo termina para dejar lugar a algo nuevo. El cambio ya empezó."], rev: ["Aferrarse, miedo al cambio", "Resistís un cierre necesario. Dejarlo ir también es una forma de cuidarte."] },
+  { r: "XIV", n: "La Templanza", g: "♐", up: ["Armonía, moderación", "Equilibrio entre extremos y fluidez en el proceso. Todo a su tiempo."], rev: ["Desequilibrio, excesos", "Volvé al centro. Moderá lo que hacés en exceso."] },
+  { r: "XV", n: "El Diablo", g: "♑", up: ["Apego, tentación", "Mirá de cerca lo que te ata o genera dependencia. Reconocerlo es el primer paso."], rev: ["Liberación, romper cadenas", "Empezás a soltar lo que te limitaba. La libertad se siente liviana."] },
+  { r: "XVI", n: "La Torre", g: "♂", up: ["Ruptura, revelación", "Un cambio brusco que destapa lo que estaba falso. Duele, pero libera."], rev: ["Crisis postergada", "El cambio se resiste. Reconstruí sobre bases firmes, paso a paso."] },
+  { r: "XVII", n: "La Estrella", g: "♒", up: ["Esperanza, sanación", "Calma y fe después de la tormenta. Todo empieza a reordenarse."], rev: ["Desánimo, falta de fe", "Recuperá la confianza con pequeños gestos de esperanza."] },
+  { r: "XVIII", n: "La Luna", g: "♓", up: ["Ilusión, miedo", "Las cosas no son lo que parecen. Avanzá con cuidado y sin apuro."], rev: ["Confusión que se disipa", "Empezás a ver claro lo que te inquietaba."] },
+  { r: "XIX", n: "El Sol", g: "☉", up: ["Alegría, vitalidad", "Claridad, calidez y celebración de lo logrado. Permitite disfrutar."], rev: ["Optimismo apagado", "Un brillo contenido. Volvé a lo que te da alegría sin culpa."] },
+  { r: "XX", n: "El Juicio", g: "♇", up: ["Renacimiento, llamado", "Un llamado a despertar y cerrar un capítulo con honestidad."], rev: ["Duda, autocrítica", "Te juzgás de más. Perdonate y seguí."] },
+  { r: "XXI", n: "El Mundo", g: "♄", up: ["Plenitud, cierre de ciclo", "Un ciclo completo y la sensación de integración. Celebralo."], rev: ["Cierre incompleto", "Te falta un último paso para completar el ciclo."] }
+];
+
+const RITUALES = [
+  { el: "Fuego", cls: "el-fuego", t: "Encendé una intención", txt: "Escribí tres intenciones para la semana y leelas en voz alta junto a una vela roja o naranja." },
+  { el: "Tierra", cls: "el-tierra", t: "Volvé al cuerpo", txt: "Caminá descalza diez minutos sobre pasto o tierra. Anotá qué te dio calma y repetilo cuando lo necesites." },
+  { el: "Aire", cls: "el-aire", t: "Ordená la mente", txt: "Despejá un cajón o tu escritorio y escribí una idea nueva que quieras explorar, sin juzgarla." },
+  { el: "Agua", cls: "el-agua", t: "Soltá lo que pesa", txt: "Dedicá un baño tibio o una ducha lenta a dejar ir lo que cargás, acompañando cada exhalación." }
+];
+
+const PREGUNTAS = [
+  "¿Qué parte de mí está pidiendo atención hoy?",
+  "¿Qué decisión estoy postergando y qué miedo la sostiene?",
+  "Si mi intuición pudiera decir una sola frase, ¿cuál sería?",
+  "¿Qué quiero soltar antes de que termine este ciclo lunar?"
+];
+
+const MOON_NAMES = ["Luna nueva", "Luna creciente", "Cuarto creciente", "Gibosa creciente", "Luna llena", "Gibosa menguante", "Cuarto menguante", "Luna menguante"];
+
+/* ===== Cálculo astronómico de orientación (órbitas medias, precisión de unos pocos grados).
+   Planetas: Schlyter (versión simplificada). Casas: iguales desde el Ascendente. ===== */
+const RAD = Math.PI / 180;
+const DEG = 180 / Math.PI;
+const norm = x => ((x % 360) + 360) % 360;
+
+function dayNumber(ms) {
+  const t = new Date(ms);
+  const y = t.getUTCFullYear(), m = t.getUTCMonth() + 1, D = t.getUTCDate();
+  const ut = t.getUTCHours() + t.getUTCMinutes() / 60 + t.getUTCSeconds() / 3600;
+  return 367 * y - Math.floor(7 * (y + Math.floor((m + 9) / 12)) / 4) + Math.floor(275 * m / 9) + D - 730530 + ut / 24;
+}
+
+function elems(name, d) {
+  switch (name) {
+    case "sun": return { N: 0, i: 0, w: 282.9404 + 4.70935e-5 * d, a: 1, e: 0.016709 - 1.151e-9 * d, M: 356.0470 + 0.9856002585 * d };
+    case "moon": return { N: 125.1228 - 0.0529538083 * d, i: 5.1454, w: 318.0634 + 0.1643573223 * d, a: 60.2666, e: 0.0549, M: 115.3654 + 13.0649929509 * d };
+    case "mercury": return { N: 48.3313 + 3.24587e-5 * d, i: 7.0047, w: 29.1241 + 1.01444e-5 * d, a: 0.387098, e: 0.205635 + 5.59e-10 * d, M: 168.6562 + 4.0923344368 * d };
+    case "venus": return { N: 76.6799 + 2.46590e-5 * d, i: 3.3946, w: 54.8910 + 1.38374e-5 * d, a: 0.723330, e: 0.006773 - 1.302e-9 * d, M: 48.0052 + 1.6021302244 * d };
+    case "mars": return { N: 49.5574 + 2.11081e-5 * d, i: 1.8497, w: 286.5016 + 2.92961e-5 * d, a: 1.523688, e: 0.093405 + 2.516e-9 * d, M: 18.6021 + 0.5240207766 * d };
+    case "jupiter": return { N: 100.4542 + 2.76854e-5 * d, i: 1.3030, w: 273.8777 + 1.64505e-5 * d, a: 5.20256, e: 0.048498 + 4.469e-9 * d, M: 19.8950 + 0.0830853001 * d };
+    case "saturn": return { N: 113.6634 + 2.38980e-5 * d, i: 2.4886, w: 339.3939 + 2.97661e-5 * d, a: 9.55475, e: 0.055546 - 9.499e-9 * d, M: 316.9670 + 0.0334442282 * d };
+  }
+}
+
+function kepler(q) {
+  const M = norm(q.M) * RAD;
+  let E = M + q.e * Math.sin(M) * (1 + q.e * Math.cos(M));
+  for (let k = 0; k < 5; k++) E -= (E - q.e * Math.sin(E) - M) / (1 - q.e * Math.cos(E));
+  const xv = q.a * (Math.cos(E) - q.e), yv = q.a * Math.sqrt(1 - q.e * q.e) * Math.sin(E);
+  return { r: Math.hypot(xv, yv), v: Math.atan2(yv, xv) };
+}
+
+function sunGeo(d) {
+  const q = elems("sun", d), k = kepler(q);
+  const vw = k.v + q.w * RAD;
+  return { x: k.r * Math.cos(vw), y: k.r * Math.sin(vw), lon: norm(vw * DEG), M: norm(q.M) };
+}
+
+function planetLon(name, d, sun) {
+  const q = elems(name, d), k = kepler(q);
+  const vw = k.v + q.w * RAD, N = q.N * RAD, i = q.i * RAD;
+  const xh = k.r * (Math.cos(N) * Math.cos(vw) - Math.sin(N) * Math.sin(vw) * Math.cos(i));
+  const yh = k.r * (Math.sin(N) * Math.cos(vw) + Math.cos(N) * Math.sin(vw) * Math.cos(i));
+  return norm(Math.atan2(yh + sun.y, xh + sun.x) * DEG);
+}
+
+function moonLon(d, sun) {
+  const q = elems("moon", d);
+  const Mm = norm(q.M), Lm = norm(q.N + q.w + Mm), Ms = sun.M;
+  const D2 = 2 * norm(Lm - sun.lon), F2 = 2 * norm(Lm - q.N);
+  const S = x => Math.sin(x * RAD);
+  const lon = Lm + 6.289 * S(Mm) + 1.274 * S(D2 - Mm) + 0.658 * S(D2) + 0.214 * S(2 * Mm)
+    - 0.186 * S(Ms) - 0.114 * S(F2) - 0.059 * S(D2 - 2 * Mm) - 0.057 * S(D2 - Mm - Ms)
+    + 0.053 * S(D2 + Mm) + 0.046 * S(D2 - Ms);
+  return norm(lon);
+}
+
+function phaseD(d) {
+  const s = sunGeo(d);
+  return norm(moonLon(d, s) - s.lon);
+}
+
+function aspectsOf(bodies) {
+  const out = [];
+  for (let i = 0; i < bodies.length; i++) for (let j = i + 1; j < bodies.length; j++) {
+    let diff = Math.abs(norm(bodies[i].lon - bodies[j].lon));
+    if (diff > 180) diff = 360 - diff;
+    for (const a of ASPECTS) {
+      const orb = Math.abs(diff - a.ang);
+      if (orb <= a.orb) out.push({ a: i, b: j, name: a.n, k: a.k, orb });
+    }
+  }
+  return out.sort((p, q) => p.orb - q.orb);
+}
+
+/* Carta natal para un instante (ms UTC) y un lugar (lat, lon este positivo) */
+function natal(ms, lat, lon) {
+  const d = dayNumber(ms);
+  const sun = sunGeo(d);
+  const lons = { sun: sun.lon, moon: moonLon(d, sun) };
+  ["mercury", "venus", "mars", "jupiter", "saturn"].forEach(p => lons[p] = planetLon(p, d, sun));
+  const dJ = d - 1.5;
+  const ramc = norm(15 * (18.697374558 + 24.06570982441908 * dJ) + lon);
+  const R = ramc * RAD, eps = (23.4393 - 3.56e-7 * d) * RAD, F = lat * RAD;
+  const asc = norm(Math.atan2(Math.cos(R), -(Math.sin(R) * Math.cos(eps) + Math.tan(F) * Math.sin(eps))) * DEG);
+  const mc = norm(Math.atan2(Math.sin(R), Math.cos(R) * Math.cos(eps)) * DEG);
+  const bodies = PLANETS.map(p => ({ ...p, lon: lons[p.k] }));
+  return { ms, d, asc, mc, bodies, aspects: aspectsOf(bodies), phase: phaseD(d) };
+}
+
+/* Próximas fases principales desde un instante */
+function nextPhases(ms0, days) {
+  const names = ["Luna nueva", "Cuarto creciente", "Luna llena", "Cuarto menguante"];
+  const out = [];
+  let prev = Math.floor(phaseD(dayNumber(ms0)) / 90);
+  for (let t = ms0; t < ms0 + days * 864e5; t += 6 * 36e5) {
+    const q = Math.floor(phaseD(dayNumber(t)) / 90);
+    if (q !== prev) { out.push({ ms: t, name: names[q] }); prev = q; }
+  }
+  return out;
+}
+
+/* ===== Interfaz ===== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const RAD_ = Math.PI / 180;
+const ROMAN = ["0", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI"];
+const signAt = lon => SIGNS[Math.floor(norm(lon) / 30)];
+const degIn = lon => { const v = norm(lon) % 30, d = Math.floor(v), m = Math.floor((v - d) * 60); return `${d}° ${String(m).padStart(2, "0")}′`; };
+const houseOf = (lon, asc) => Math.floor(norm(lon - asc) / 30) + 1;
+const fmtDate = (ms, opts) => new Date(ms).toLocaleDateString("es-AR", { timeZone: "America/Argentina/Buenos_Aires", ...opts });
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ---------- Rueda astrológica (SVG) ---------- */
+function wheelSVG(c) {
+  const C = 330;
+  const P = (lon, r) => { const t = (lon - c.asc + 180) * RAD_; return [(C + r * Math.cos(t)).toFixed(1), (C - r * Math.sin(t)).toFixed(1)]; };
+  const ln = (l1, r1, l2, r2, cls) => { const [x1, y1] = P(l1, r1), [x2, y2] = P(l2, r2); return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cls}"/>`; };
+  const tx = (lon, r, text, cls) => { const [x, y] = P(lon, r); return `<text x="${x}" y="${y}" class="${cls}" text-anchor="middle" dominant-baseline="central">${text}</text>`; };
+  let s = `<circle cx="${C}" cy="${C}" r="300" class="w-out"/><circle cx="${C}" cy="${C}" r="255" class="w-band"/><circle cx="${C}" cy="${C}" r="150" class="w-inner"/>`;
+  for (let k = 0; k < 12; k++) {
+    s += ln(k * 30, 255, k * 30, 300, "w-line");
+    s += tx(k * 30 + 15, 277, SIGNS[k].g + "\uFE0E", "w-sign");
+  }
+  for (let i = 0; i < 12; i++) {
+    const lon = c.asc + 30 * i;
+    s += ln(lon, 150, lon, 255, i === 0 ? "w-asc" : "w-cusp");
+    s += tx(lon + 15, 132, i + 1, "w-house");
+  }
+  c.aspects.forEach(a => {
+    const A = c.bodies[a.a], B = c.bodies[a.b];
+    s += ln(A.lon, 118, B.lon, 118, `w-asp ${a.k}`);
+  });
+  const order = c.bodies.map((b, i) => i).sort((p, q) => norm(c.bodies[p].lon) - norm(c.bodies[q].lon));
+  let prev = -99, lvl = 0;
+  order.forEach(i => {
+    const b = c.bodies[i];
+    lvl = (norm(b.lon) - prev < 9) ? 1 - lvl : 0;
+    prev = norm(b.lon);
+    const rg = lvl ? 238 : 222, rd = lvl ? 214 : 199;
+    s += tx(b.lon, rg, b.g + "\uFE0E", "w-pl");
+    s += tx(b.lon, rd, Math.floor(norm(b.lon) % 30) + "°", "w-deg");
+  });
+  s += tx(c.asc, 318, "AC", "w-axis");
+  s += tx(c.mc, 318, "MC", "w-axis");
+  return `<svg viewBox="0 0 660 660" role="img" aria-label="Rueda astrológica">${s}</svg>`;
+}
+
+/* ---------- Cielo de hoy (hero) ---------- */
+function renderSky() {
+  const now = Date.now();
+  const c = natal(now, -34.6037, -58.3816);
+  $("#skyWheel").outerHTML = wheelSVG(c).replace("<svg", '<svg id="skyWheel"');
+  $("#skyCaption").textContent = `Cielo de hoy · Buenos Aires · ${fmtDate(now, { day: "numeric", month: "long", year: "numeric" })}`;
+  return c;
+}
+
+/* ---------- Fase lunar ---------- */
+function moonSVG(D) {
+  const r = 80, c = 90;
+  const w = D > 180 ? 360 - D : D;
+  const rx = r * Math.abs(Math.cos(w * RAD_));
+  const sweep = w < 90 ? 0 : 1;
+  const path = `M ${c} ${c - r} A ${r} ${r} 0 0 1 ${c} ${c + r} A ${rx.toFixed(2)} ${r} 0 0 ${sweep} ${c} ${c - r} Z`;
+  const flip = D > 180 ? ` transform="translate(180 0) scale(-1 1)"` : "";
+  return `<svg viewBox="0 0 180 180" role="img" aria-label="Fase de la Luna"><circle cx="${c}" cy="${c}" r="${r}" fill="#2e2238" stroke="#d9b470" stroke-width="1"/><path d="${path}" fill="#f3ece0"${flip}/></svg>`;
+}
+
+function renderMoon(sky) {
+  const now = Date.now();
+  const D = sky.phase;
+  const name = MOON_NAMES[Math.floor((D + 22.5) / 45) % 8];
+  const illum = Math.round((1 - Math.cos(D * RAD_)) / 2 * 100);
+  const moonLon = sky.bodies[1].lon;
+  $("#moonSvg").innerHTML = moonSVG(D);
+  $("#moonName").textContent = name;
+  $("#moonIllum").textContent = `Iluminación: ${illum}%`;
+  $("#moonSign").textContent = `Luna en ${signAt(moonLon).n} · ${signAt(moonLon).kw}`;
+  const ev = nextPhases(now, 45).slice(0, 6);
+  $("#moonEvents").innerHTML = ev.map(e => `<li><span class="ev-name">${esc(e.name)}</span><span class="ev-date">${fmtDate(e.ms, { day: "numeric", month: "long" })}</span></li>`).join("");
+}
+
+/* ---------- Carta natal ---------- */
+function setupForm() {
+  $("#ciudad").innerHTML = CITIES.map((c, i) => `<option value="${i}"${i === 0 ? " selected" : ""}>${esc(c.n)}</option>`).join("");
+  $("#formCarta").addEventListener("submit", e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const fecha = f.get("fecha");
+    const msg = $("#formMsg");
+    if (!fecha) { msg.textContent = "Ingresá tu fecha de nacimiento para calcular la carta."; return; }
+    msg.textContent = "";
+    const [y, m, d] = fecha.split("-").map(Number);
+    const [hh, mi] = String(f.get("hora") || "12:00").split(":").map(Number);
+    const city = CITIES[Number(f.get("ciudad"))];
+    const ms = Date.UTC(y, m - 1, d, hh, mi) - city.tz * 3600000;
+    const c = natal(ms, city.lat, city.lon);
+    renderNatal(c, String(f.get("nombre") || "").trim(), ms, city.n);
+  });
+}
+
+function renderNatal(c, nombre, ms, cityName) {
+  const sunS = signAt(c.bodies[0].lon), moonS = signAt(c.bodies[1].lon), ascS = signAt(c.asc);
+  const fechaTxt = fmtDate(ms, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  const bodyName = i => c.bodies[i].g + " " + c.bodies[i].n;
+
+  const rows = c.bodies.map(b => {
+    const s = signAt(b.lon), h = houseOf(b.lon, c.asc);
+    return `<tr><td><span class="tg">${b.g}\uFE0E</span>${b.n}</td><td>${s.g} ${s.n} ${degIn(b.lon)}</td><td>${h} · ${HOUSES[h - 1]}</td></tr>`;
+  }).join("") + `<tr><td><span class="tg">AC</span>Ascendente</td><td>${ascS.g} ${ascS.n} ${degIn(c.asc)}</td><td>1 · ${HOUSES[0]}</td></tr>`;
+
+  const asp = c.aspects.slice(0, 14).map(a => `<li class="${a.k}">${esc(bodyName(a.a))} · ${esc(a.name.toLowerCase())} · ${esc(bodyName(a.b))} <small>orbe ${a.orb.toFixed(1)}°</small></li>`).join("")
+    || `<li class="neu">Sin aspectos estrechos entre los planetas</li>`;
+
+  const lect = [
+    { t: `Sol en ${sunS.n}`, p: `${PLANETS[0].frase}${sunS.kw}. ${sunS.txt}` },
+    { t: `Luna en ${moonS.n}`, p: `${PLANETS[1].frase}${moonS.kw}. ${moonS.txt}` },
+    { t: `Ascendente en ${ascS.n}`, p: `Tu primera impresión es ${ascS.kw}. ${ascS.txt}` },
+    ...c.bodies.slice(2).map(b => { const s = signAt(b.lon); return { t: `${b.n} en ${s.n}`, p: `${b.frase}${s.kw}.` }; })
+  ].map(x => `<div><h4>${esc(x.t)}</h4><p>${esc(x.p)}</p></div>`).join("");
+
+  const cards = [
+    { l: "Sol", s: sunS, g: sunS.g },
+    { l: "Luna", s: moonS, g: moonS.g },
+    { l: "Ascendente", s: ascS, g: ascS.g }
+  ].map(x => `<div class="big-card"><div class="gl">${x.g}\uFE0E</div><h4>${x.s.n}</h4><small>${x.l} · ${x.s.el} · ${x.s.mod}</small></div>`).join("");
+
+  $("#resultado").innerHTML = `
+    <div class="res-head">
+      <p class="kicker">Tu carta natal</p>
+      <h3>${nombre ? "Carta de " + esc(nombre) : "Tu carta astral"}</h3>
+      <p>Nacimiento: ${esc(fechaTxt)} · ${esc(cityName)}</p>
+    </div>
+    <div class="res-top">
+      <div>${wheelSVG(c)}</div>
+      <div>
+        <div class="res-cards">${cards}</div>
+        <p class="aspects-title">Aspectos principales</p>
+        <ul class="aspects">${asp}</ul>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>Cuerpo</th><th>Posición</th><th>Casa</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <div class="lectura-carta">${lect}</div>
+    <p class="disclaimer">Cálculo aproximado con órbitas medias y casas iguales. Usalo como una invitación a reflexionar, no como una verdad cerrada.</p>`;
+  $("#resultado").hidden = false;
+  $("#resultado").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* ---------- Tarot: tiradas ---------- */
+const SPREADS = {
+  dia: { labels: ["Energía de hoy"] },
+  pasado: { labels: ["Pasado", "Presente", "Futuro"] },
+  cruz: { labels: ["Situación", "Desafío", "Consejo", "Influencia", "Resultado"] }
+};
+let spread = "dia";
+
+function faceHTML(card, rev) {
+  return `<div class="face${rev ? " rev" : ""}"><span class="rom">${ROMAN[ARCANA.indexOf(card)]}</span><span class="sym">${card.g}\uFE0E</span><span class="nm">${esc(card.n)}</span><span class="st">${rev ? "Invertida" : "Derecha"}</span></div>`;
+}
+
+function tirar() {
+  const deck = shuffle(ARCANA.slice());
+  const labels = SPREADS[spread].labels;
+  const drawn = labels.map((label, i) => ({ label, card: deck[i], rev: Math.random() < 0.3 }));
+  $("#tirada").innerHTML = drawn.map((d, i) => `
+    <div class="slot">
+      <div class="slot-label">${esc(d.label)}</div>
+      <button class="tcard" type="button" data-i="${i}" aria-label="Revelar ${esc(d.label)}">
+        <div class="tcard-in"><div class="back"><span>✦</span></div>${faceHTML(d.card, d.rev)}</div>
+      </button>
+      <div class="slot-text" id="t${i}">Tocá la carta para revelarla.</div>
+    </div>`).join("");
+  $("#tirada").dataset.deck = JSON.stringify(drawn.map(d => ({ id: ARCANA.indexOf(d.card), rev: d.rev })));
+  $("#revelarTodas").hidden = drawn.length === 1;
+}
+
+function reveal(btn) {
+  if (btn.classList.contains("is-open")) return;
+  btn.classList.add("is-open");
+  const i = Number(btn.dataset.i);
+  const d = JSON.parse($("#tirada").dataset.deck)[i];
+  const card = ARCANA[d.id];
+  const [kw, txt] = d.rev ? card.rev : card.up;
+  $("#t" + i).innerHTML = `<strong>${esc(card.n)}${d.rev ? " · invertida" : ""}</strong>${esc(kw)}. ${esc(txt)}`;
+}
+
+/* ---------- Arcanos ---------- */
+function renderArcana() {
+  $("#grid").innerHTML = ARCANA.map((c, i) => `
+    <button class="arc" type="button" data-i="${i}">
+      <span class="rom">${ROMAN[i]}</span>
+      <span class="gl">${c.g}\uFE0E</span>
+      <span class="nm">${esc(c.n)}</span>
+    </button>`).join("");
+}
+
+function openArcana(i) {
+  const c = ARCANA[i];
+  $("#modalBody").innerHTML = `
+    <div class="m-rom">ARCANO ${ROMAN[i]}</div>
+    <h3 id="modalTitle">${esc(c.n)}</h3>
+    <div class="m-glyph">${c.g}\uFE0E</div>
+    <div class="modal-cols">
+      <div><h4>Derecha</h4><p class="kw">${esc(c.up[0])}</p><p>${esc(c.up[1])}</p></div>
+      <div><h4>Invertida</h4><p class="kw">${esc(c.rev[0])}</p><p>${esc(c.rev[1])}</p></div>
+    </div>`;
+  $("#modal").hidden = false;
+}
+
+/* ---------- Signos ---------- */
+function renderSigns() {
+  $("#signosGrid").innerHTML = SIGNS.map(s => `
+    <article class="sign">
+      <div class="gl">${s.g}\uFE0E</div>
+      <h3>${s.n}</h3>
+      <div class="meta">${s.el} · ${s.mod}<br>Regido por ${s.ruler}</div>
+      <span class="kw">${esc(s.kw)}</span>
+      <p>${esc(s.txt)}</p>
+    </article>`).join("");
+}
+
+/* ---------- Bienestar ---------- */
+function renderWellness() {
+  $("#rituales").innerHTML = RITUALES.map(r => `
+    <article class="ritual ${r.cls}">
+      <div class="el">${r.el}</div>
+      <h3>${esc(r.t)}</h3>
+      <p>${esc(r.txt)}</p>
+    </article>`).join("");
+  $("#prompts").innerHTML = PREGUNTAS.map(q => `<li>${esc(q)}</li>`).join("");
+}
+
+const BREATH = [
+  { t: "Inhalá", ms: 4000, s: 1.35 },
+  { t: "Retené", ms: 7000, s: 1.35 },
+  { t: "Exhalá", ms: 8000, s: 0.7 }
+];
+let breathTimer = null, breathIdx = 0;
+function breathStep() {
+  const p = BREATH[breathIdx];
+  const circle = $("#breathCircle");
+  circle.style.transition = `transform ${p.ms}ms ease-in-out`;
+  circle.style.transform = `scale(${p.s})`;
+  $("#breathLabel").textContent = p.t;
+  breathTimer = setTimeout(() => { breathIdx = (breathIdx + 1) % BREATH.length; breathStep(); }, p.ms);
+}
+function breathToggle() {
+  const btn = $("#breathBtn");
+  if (breathTimer) {
+    clearTimeout(breathTimer); breathTimer = null; breathIdx = 0;
+    $("#breathCircle").style.transition = "transform .8s ease-in-out";
+    $("#breathCircle").style.transform = "scale(.7)";
+    $("#breathLabel").textContent = "Listo cuando quieras";
+    btn.textContent = "Empezar";
+  } else {
+    btn.textContent = "Pausar";
+    breathStep();
+  }
+}
+
+/* ---------- Eventos ---------- */
+function init() {
+  const sky = renderSky();
+  renderMoon(sky);
+  setupForm();
+  renderArcana();
+  renderSigns();
+  renderWellness();
+
+  document.querySelectorAll(".spread").forEach(b => b.addEventListener("click", () => {
+    spread = b.dataset.spread;
+    document.querySelectorAll(".spread").forEach(x => x.classList.toggle("is-on", x === b));
+    tirar();
+  }));
+  $("#barajar").addEventListener("click", tirar);
+  $("#revelarTodas").addEventListener("click", () => {
+    document.querySelectorAll("#tirada .tcard").forEach((b, i) => setTimeout(() => reveal(b), i * 350));
+  });
+  $("#tirada").addEventListener("click", e => {
+    const b = e.target.closest(".tcard");
+    if (b) reveal(b);
+  });
+  $("#grid").addEventListener("click", e => {
+    const b = e.target.closest(".arc");
+    if (b) openArcana(Number(b.dataset.i));
+  });
+  const close = () => { $("#modal").hidden = true; };
+  $("#modalClose").addEventListener("click", close);
+  $("#modal").addEventListener("click", e => { if (e.target.id === "modal") close(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  $("#breathBtn").addEventListener("click", breathToggle);
+  tirar();
+}
+
+init();
+</script>
+</body>
+</html>
