@@ -11,7 +11,26 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--bone);font:300 15px/1.8 var(--sans)}
 .top{padding:18px 5vw;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{font:600 13px var(--sans);letter-spacing:.24em;color:var(--gold);text-decoration:none}.back{color:var(--mute);font-size:10px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}.back:hover{color:var(--gold)}
 main{max-width:1050px;margin:auto;padding:75px 5vw 100px}.eyebrow,.kicker{color:var(--gold);font-size:10px;letter-spacing:.28em;text-transform:uppercase}.hero{padding:0 0 38px;border-bottom:1px solid var(--line)}h1{font:500 clamp(48px,8vw,86px)/.98 var(--serif);margin:18px 0}.intro{max-width:720px;color:var(--mute);font-size:15px}.price{display:inline-block;margin-top:24px;color:var(--gold);font:500 34px/1 var(--serif)}.price small{display:block;margin-top:9px;color:var(--mute);font:400 9px var(--sans);letter-spacing:.16em;text-transform:uppercase}
-.content{display:grid;grid-template-columns:1.15fr .85fr;gap:55px;padding:42px 0}.content h2{font:500 34px/1.1 var(--serif);margin:0 0 15px}.content p{color:var(--mute);margin:0 0 22px}.includes{padding:28px;background:var(--ink2);border:1px solid var(--line)}.includes ul{padding-left:18px;color:var(--mute);margin:15px 0 0}.includes li{padding:5px 0}.note{font-size:11px;color:var(--rose);margin-top:24px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.btn{display:inline-block;padding:14px 20px;border:1px solid var(--gold);color:var(--ink);background:var(--gold);text-decoration:none;font:600 10px var(--sans);letter-spacing:.13em;text-transform:uppercase}.btn.secondary{background:transparent;color:var(--gold)}.foot{border-top:1px solid var(--line);padding:30px 5vw;display:flex;justify-content:space-between;color:var(--mute);font-size:11px}.missing{text-align:center;padding:100px 20px}.missing a{color:var(--gold)}
+.content{display:grid;grid-template-columns:1.15fr .85fr;gap:55px;padding:42px 0}.content h2{font:500 34px/1.1 var(--serif);margin:0 0 15px}.content p{color:var(--mute);margin:0 0 22px}.includes{padding:28px;background:var(--ink2);border:1px solid var(--line)}.includes ul{padding-left:18px;color:var(--mute);margin:15px 0 0}.includes li{padding:5px 0}.note{font-size:11px;color:var(--rose);margin-top:24px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.purchase{margin-top:34px;padding:30px;background:var(--ink2);border:1px solid var(--line)}
+.purchase h2{font:500 34px/1.1 var(--serif);margin:0 0 8px}
+.purchase-intro{color:var(--mute);font-size:12px;margin:0 0 22px}
+.purchase-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.field input,.field textarea{width:100%;padding:13px 14px;background:#1d1424;border:1px solid var(--line);color:var(--bone);font:400 13px var(--sans);border-radius:0}
+.field input:focus,.field textarea:focus{outline:1px solid var(--gold);border-color:var(--gold)}
+.field textarea{min-height:100px;resize:vertical}
+.checkline{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:11px}
+.checkline input{accent-color:var(--gold)}
+.purchase .btn{cursor:pointer}
+.purchase .btn:disabled{opacity:.55;cursor:wait}
+.purchase-legal{color:var(--mute);font-size:10px;margin:14px 0 0}
+.status{padding:15px 18px;margin:18px 0 0;background:rgba(217,180,112,.08);border-left:2px solid var(--gold);color:var(--bone);font-size:12px}
+.status.error{border-color:var(--rose);background:rgba(227,154,134,.08)}
+@media(max-width:720px){.purchase{padding:22px 18px}.purchase-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+.btn{display:inline-block;padding:14px 20px;border:1px solid var(--gold);color:var(--ink);background:var(--gold);text-decoration:none;font:600 10px var(--sans);letter-spacing:.13em;text-transform:uppercase}.btn.secondary{background:transparent;color:var(--gold)}.foot{border-top:1px solid var(--line);padding:30px 5vw;display:flex;justify-content:space-between;color:var(--mute);font-size:11px}.missing{text-align:center;padding:100px 20px}.missing a{color:var(--gold)}
 @media(max-width:720px){.top{align-items:flex-start;flex-direction:column}.content{grid-template-columns:1fr;gap:25px}main{padding-top:55px}.foot{flex-direction:column;gap:8px}}
 </style>
 </head>
@@ -49,36 +68,96 @@ const servicios={
 "experiencia-espiritual":{categoria:"Experiencias especiales · Integral",titulo:"Experiencia espiritual completa",precio:"$200.000",intro:"Una propuesta amplia y personalizada que reúne distintas experiencias de Alma Cósmica en un recorrido integral.",que:"Antes del encuentro se define el enfoque y las prácticas que mejor acompañen tu intención. El contenido se acuerda para que la experiencia tenga coherencia y sentido personal.",incluye:["Conversación inicial y definición de intención","Combinación de prácticas acordadas","Lectura y reflexión integradora","Cierre personalizado"]}
 };
 const id=new URLSearchParams(location.search).get("id");
-const s=servicios[id];
+const params=new URLSearchParams(location.search);
+const pago=params.get("pago");
+const reference=params.get("ref");
 const root=document.getElementById("detail");
-if(!s){root.innerHTML='<section class="missing"><p class="eyebrow">ALMA CÓSMICA</p><h1>Servicio no encontrado</h1><p>El enlace puede estar incompleto o el servicio ya no está disponible.</p><a href="servicios.html">Volver al catálogo</a></section>';}
-else{
-document.title=s.titulo+" · Alma Cósmica";
-root.innerHTML='<section class="hero"><div class="eyebrow">'+s.categoria+'</div><h1>'+s.titulo+'</h1><p class="intro">'+s.intro+'</p><div class="price">'+s.precio+'<small>Valor en pesos argentinos · ARS</small></div><div class="actions"><button class="btn" id="buyBtn" type="button">Quiero mi servicio</button></div><p class="note" id="checkoutMessage" role="status" aria-live="polite"></p></section><section class="content"><div><h2>¿En qué consiste?</h2><p>'+s.que+'</p><p>La experiencia se coordina previamente para acordar los detalles, resolver tus dudas y confirmar la modalidad disponible.</p><p class="note">Estas propuestas son experiencias de bienestar, reflexión o exploración espiritual. No reemplazan atención médica, psicológica, legal ni asesoramiento financiero.</p></div><aside class="includes"><div class="kicker">La experiencia incluye</div><ul>'+s.incluye.map(x=>'<li>'+x+'</li>').join('')+'</ul></aside></section>';
-const buyButton=document.getElementById("buyBtn");
-const checkoutMessage=document.getElementById("checkoutMessage");
-buyButton.addEventListener("click",async()=>{
-  buyButton.disabled=true;
-  buyButton.textContent="Conectando con Ualá…";
-  checkoutMessage.textContent="Estamos preparando tu enlace de pago seguro.";
-  try{
-    const response=await fetch("https://kakenaucwygnoiyxnezx.supabase.co/functions/v1/crear-checkout-uala-stage",{
-      method:"POST",
-      headers:{
-        "Content-Type":"application/json",
-        "apikey":"sb_publishable_AdPTg6hHdZ_niV8l21oLYw_lxFesvpN"
-      },
-      body:JSON.stringify({slug:id})
+const natalSlugs=["carta-natal-completa","carta-natal-pdf","carta-natal-infantil","tarot-carta-natal","tarot-revolucion-solar"];
+const money=value=>new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:0}).format(value);
+const messages={
+  invalid_customer_name:"Ingresá tu nombre completo.",
+  invalid_customer_email:"Revisá el correo electrónico ingresado.",
+  birth_data_required:"Para este servicio necesitamos tus datos de nacimiento completos.",
+  invalid_birth_date:"La fecha de nacimiento no es válida.",
+  invalid_birth_time:"La hora de nacimiento no es válida.",
+  payment_provider_auth_failed:"Ualá no pudo validar la conexión de pago. No se realizó ningún cobro.",
+  payment_provider_checkout_failed:"Ualá no pudo generar el enlace de pago. No se realizó ningún cobro.",
+  service_unavailable:"Este servicio no está disponible en este momento.",
+  checkout_creation_failed:"No pudimos preparar el pago. No se realizó ningún cobro."
+};
+const s=servicios[id];
+if(!s){
+  root.innerHTML='<section class="missing"><p class="eyebrow">ALMA CÓSMICA</p><h1>Servicio no encontrado</h1><p>El enlace puede estar incompleto o el servicio ya no está disponible.</p><a href="servicios.html">Volver al catálogo</a></section>';
+}else{
+  document.title=s.titulo+" · Alma Cósmica";
+  const needsBirth=natalSlugs.includes(id);
+  const priceNumber=Number(s.precio.replace(/[^0-9]/g,""));
+  const returnNotice=pago==="retorno"
+    ? '<div class="status" role="status">Volviste desde Ualá. Estamos esperando la confirmación oficial del pago. <strong>El regreso a esta página no significa que el pago ya esté aprobado.</strong>'+(reference?' Referencia: '+reference:'')+'</div>'
+    : pago==="fallido"
+      ? '<div class="status error" role="alert">Ualá informó que el proceso no se completó. No consideres el servicio abonado. Podés revisar tus datos e intentar nuevamente.'+(reference?' Referencia: '+reference:'')+'</div>'
+      : "";
+  root.innerHTML='<section class="hero"><div class="eyebrow">'+s.categoria+'</div><h1>'+s.titulo+'</h1><p class="intro">'+s.intro+'</p><div class="price">'+s.precio+'<small>Valor en pesos argentinos · ARS</small></div>'+returnNotice+'</section>'+
+  '<section class="content"><div><h2>¿En qué consiste?</h2><p>'+s.que+'</p><p>La experiencia se coordina previamente para acordar los detalles, resolver tus dudas y confirmar la modalidad disponible.</p><p class="note">Estas propuestas son experiencias de bienestar, reflexión o exploración espiritual. No reemplazan atención médica, psicológica, legal ni asesoramiento financiero.</p></div><aside class="includes"><div class="kicker">La experiencia incluye</div><ul>'+s.incluye.map(x=>'<li>'+x+'</li>').join('')+'</ul></aside></section>'+
+  '<section class="purchase" aria-labelledby="purchaseTitle"><h2 id="purchaseTitle">Reservá tu experiencia</h2><p class="purchase-intro">Completá tus datos para generar el pago seguro mediante Ualá Bis. El importe final se valida en el servidor.</p>'+
+  '<form id="checkoutForm"><div class="purchase-grid">'+
+  '<div class="field"><label for="customerName">Nombre y apellido *</label><input id="customerName" name="customer_name" autocomplete="name" maxlength="120" required></div>'+
+  '<div class="field"><label for="customerEmail">Correo electrónico *</label><input id="customerEmail" name="customer_email" type="email" autocomplete="email" maxlength="254" required></div>'+
+  (needsBirth?'<div class="field"><label for="birthDate">Fecha de nacimiento *</label><input id="birthDate" name="birth_date" type="date" required></div><div class="field"><label for="birthTime">Hora de nacimiento *</label><input id="birthTime" name="birth_time" type="time" required></div><div class="field"><label for="birthCity">Ciudad de nacimiento *</label><input id="birthCity" name="birth_city" maxlength="120" required></div><div class="field"><label for="birthCountry">País de nacimiento *</label><input id="birthCountry" name="birth_country" maxlength="120" required></div><div class="field full"><label class="checkline"><input id="birthTimeUnknown" type="checkbox" name="birth_time_unknown"> No conozco mi hora de nacimiento</label></div>':'')+
+  '<div class="field full"><label for="customerNotes">'+(id.startsWith("tarot-")?"Tu pregunta o comentario (opcional)":"Comentarios adicionales (opcional)")+'</label><textarea id="customerNotes" name="customer_notes" maxlength="2000" placeholder="Contanos si hay algún detalle que debamos tener en cuenta."></textarea></div>'+
+  '<div class="field full"><button class="btn" id="buyBtn" type="submit">Continuar al pago · '+money(priceNumber)+'</button></div></div>'+
+  '<p class="purchase-legal">Tus datos se utilizarán para gestionar esta solicitud y coordinar el servicio. El pago se considera confirmado únicamente cuando Ualá informa la aprobación.</p><p class="status" id="checkoutMessage" role="status" aria-live="polite" hidden></p></form></section>';
+  const form=document.getElementById("checkoutForm");
+  const buyButton=document.getElementById("buyBtn");
+  const checkoutMessage=document.getElementById("checkoutMessage");
+  const birthUnknown=document.getElementById("birthTimeUnknown");
+  const birthTime=document.getElementById("birthTime");
+  if(birthUnknown){
+    birthUnknown.addEventListener("change",()=>{
+      birthTime.disabled=birthUnknown.checked;
+      birthTime.required=!birthUnknown.checked;
+      if(birthUnknown.checked)birthTime.value="";
     });
-    const data=await response.json().catch(()=>({}));
-    if(!response.ok||!data.checkout_url)throw new Error(data.message||data.error||"No pudimos iniciar el pago.");
-    window.location.assign(data.checkout_url);
-  }catch(error){
-    checkoutMessage.textContent=error.message==="checkout_temporarily_disabled"?"El pago online estará disponible muy pronto.":error.message||"No pudimos iniciar el pago. Intentá nuevamente.";
-    buyButton.disabled=false;
-    buyButton.textContent="Quiero mi servicio";
   }
-});
+  form.addEventListener("submit",async event=>{
+    event.preventDefault();
+    if(!form.reportValidity())return;
+    buyButton.disabled=true;
+    buyButton.textContent="Conectando con Ualá…";
+    checkoutMessage.hidden=false;
+    checkoutMessage.className="status";
+    checkoutMessage.textContent="Estamos preparando tu enlace de pago seguro. Todavía no se realizó ningún cobro.";
+    const payload={
+      slug:id,
+      customer_name:form.elements.customer_name.value.trim(),
+      customer_email:form.elements.customer_email.value.trim(),
+      birth_date:form.elements.birth_date?.value||null,
+      birth_time:birthUnknown?.checked?null:(birthTime?.value||null),
+      birth_time_unknown:birthUnknown?.checked||false,
+      birth_city:form.elements.birth_city?.value.trim()||"",
+      birth_country:form.elements.birth_country?.value.trim()||"",
+      customer_notes:form.elements.customer_notes.value.trim()
+    };
+    try{
+      const response=await fetch("https://kakenaucwygnoiyxnezx.supabase.co/functions/v1/crear-checkout-uala",{
+        method:"POST",
+        headers:{
+          "Content-Type":"application/json",
+          "apikey":"sb_publishable_AdPTg6hHdZ_niV8l21oLYw_lxFesvpN"
+        },
+        body:JSON.stringify(payload)
+      });
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok||!data.checkout_url)throw new Error(data.error||"checkout_creation_failed");
+      checkoutMessage.textContent="Enlace seguro generado. Te estamos redirigiendo a Ualá Bis…";
+      window.location.assign(data.checkout_url);
+    }catch(error){
+      checkoutMessage.className="status error";
+      checkoutMessage.textContent=messages[error.message]||"No pudimos iniciar el pago. No se realizó ningún cobro. Revisá los datos e intentá nuevamente.";
+      buyButton.disabled=false;
+      buyButton.textContent="Continuar al pago · "+money(priceNumber);
+    }
+  });
 }
 </script>
 </body></html>
