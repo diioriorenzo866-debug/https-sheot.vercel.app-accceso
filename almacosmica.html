@@ -939,7 +939,7 @@ function initArcanaDraw(){
  const count=$("#arcanaCount"),deck=$("#arcanaDeck"),hint=$("#arcanaHint");
  const update=()=>{$("#arcanaSelected").textContent=arcanaPicked.length+" de "+count.value+" cartas elegidas";$("#readArcana").disabled=!arcanaReady||arcanaPicked.length!==Number(count.value)};
  function renderDeck(){
-  deck.innerHTML=arcanaOrder.map((id,i)=>'<button class="arcana-back" type="button" data-card="'+id+'" aria-label="Elegir carta '+(i+1)+'"><span class="arcana-card-inner"><span class="arcana-card-back" aria-hidden="true"></span><span class="arcana-card-front"><img class="arcana-card-art" src="'+ARCANA_ART[id]+'" alt="" loading="lazy"></span></span></button>'));
+  deck.innerHTML=arcanaOrder.map((id,i)=>'<button class="arcana-back" type="button" data-card="'+id+'" aria-label="Elegir carta '+(i+1)+'"><span class="arcana-card-inner"><span class="arcana-card-back" aria-hidden="true"></span><span class="arcana-card-front"><img class="arcana-card-art" src="'+ARCANA_ART[id]+'" alt="" loading="lazy"></span></span></button>').join("");
   deck.querySelectorAll(".arcana-back").forEach(btn=>btn.addEventListener("click",()=>{
    const id=Number(btn.dataset.card),max=Number(count.value);
    if(arcanaPicked.some(card=>card.id===id)||arcanaPicked.length>=max)return;
