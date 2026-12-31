@@ -1355,6 +1355,8 @@ h2{font-style:italic}
 .nav{width:100%;justify-content:center;gap:10px;overflow-x:auto}
 .nav a{flex:0 0 auto;padding:9px 24px;border:1px solid var(--line);border-radius:999px;font:600 14px var(--serif);text-transform:none;letter-spacing:.03em;color:var(--bone)}
 .nav a:hover,.nav a.on{border-color:#ff9d2e;box-shadow:0 0 14px #f28a24,inset 0 0 10px rgba(242,138,36,.4)}
+.nav a[href="#vela-deseos"]{border-color:var(--gold);background:linear-gradient(135deg,rgba(240,196,108,.22),rgba(240,196,108,.08));color:var(--gold);box-shadow:0 0 12px rgba(240,196,108,.16)}
+.nav a[href="#vela-deseos"]:hover{background:var(--gold);color:#0b0f2e;box-shadow:0 0 16px rgba(240,196,108,.45)}
 .section.band{background:rgba(16,20,56,.8)}
 #tarot{padding-top:44px}
 #tarot h2{text-align:center;font-size:clamp(30px,3.6vw,48px)}
@@ -1386,7 +1388,7 @@ h2{font-style:italic}
 
   var top=document.querySelector('.top');
   top.querySelector('.brand').outerHTML='<div class="am-marca"><a class="am-logo" href="#inicio"><svg width="70" height="52" viewBox="0 0 100 74" fill="none" stroke="#f0c46c" stroke-width="2.5" aria-hidden="true"><path d="M50 6C66 24 66 48 50 64C34 48 34 24 50 6ZM50 64C32 62 18 48 18 24C36 28 48 44 50 64ZM50 64C68 62 82 48 82 24C64 28 52 44 50 64ZM50 66C30 74 10 64 4 46C24 42 42 50 50 66ZM50 66C70 74 90 64 96 46C76 42 58 50 50 66Z"/></svg><span><b>ALMA CÓSMICA</b><i>Tarot · Luz · Guía Interior</i></span></a><p class="am-frase">Atención personalizada<br><a href="https://wa.me/542474525736" target="_blank" rel="noopener noreferrer">WhatsApp: +54 2474 525736</a></p></div>';
-  top.querySelector('.nav').innerHTML=[['inicio','⌂ Inicio'],['tarot','✴ Tarot'],['carta','☉ Carta astral'],['arcanos','❀ Arcanos'],['signos','♈︎ Signos'],['bienestar','☽ Meditación'],['contacto','ℹ Contacto']].map(function(a){return '<a href="#'+a[0]+'">'+a[1]+'</a>';}).join('');
+  top.querySelector('.nav').innerHTML=[['inicio','⌂ Inicio'],['tarot','✴ Tarot'],['carta','☉ Carta astral'],['arcanos','❀ Arcanos'],['signos','♈︎ Signos'],['bienestar','☽ Meditación'],['vela-deseos','♡ Mi pedido'],['contacto','ℹ Contacto']].map(function(a){return '<a href="#'+a[0]+'">'+a[1]+'</a>';}).join('');
   document.querySelector('.foot').id='contacto';
 
   var T=[
