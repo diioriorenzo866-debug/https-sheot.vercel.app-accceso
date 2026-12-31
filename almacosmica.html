@@ -378,7 +378,7 @@ body{position:relative;isolation:isolate}body:before{content:"";position:fixed;i
 .vela-art{margin:0;display:grid;place-items:center;min-height:360px;position:relative}
 .vela-art:before,.vela-art:after{content:"";position:absolute;width:250px;height:250px;border:1px solid rgba(240,196,108,.2);border-radius:50%;pointer-events:none}
 .vela-art:after{width:290px;height:290px;border-style:dashed;opacity:.5}
-.vela-art svg{position:relative;z-index:1;width:min(100%,340px);height:auto;filter:drop-shadow(0 0 26px rgba(239,170,94,.2))}
+.vela-art img{position:relative;z-index:1;display:block;width:min(100%,340px);height:auto;aspect-ratio:1;object-fit:cover;border:1px solid rgba(240,196,108,.24);border-radius:50%;box-shadow:0 0 34px rgba(239,170,94,.18)}
 .vela-copy{min-width:0}
 .vela-copy h3{font:italic 500 clamp(38px,5vw,58px)/.98 var(--serif);color:var(--gold);margin:0 0 18px}
 .vela-copy .vela-intro{color:var(--mute);font-size:15px;line-height:1.9;margin:0 0 26px}
@@ -401,7 +401,7 @@ body{position:relative;isolation:isolate}body:before{content:"";position:fixed;i
 .vela-success .vela-success-symbol{font-size:34px;color:var(--gold);margin-bottom:14px}
 .vela-success h3{font:italic 500 clamp(34px,5vw,56px)/1.05 var(--serif);color:var(--gold);margin:0 auto 12px}
 .vela-success p{color:var(--bone);font:italic 400 22px/1.5 var(--serif)}
-@media(max-width:760px){.vela-shell{grid-template-columns:1fr;gap:18px;padding:22px 18px}.vela-art{min-height:280px}.vela-art svg{max-width:270px}.vela-art:before{width:210px;height:210px}.vela-art:after{width:245px;height:245px}.vela-copy h3{text-align:center}.vela-copy .vela-intro{text-align:center}.vela-success{padding:32px 20px}}
+@media(max-width:760px){.vela-shell{grid-template-columns:1fr;gap:18px;padding:22px 18px}.vela-art{min-height:280px}.vela-art img{max-width:270px}.vela-art:before{width:210px;height:210px}.vela-art:after{width:245px;height:245px}.vela-copy h3{text-align:center}.vela-copy .vela-intro{text-align:center}.vela-success{padding:32px 20px}}
 </style>
 
 
@@ -655,45 +655,8 @@ body:before{background-image:linear-gradient(90deg,rgba(5,22,41,.9),rgba(7,31,55
   <h2>La Vela de los Deseos</h2>
   <p class="intro">Un espacio para poner en palabras aquello que nace del corazón y acompañarlo con una intención.</p>
   <div class="vela-shell" id="velaFormWrap">
-    <figure class="vela-art" aria-label="Ilustración de una vela encendida rodeada de estrellas y ornamentos dorados">
-      <svg viewBox="0 0 360 420" role="img" aria-labelledby="velaTitle velaDesc" xmlns="http://www.w3.org/2000/svg">
-        <title id="velaTitle">La Vela de los Deseos</title><desc id="velaDesc">Una vela encendida con una llama dorada, rodeada de estrellas y círculos celestes.</desc>
-        <defs>
-          <radialGradient id="velaHalo"><stop stop-color="#f6cf86" stop-opacity=".34"/><stop offset="1" stop-color="#f6cf86" stop-opacity="0"/></radialGradient>
-          <linearGradient id="velaWax" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#9d6c45"/><stop offset=".22" stop-color="#f0d6a3"/><stop offset=".52" stop-color="#fff0c8"/><stop offset=".82" stop-color="#d6a66e"/><stop offset="1" stop-color="#79503d"/></linearGradient>
-          <linearGradient id="velaGold" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff0bd"/><stop offset=".5" stop-color="#e5b968"/><stop offset="1" stop-color="#9a6937"/></linearGradient>
-          <linearGradient id="velaFlame" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff9d8"/><stop offset=".48" stop-color="#ffd17b"/><stop offset="1" stop-color="#e77c45"/></linearGradient>
-        </defs>
-        <circle cx="180" cy="190" r="150" fill="url(#velaHalo)"/>
-        <g fill="none" stroke="#d9b470" opacity=".58">
-          <circle cx="180" cy="190" r="136"/><circle cx="180" cy="190" r="119" stroke-dasharray="2 9"/>
-          <path d="M180 18v34M180 328v34M8 190h34M318 190h34M58 68l24 24M278 288l24 24M302 68l-24 24M82 288l-24 24"/>
-        </g>
-        <g fill="#f4d58e">
-          <path d="M180 38l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/>
-          <path d="M65 166l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
-          <path d="M295 222l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
-          <circle cx="91" cy="112" r="2"/><circle cx="270" cy="112" r="2"/><circle cx="88" cy="264" r="2"/><circle cx="270" cy="274" r="2"/>
-        </g>
-        <g fill="none" stroke="url(#velaGold)" stroke-width="1.5" opacity=".8">
-          <path d="M180 84c-24 26-25 53-1 76 23-24 25-51 1-76z"/>
-          <path d="M180 105v50M160 130h40"/>
-          <path d="M115 310q65 28 130 0M130 322q50 20 100 0"/>
-        </g>
-        <path d="M180 88c-6-26 20-39 7-70 33 28 34 57 13 78-7 7-14 10-20 10-17 0-29-14-27-30 2-12 12-22 27-32-5 18-5 31 0 44z" fill="url(#velaFlame)" stroke="#f5d28b" stroke-width="1.5"/>
-        <path d="M180 87c-3-13 7-21 7-32 15 17 13 31 3 39-7 5-15 0-10-7z" fill="#fff6d8" opacity=".9"/>
-        <path d="M177 165v-20q3-8 6 0v20" fill="#6b4534"/>
-        <rect x="128" y="164" width="104" height="151" rx="8" fill="url(#velaWax)" stroke="#e4c58a" stroke-width="1.5"/>
-        <ellipse cx="180" cy="165" rx="52" ry="12" fill="#f5dfb4" stroke="#d4ad73" stroke-width="1.4"/>
-        <ellipse cx="180" cy="165" rx="43" ry="7" fill="#493146" opacity=".75"/>
-        <path d="M145 180v112M215 180v112" stroke="#fff0cf" stroke-opacity=".42" stroke-width="2"/>
-        <path d="M145 230q16-11 28 0t28 0t17 0" fill="none" stroke="#b88b57" stroke-opacity=".5"/>
-        <path d="M180 207l7 17 18 7-18 7-7 18-7-18-18-7 18-7z" fill="none" stroke="#a87843" stroke-width="1.6"/>
-        <circle cx="180" cy="231" r="5" fill="#d5aa62"/>
-        <path d="M128 315q52 18 104 0" fill="none" stroke="#f2d59a" stroke-width="2"/>
-        <ellipse cx="180" cy="320" rx="76" ry="13" fill="none" stroke="#d9b470" stroke-width="1.5"/>
-        <path d="M104 320q76 26 152 0" fill="none" stroke="#d9b470" stroke-width="1" opacity=".65"/>
-      </svg>
+    <figure class="vela-art" aria-label="Vela blanca encendida de ALMA CÓSMICA, rodeada de destellos dorados">
+      <img src="data:image/jpeg;base64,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" alt="Vela blanca encendida sobre fondo oscuro con pequeñas luces doradas" width="360" height="360" loading="eager" decoding="async">
     </figure>
     <div class="vela-copy">
       <h3>Encendé tu intención</h3>
