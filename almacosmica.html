@@ -88,6 +88,24 @@ h2{font-size:clamp(44px,5.6vw,80px);margin-bottom:20px}
 .slot-text{margin-top:18px;font-size:14px;color:var(--mute);min-height:6.5em;text-align:left;line-height:1.55}
 .slot-text strong{display:block;font:500 24px/1.1 var(--serif);color:var(--bone);margin-bottom:4px}
 
+/* Tirada interactiva de arcanos mayores */
+.arcana-draw{max-width:1100px;margin:38px auto 70px;padding:30px;border:1px solid var(--line);background:rgba(16,10,24,.45)}
+.arcana-controls{display:flex;justify-content:center;align-items:end;gap:14px;flex-wrap:wrap}
+.arcana-controls label{display:grid;gap:8px;text-align:left;color:var(--mute);font-size:11px;letter-spacing:.08em}
+.arcana-controls select{min-width:260px;padding:14px;background:var(--ink2);border:1px solid var(--gold);color:var(--bone);font:inherit}
+.arcana-hint{color:var(--mute);font-size:13px;margin:25px 0 20px}
+.arcana-deck{display:grid;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:12px}
+.arcana-back{min-height:142px;border:1px solid rgba(217,180,112,.75);background:radial-gradient(circle at center,rgba(217,180,112,.18),transparent 48%),repeating-linear-gradient(45deg,rgba(217,180,112,.07) 0 2px,transparent 2px 9px),#30213b;color:var(--gold);cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative;transition:transform .25s,border-color .25s}
+.arcana-back:before{content:"";position:absolute;inset:7px;border:1px solid rgba(217,180,112,.4)}
+.arcana-back span{font-size:32px;z-index:1}.arcana-back:hover{transform:translateY(-5px);border-color:var(--bone)}
+.arcana-back.selected{border:2px solid var(--gold);background:radial-gradient(circle,rgba(217,180,112,.35),transparent 55%),#49334f;transform:translateY(-8px)}
+.arcana-back:disabled{cursor:default;opacity:.42}.arcana-back.selected:after{content:"✓";position:absolute;right:10px;top:5px;font-size:13px}
+.arcana-deck.shuffling .arcana-back{animation:arcanaShuffle .65s ease both}
+@keyframes arcanaShuffle{0%{transform:translateY(0) rotate(0)}30%{transform:translateY(-15px) rotate(-4deg)}65%{transform:translateY(7px) rotate(3deg)}100%{transform:translateY(0) rotate(0)}}
+.arcana-finish{display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap;margin-top:28px;color:var(--gold);font-size:12px}
+.arcana-finish button:disabled{opacity:.4;cursor:not-allowed}.arcana-library{padding-top:36px;border-top:1px solid var(--line)}
+.arcana-library h3{font:500 36px var(--serif);margin:0 0 8px}
+@media(max-width:600px){.arcana-draw{padding:18px 12px}.arcana-controls{align-items:stretch}.arcana-controls label,.arcana-controls select,.arcana-controls .btn{width:100%;min-width:0}.arcana-deck{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.arcana-back{min-height:112px}}
 /* Arcanos */
 .arcana-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
 .arc{background:var(--ink);border:1px solid var(--line);padding:18px 16px;text-align:left;color:var(--bone);cursor:pointer;min-height:182px;display:flex;flex-direction:column;justify-content:space-between;font:inherit;transition:border-color .2s}
@@ -288,8 +306,19 @@ h2{font-size:clamp(44px,5.6vw,80px);margin-bottom:20px}
 <section class="section band" id="arcanos">
   <p class="kicker">Arcanos mayores</p>
   <h2>Los 22 arcanos</h2>
-  <p class="intro">Tocá una carta para ver su significado en posición derecha e invertida.</p>
-  <div class="arcana-grid" id="grid"></div>
+  <p class="intro">Conocé el mensaje de los arcanos mayores y realizá tu propia tirada. Elegí cuántas cartas querés consultar, mezclá el mazo y seleccioná tus cartas boca abajo.</p>
+  <div class="arcana-draw">
+    <div class="arcana-controls">
+      <label for="arcanaCount">¿Cuántas cartas querés elegir?
+        <select id="arcanaCount"><option value="1">1 carta · Mensaje del momento</option><option value="3" selected>3 cartas · Pasado, presente y futuro</option><option value="5">5 cartas · Lectura profunda</option></select>
+      </label>
+      <button class="btn btn-primary" id="shuffleArcana" type="button">Mezclar el mazo</button>
+    </div>
+    <p class="arcana-hint" id="arcanaHint" aria-live="polite">Mezclá el mazo para descubrir las cartas. Después elegí las que te llamen la atención.</p>
+    <div class="arcana-deck" id="arcanaDeck" aria-label="Mazo de arcanos mayores"></div>
+    <div class="arcana-finish"><span id="arcanaSelected">0 cartas elegidas</span><button class="btn btn-primary" id="readArcana" type="button" disabled>Leer el tarot</button></div>
+  </div>
+  <div class="arcana-library"><h3>Conocé los 22 arcanos</h3><p class="intro">Explorá cada carta y sus significados en posición derecha e invertida.</p><div class="arcana-grid" id="grid"></div></div>
 </section>
 
 <section class="section" id="signos">
@@ -687,6 +716,18 @@ function reveal(btn) {
   $("#t" + i).innerHTML = `<strong>${esc(card.n)}${d.rev ? " · invertida" : ""}</strong>${esc(kw)}. ${esc(txt)}`;
 }
 
+/* Tirada interactiva de arcanos mayores */
+let arcanaOrder=[],arcanaPicked=[],arcanaReady=false;
+function initArcanaDraw(){
+ const count=$("#arcanaCount"),deck=$("#arcanaDeck"),hint=$("#arcanaHint");
+ const update=()=>{$("#arcanaSelected").textContent=arcanaPicked.length+" de "+count.value+" cartas elegidas";$("#readArcana").disabled=!arcanaReady||arcanaPicked.length!==Number(count.value)};
+ function renderDeck(){deck.innerHTML=arcanaOrder.map((id,i)=>'<button class="arcana-back" type="button" data-card="'+id+'" aria-label="Elegir carta '+(i+1)+'"><span>✦</span></button>').join("");deck.querySelectorAll(".arcana-back").forEach(btn=>btn.addEventListener("click",()=>{const id=Number(btn.dataset.card),max=Number(count.value);if(arcanaPicked.includes(id)||arcanaPicked.length>=max)return;arcanaPicked.push(id);btn.classList.add("selected");btn.disabled=true;hint.textContent=arcanaPicked.length===max?"Ya elegiste tus cartas. Ahora podés leer tu tirada.":"Elegí "+(max-arcanaPicked.length)+" carta(s) más.";update()}))}
+ function shuffle(){arcanaReady=false;arcanaPicked=[];arcanaOrder=Array.from({length:22},(_,i)=>i).sort(()=>Math.random()-.5);deck.classList.remove("shuffling");void deck.offsetWidth;deck.classList.add("shuffling");renderDeck();hint.textContent="El mazo se está mezclando…";$("#readArcana").disabled=true;update();setTimeout(()=>{arcanaReady=true;hint.textContent="Elegí "+count.value+" carta(s) boca abajo.";deck.classList.remove("shuffling");update()},750)}
+ count.addEventListener("change",()=>{if(arcanaReady)shuffle();else update()});$("#shuffleArcana").addEventListener("click",shuffle);
+ $("#readArcana").addEventListener("click",()=>{if(arcanaPicked.length!==Number(count.value))return;const chosen=arcanaPicked.map(id=>id+":"+(Math.random()<.28?"1":"0")).join(",");location.href="lectura-arcanos.html?cards="+encodeURIComponent(chosen)});
+ shuffle();
+}
+
 /* ---------- Arcanos ---------- */
 function renderArcana() {
   $("#grid").innerHTML = ARCANA.map((c, i) => `
@@ -774,6 +815,7 @@ function init() {
     document.querySelectorAll(".spread").forEach(x => x.classList.toggle("is-on", x === b));
     $("#obtenerLectura").href = "tarot.html?spread=" + encodeURIComponent(spread);
   }));
+  initArcanaDraw();
   $("#grid").addEventListener("click", e => {
     const b = e.target.closest(".arc");
     if (b) openArcana(Number(b.dataset.i));
