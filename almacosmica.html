@@ -156,13 +156,20 @@ h2{font-size:clamp(44px,5.6vw,80px);margin-bottom:20px}
 .modal-cols p{color:var(--mute);font-size:15px}
 
 /* Signos */
-.signs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
-.sign{background:var(--ink);border:1px solid var(--line);padding:28px 26px}
-.sign .gl{font-size:46px;color:var(--gold);line-height:1}
-.sign h3{font-size:38px;margin:14px 0 6px}
-.sign .meta{font:500 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:16px;line-height:1.6}
-.sign .kw{display:block;font:italic 500 21px/1.25 var(--serif);margin-bottom:10px}
-.sign p{color:var(--mute);font-size:15px}
+.signs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.sign{min-width:0;background:var(--ink);border:1px solid var(--line);padding:18px 10px;color:var(--bone);cursor:pointer;text-align:center;transition:border-color .2s,background .2s,transform .2s}
+.sign:hover,.sign:focus-visible{border-color:var(--gold);background:var(--ink2);transform:translateY(-2px);outline:none}
+.sign .gl{display:block;font-size:32px;color:var(--gold);line-height:1.1}
+.sign h3{font:500 22px/1.15 var(--serif);margin:8px 0 0;color:var(--bone)}
+.sign .meta,.sign .kw,.sign p{display:none}
+.sign-horoscope{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.sign-horoscope h4{font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+.sign-horoscope p{color:var(--mute);font-size:15px;line-height:1.8;white-space:pre-line}
+.sign-credit{display:inline-block;margin-top:14px;color:var(--gold);font:500 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px}
+.sign-loading{color:var(--mute);font-size:14px;margin-top:22px}
+@media(max-width:760px){.signs{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.sign{padding:15px 6px}.sign .gl{font-size:29px}.sign h3{font-size:19px}}
+@media(max-width:420px){.signs{grid-template-columns:repeat(3,minmax(0,1fr))}.sign{padding:14px 5px}.sign h3{font-size:18px}}
+
 
 /* Bienestar */
 .rituals{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
@@ -380,8 +387,8 @@ body{position:relative;isolation:isolate}body:before{content:"";position:fixed;i
 <section class="section" id="signos">
   <p class="kicker">Astrología</p>
   <h2>Los 12 signos</h2>
-  <p class="intro">Cada signo tiene un elemento, una cualidad y un planeta regente que lo colorea.</p>
-  <div class="signs" id="signosGrid"></div>
+  <p class="intro">Elegí tu signo para descubrir sus características y el horóscopo de hoy.</p>
+  <div class="signs" id="signosGrid" aria-label="Elegí tu signo zodiacal"></div>
 </section>
 
 <section class="section" id="bienestar">
@@ -808,14 +815,59 @@ function openArcana(i) {
 
 /* ---------- Signos ---------- */
 function renderSigns() {
-  $("#signosGrid").innerHTML = SIGNS.map(s => `
-    <article class="sign">
-      <div class="gl">${s.g}\uFE0E</div>
+  $("#signosGrid").innerHTML = SIGNS.map((s, i) => `
+    <button class="sign" type="button" data-sign="${i}" aria-label="Ver ${s.n} y su horóscopo de hoy">
+      <span class="gl">${s.g}\uFE0E</span>
       <h3>${s.n}</h3>
-      <div class="meta">${s.el} · ${s.mod}<br>Regido por ${s.ruler}</div>
-      <span class="kw">${esc(s.kw)}</span>
-      <p>${esc(s.txt)}</p>
-    </article>`).join("");
+    </button>`).join("");
+  $("#signosGrid").addEventListener("click", e => {
+    const button = e.target.closest("[data-sign]");
+    if (button) openSign(Number(button.dataset.sign));
+  });
+}
+
+async function openSign(index) {
+  const s = SIGNS[index];
+  const slug = ["aries","taurus","gemini","cancer","leo","virgo","libra","scorpio","sagittarius","capricorn","aquarius","pisces"][index];
+  $("#modalTitle").textContent = s.n;
+  $("#modalBody").innerHTML = `
+    <div class="m-rom">ASTROLOGÍA · ${esc(s.el)} · ${esc(s.mod)}</div>
+    <h3 id="modalTitle">${esc(s.n)}</h3>
+    <div class="m-glyph">${s.g}\uFE0E</div>
+    <p class="kw">${esc(s.kw)}</p>
+    <p>${esc(s.txt)}</p>
+    <div class="sign-horoscope">
+      <h4>Horóscopo de hoy</h4>
+      <p class="sign-loading" id="signDailyText">Consultando el horóscopo del día…</p>
+      <a class="sign-credit" id="signDailyCredit" href="https://sigastra.com/es/partners/api" target="_blank" rel="noopener noreferrer">Horóscopo por Sigastra</a>
+    </div>`;
+  $("#modal").hidden = false;
+
+  const textNode = $("#signDailyText");
+  const credit = $("#signDailyCredit");
+  try {
+    const response = await fetch(`https://sigastra.com/api/v1/daily?lang=es&sign=${slug}`);
+    if (!response.ok) throw new Error("No se pudo consultar el horóscopo.");
+    const data = await response.json();
+    const item = data.items?.[0] || data;
+    const horoscope = item.text || item.horoscope || item.description || item.preview;
+    if (!horoscope) throw new Error("El servicio no devolvió una lectura.");
+    textNode.textContent = horoscope;
+    textNode.classList.remove("sign-loading");
+    const href = data.attribution?.localizedHref;
+    if (href && /^https:\/\/(www\.)?sigastra\.com\//i.test(href)) credit.href = href;
+    if (data.attribution?.text) credit.textContent = data.attribution.text;
+    const date = item.date || data.date;
+    if (date) {
+      const dateLabel = document.createElement("small");
+      dateLabel.className = "sign-loading";
+      dateLabel.textContent = new Date(date + "T12:00:00").toLocaleDateString("es-AR",{day:"numeric",month:"long",year:"numeric"});
+      textNode.before(dateLabel);
+    }
+  } catch (error) {
+    textNode.textContent = "En este momento no pudimos cargar el horóscopo. Probá nuevamente en unos instantes.";
+    credit.textContent = "Consultar horóscopo en Sigastra";
+  }
 }
 
 /* ---------- Bienestar ---------- */
