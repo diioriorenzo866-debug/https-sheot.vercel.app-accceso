@@ -265,7 +265,7 @@ body{position:relative;isolation:isolate}body:before{content:"";position:fixed;i
 .alma-sound-toggle{position:fixed;right:22px;bottom:22px;z-index:90;display:flex;align-items:center;gap:9px;padding:11px 15px;border:1px solid var(--gold,#d9b470);background:rgba(29,20,36,.94);color:var(--bone,#f3ece0);font:500 10px/1.2 Montserrat, sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.28);backdrop-filter:blur(10px)}
 .alma-sound-toggle:hover{border-color:#f0d49a}.alma-sound-toggle[aria-pressed="true"]{color:var(--gold,#d9b470)}
 @media(max-width:600px){.alma-sound-toggle{right:12px;bottom:12px;padding:10px 12px;font-size:9px}}
-</style>
+.alma-sound-toggle{position:fixed;right:22px;bottom:22px;z-index:1000;padding:12px 16px;border:1px solid rgba(217,180,112,.65);border-radius:999px;background:rgba(29,20,36,.96);color:#f3ece0;font:500 10px/1.2 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.35);backdrop-filter:blur(10px)}.alma-sound-toggle:hover{border-color:#f0d49a}.alma-sound-toggle[aria-pressed="true"]{color:#d9b470}@media(max-width:600px){.alma-sound-toggle{right:12px;bottom:12px;padding:11px 13px;font-size:9px}}</style>
 </head>
 <body><button class="alma-sound-toggle" id="almaSoundToggle" type="button" aria-pressed="false" aria-label="Activar música ambiental">♫ <span>Activar sonido</span></button>
 
@@ -695,67 +695,18 @@ function nextPhases(ms0, days) {
 }
 
 
-/* Audio original sintetizado: ambiente suave y efectos breves, sin archivos externos. */
+/* Música ambiental original sintetizada; requiere una interacción para iniciar. */
 const almaSound = (() => {
-  let ctx = null, master = null, voices = [], enabled = false;
-  const button = document.getElementById("almaSoundToggle");
-  function paint() {
-    if (!button) return;
-    button.setAttribute("aria-pressed", String(enabled));
-    button.setAttribute("aria-label", enabled ? "Silenciar sonido" : "Activar música ambiental");
-    button.querySelector("span").textContent = enabled ? "Sonido activado" : "Activar sonido";
-  }
-  async function start() {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
-    if (!ctx) {
-      ctx = new AudioCtx();
-      master = ctx.createGain();
-      master.gain.value = 0.34;
-      master.connect(ctx.destination);
-      [110, 164.81, 220].forEach((hz, i) => {
-        const osc = ctx.createOscillator(), gain = ctx.createGain(), filter = ctx.createBiquadFilter();
-        osc.type = "sine"; osc.frequency.value = hz;
-        filter.type = "lowpass"; filter.frequency.value = 520;
-        gain.gain.value = [0.018, 0.012, 0.008][i];
-        osc.connect(filter); filter.connect(gain); gain.connect(master); osc.start();
-        voices.push(osc);
-      });
-    }
-    await ctx.resume();
-    enabled = ctx.state === "running";
-    paint();
-    if (enabled) localStorage.setItem("almaSoundEnabled", "1");
-  }
-  function stop() {
-    if (ctx && ctx.state === "running") ctx.suspend();
-    enabled = false;
-    localStorage.setItem("almaSoundEnabled", "0");
-    paint();
-  }
-  function effect(kind = "reveal") {
-    if (!enabled || !ctx || ctx.state !== "running") return;
-    const notes = kind === "shuffle" ? [392, 523] : [659, 880];
-    notes.forEach((hz, i) => {
-      const osc = ctx.createOscillator(), gain = ctx.createGain(), at = ctx.currentTime + i * 0.095;
-      osc.type = "sine"; osc.frequency.setValueAtTime(hz, at);
-      gain.gain.setValueAtTime(0.0001, at);
-      gain.gain.exponentialRampToValueAtTime(kind === "shuffle" ? 0.025 : 0.035, at + 0.025);
-      gain.gain.exponentialRampToValueAtTime(0.0001, at + (kind === "shuffle" ? 0.22 : 0.38));
-      osc.connect(gain); gain.connect(ctx.destination);
-      osc.start(at); osc.stop(at + 0.42);
-    });
-  }
-  if (button) button.addEventListener("click", async () => {
-    if (enabled) stop();
-    else { try { await start(); } catch (_) { enabled = false; paint(); } }
-  });
-  paint();
-  if (localStorage.getItem("almaSoundEnabled") === "1") {
-    /* Se reanuda al volver a interactuar si el navegador bloquea el autoplay entre páginas. */
-    start().catch(() => { enabled = false; paint(); });
-  }
-  return { effect };
+ let ctx=null,master=null,enabled=false,timer=null,index=0;
+ const button=document.getElementById("almaSoundToggle");
+ const chords=[[220,261.63,329.63,392],[196,246.94,293.66,369.99],[174.61,220,261.63,349.23],[196,246.94,293.66,392]];
+ function paint(){if(!button)return;button.setAttribute("aria-pressed",String(enabled));button.setAttribute("aria-label",enabled?"Silenciar música ambiental":"Activar música ambiental");const span=button.querySelector("span");if(span)span.textContent=enabled?"♫ Música activada":"♫ Activar música";}
+ function tone(freq,at,duration,volume,type="sine"){const o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();o.type=type;o.frequency.setValueAtTime(freq,at);f.type="lowpass";f.frequency.value=type==="triangle"?1500:950;g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(volume,at+Math.min(.7,duration*.25));g.gain.setTargetAtTime(.0001,at+duration*.58,duration*.22);o.connect(f);f.connect(g);g.connect(master);o.start(at);o.stop(at+duration+.2);}
+ function phrase(){if(!enabled||!ctx||ctx.state!=="running")return;const c=chords[Math.floor(index/4)%chords.length],now=ctx.currentTime+.04;c.slice(0,3).forEach((hz,i)=>tone(hz/2,now,3.5,[.075,.055,.04][i]));tone(c[3],now+.08,2.7,.045,"triangle");const m=[c[2]*2,c[1]*2,c[3]*1.5,c[2]*2,c[0]*2,c[1]*2];tone(m[index%m.length],now+.16,1.9,.055);index++;}
+ async function start(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){if(button){const s=button.querySelector("span");if(s)s.textContent="Audio no disponible";}return;}if(!ctx){ctx=new AC();master=ctx.createGain();master.gain.value=.82;master.connect(ctx.destination);}await ctx.resume();enabled=ctx.state==="running";if(enabled){if(timer)clearInterval(timer);phrase();timer=setInterval(phrase,2600);try{localStorage.setItem("almaSoundEnabled","1");}catch(_){}}paint();}
+ function stop(){enabled=false;if(timer){clearInterval(timer);timer=null;}if(ctx&&ctx.state==="running")ctx.suspend();try{localStorage.setItem("almaSoundEnabled","0");}catch(_){}paint();}
+ function effect(kind="reveal"){if(!enabled||!ctx||ctx.state!=="running")return;const now=ctx.currentTime;(kind==="shuffle"?[392,523.25,659.25]:[659.25,783.99]).forEach((hz,i)=>tone(hz,now+i*.11,.42,.09));}
+ if(button)button.addEventListener("click",()=>{if(enabled)stop();else start().catch(()=>{enabled=false;paint();});});paint();return{effect};
 })();
 
 /* ===== Interfaz ===== */
