@@ -404,6 +404,34 @@ body{position:relative;isolation:isolate}body:before{content:"";position:fixed;i
 @media(max-width:760px){.vela-shell{grid-template-columns:1fr;gap:18px;padding:22px 18px}.vela-art{min-height:280px}.vela-art svg{max-width:270px}.vela-art:before{width:210px;height:210px}.vela-art:after{width:245px;height:245px}.vela-copy h3{text-align:center}.vela-copy .vela-intro{text-align:center}.vela-success{padding:32px 20px}}
 </style>
 
+
+<style id="alma-cosmica-blue-theme">
+/* Unificación cromática: azul noche y azul profundo en toda la experiencia */
+:root{--ink:#061a30;--ink2:#0b2946;--ink3:#123c60;--mute:#a9c1d3;--line:rgba(131,181,195,.22);--sky:#83b5d2}
+body{background:radial-gradient(ellipse at 50% -12%,#17456b 0,transparent 50%),linear-gradient(160deg,#061a30,#081f38 55%,#06172b)!important}
+body:before{background-image:linear-gradient(90deg,rgba(5,22,41,.9),rgba(7,31,55,.62) 50%,rgba(5,22,41,.9)),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20720%20720%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22g%22%3E%3Cstop%20stop-color%3D%22%2383b5d2%22%20stop-opacity%3D%22.1%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23071f38%22%20stop-opacity%3D%220%22%2F%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle%20cx%3D%22360%22%20cy%3D%22360%22%20r%3D%22350%22%20fill%3D%22url(%23g)%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2383b5d2%22%20stroke-opacity%3D%22.13%22%3E%3Ccircle%20cx%3D%22360%22%20cy%3D%22360%22%20r%3D%22240%22/%3E%3Ccircle%20cx%3D%22360%22%20cy%3D%22360%22%20r%3D%22300%22%20stroke-dasharray%3D%222%208%22/%3E%3C/g%3E%3C/svg%3E")!important}
+.band,.pillar,.natal-option,.natal-chart-art,.tt-card,.arcana-draw,.modal,.alma-sound-toggle{background-color:#0a2440}
+.natal-option{background:linear-gradient(145deg,rgba(17,54,84,.96),rgba(7,27,49,.98))!important}
+.natal-chart-art{background:radial-gradient(ellipse at 72% 48%,rgba(58,125,169,.3),transparent 52%),linear-gradient(125deg,rgba(9,34,59,.98),rgba(17,57,88,.96))!important}
+.tt-card{background:linear-gradient(160deg,#12395d,#071b31)!important;border-color:rgba(131,181,211,.5)!important}
+.tt-card p{color:#c0d1df!important}
+.tt-btn{border-color:var(--gold)!important;color:#e2c17d!important}
+.tt-btn:hover,.tt-btn:focus-visible{background:var(--gold)!important;color:#071a30!important}
+.back{background:radial-gradient(circle at 50% 50%,rgba(131,181,211,.2) 0 14%,transparent 15%),repeating-linear-gradient(45deg,rgba(131,181,211,.08) 0 2px,transparent 2px 12px),#0c2c4a!important}
+.arcana-draw{background:rgba(5,24,43,.72)!important}
+.arcana-card-back{background:radial-gradient(circle at center,rgba(131,181,211,.2),transparent 48%),repeating-linear-gradient(45deg,rgba(131,181,211,.08) 0 2px,transparent 2px 9px),#0c2c4a!important}
+.arcana-card-front{background:#0b2540!important}
+.arcana-card-art{background:radial-gradient(ellipse at 50% 42%,rgba(54,125,169,.35),transparent 54%),linear-gradient(155deg,#12395d,#071b31 72%)!important}
+.modal{background:rgba(3,15,29,.86)!important}
+.alma-sound-toggle{background:rgba(7,28,49,.96)!important}
+#vela-deseos{background:radial-gradient(ellipse at 50% 45%,rgba(48,111,157,.25),transparent 58%),linear-gradient(145deg,rgba(8,35,61,.97),rgba(5,22,41,.99))!important}
+.vela-shell{background:linear-gradient(145deg,rgba(16,52,82,.96),rgba(7,27,49,.98))!important}
+.vela-art:before,.vela-art:after{border-color:rgba(131,181,211,.24)!important}
+.vela-pending{background:rgba(5,23,42,.72)!important}
+.vela-success{background:radial-gradient(ellipse at 50% 0,rgba(65,129,168,.2),transparent 70%),rgba(8,31,54,.96)!important}
+@media(max-width:760px){.natal-option,.tt-card,.vela-shell{background-color:#0b2946}}
+</style>
+
 </head>
 <body><button class="alma-sound-toggle" id="almaSoundToggle" type="button" aria-pressed="false" aria-label="Activar música ambiental">♫ <span>Activar sonido</span></button>
 
