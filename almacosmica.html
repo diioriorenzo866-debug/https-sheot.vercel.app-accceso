@@ -59,6 +59,14 @@ h2{font-size:clamp(44px,5.6vw,80px);margin-bottom:20px}
 .pillar .glyph{font-size:34px;color:var(--gold);margin-bottom:22px;line-height:1}
 .pillar h3{font-size:38px;margin-bottom:14px}
 .pillar p{color:var(--mute)}
+  .natal-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px;text-align:left}
+  .natal-option{padding:30px 26px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(42,31,53,.88),rgba(29,20,36,.94));position:relative}
+  .natal-option .glyph{font-size:30px;color:var(--gold);margin:0 0 18px;line-height:1}
+  .natal-option h3{font:500 29px/1.08 var(--serif);margin:0 0 14px;color:var(--bone)}
+  .natal-option p{margin:0;color:var(--mute);font-size:13px;line-height:1.8}
+  .natal-cta{margin:30px 0 0;text-align:center}
+  @media(max-width:760px){.natal-options{grid-template-columns:1fr}.natal-option{padding:26px 22px}}
+
 
 /* Tarot */
 .spreads{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px}
@@ -293,12 +301,24 @@ body{position:relative;isolation:isolate}body:before{content:"";position:fixed;i
   <p class="kicker">Astrología</p>
   <h2>Tu carta astral</h2>
   <p class="intro">Una lectura personalizada de tu mapa de nacimiento, con tus posiciones planetarias, Ascendente, casas y aspectos.</p>
-  <div class="pillar">
-    <div class="glyph">☉</div>
-    <h3>Un mapa único de tu cielo</h3>
-    <p>La carta astral completa es un servicio pago. El formulario con tus datos de nacimiento y el acceso a la lectura se habilitarán únicamente después de confirmar el pago correspondiente.</p>
-    <p style="margin-top:24px"><a class="btn btn-primary" href="servicios.html#astrologia">Ver servicios y valores de astrología</a></p>
+  <div class="natal-options">
+    <article class="natal-option">
+      <div class="glyph">☉</div>
+      <h3>Carta natal completa</h3>
+      <p>Un recorrido profundo por tu mapa de nacimiento: Sol, Luna, Ascendente, planetas, casas y aspectos. Descubrí qué simbolizan tus energías, talentos, emociones, vínculos y desafíos, y cómo se integran en tu personalidad.</p>
+    </article>
+    <article class="natal-option">
+      <div class="glyph">✧</div>
+      <h3>Carta natal con informe PDF</h3>
+      <p>Tu lectura natal presentada en un documento digital para conservar, releer y consultar cuando quieras. Una guía organizada de tus posiciones planetarias y sus significados, con una interpretación pensada para volver a tu propio mapa.</p>
+    </article>
+    <article class="natal-option">
+      <div class="glyph">☽</div>
+      <h3>Carta natal infantil</h3>
+      <p>Una mirada astrológica del mapa de nacimiento de niños y niñas, enfocada en reconocer simbólicamente sus cualidades, sensibilidad, intereses y potencial. Una herramienta para que madres, padres y acompañantes comprendan mejor su mundo y respeten su singularidad.</p>
+    </article>
   </div>
+  <p class="natal-cta"><a class="btn btn-primary" href="servicios.html#astrologia">Quiero hacer mi carta natal</a></p>
 </section>
 
 <section class="section" id="tarot">
