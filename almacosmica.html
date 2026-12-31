@@ -1580,7 +1580,7 @@ h2{font-style:italic}
     var status=panel.querySelector('.am-pago-status');
     pay.disabled=true;status.hidden=false;status.className='am-pago-status';status.textContent='Preparando el pago seguro con Ualá Bis…';
     try{
-      var response=await fetch('https://kakenaucwygnoiyxnezx.supabase.co/functions/v1/crear-checkout-uala',{
+      var response=await fetch('https://kakenaucwygnoiyxnezx.supabase.co/functions/v1/crear-checkout-uala-stage',{
         method:'POST',
         headers:{'Content-Type':'application/json','apikey':'sb_publishable_AdPTg6hHdZ_niV8l21oLYw_lxFesvpN'},
         body:JSON.stringify({slug:pay.dataset.service})
