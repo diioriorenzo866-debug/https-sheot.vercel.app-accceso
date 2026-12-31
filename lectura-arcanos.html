@@ -1,0 +1,244 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tu lectura de arcanos · Alma Cósmica</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"><style>
+:root{--ink:#1d1424;--ink2:#2a1f35;--bone:#f3ece0;--mute:#b9abc2;--gold:#d9b470;--line:rgba(243,236,224,.14);--serif:'Cormorant Garamond',Georgia,serif;--sans:'Montserrat',system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,rgba(111,70,123,.25),transparent 50%),var(--ink);color:var(--bone);font:300 15px/1.7 var(--sans);min-height:100vh}.top{padding:20px 5vw;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}.brand{font:600 13px var(--sans);letter-spacing:.24em;color:var(--gold);text-decoration:none}.back{font-size:11px;color:var(--mute);text-decoration:none}.wrap{width:min(1100px,90vw);margin:auto;padding:60px 0 90px;text-align:center}.kicker{color:var(--gold);font-size:10px;letter-spacing:.3em;text-transform:uppercase}.wrap h1{font:500 clamp(48px,8vw,78px)/.98 var(--serif);margin:14px 0}.lead{max-width:700px;margin:0 auto 38px;color:var(--mute)}.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}.result{padding:22px 18px;border:1px solid var(--line);background:rgba(42,31,53,.7);text-align:left}.position{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}.glyph{font-size:38px;color:var(--gold);text-align:center;margin:12px}.roman{text-align:center;color:var(--mute);font-size:11px;letter-spacing:.2em}.name{text-align:center;font:500 30px/1.05 var(--serif);margin:8px 0}.orientation{text-align:center;color:var(--gold);font-size:9px;letter-spacing:.18em;text-transform:uppercase}.meaning{margin-top:18px;color:var(--mute);font-size:13px}.meaning strong{display:block;color:var(--bone);font:500 23px/1.1 var(--serif);margin-bottom:8px}.synthesis{max-width:780px;margin:32px auto;padding:30px;border:1px solid var(--gold);background:rgba(42,31,53,.6);text-align:left}.synthesis h2{font:500 36px var(--serif);margin:0 0 10px}.synthesis p{color:var(--mute)}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-block;padding:14px 22px;border:1px solid var(--gold);background:transparent;color:var(--bone);font:500 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none}.btn-primary{background:var(--gold);color:var(--ink)}.error{color:#e39a86}@media(max-width:600px){.wrap{padding:42px 0 70px}.result{padding:18px 14px}}
+</style></head><body><header class="top"><a class="brand" href="almacosmica.html">ALMA CÓSMICA</a><a class="back" href="almacosmica.html#arcanos">← Volver a los arcanos</a></header><main class="wrap"><p class="kicker">Tu consulta · Arcanos mayores</p><h1>Tu lectura completa</h1><p class="lead">Estas son las cartas que elegiste. Leé cada posición con calma y después observá cómo se conectan entre sí. La tirada es una guía simbólica para reflexionar, no una predicción cerrada.</p><div class="results" id="results"></div><section class="synthesis" id="synthesis"></section><div class="actions"><a class="btn btn-primary" href="almacosmica.html#arcanos">Hacer otra tirada</a><a class="btn" href="almacosmica.html">Volver al inicio</a></div></main><script>
+const ROMAN = ["0", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI"];
+const signAt = lon => SIGNS[Math.floor(norm(lon) / 30)];
+const degIn = lon => { const v = norm(lon) % 30, d = Math.floor(v), m = Math.floor((v - d) * 60); return `${d}° ${String(m).padStart(2, "0")}′`; };
+const houseOf = (lon, asc) => Math.floor(norm(lon - asc) / 30) + 1;
+const fmtDate = (ms, opts) => new Date(ms).toLocaleDateString("es-AR", { timeZone: "America/Argentina/Buenos_Aires", ...opts });
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ---------- Rueda astrológica (SVG) ---------- */
+function wheelSVG(c) {
+  const C = 330;
+  const P = (lon, r) => { const t = (lon - c.asc + 180) * RAD_; return [(C + r * Math.cos(t)).toFixed(1), (C - r * Math.sin(t)).toFixed(1)]; };
+  const ln = (l1, r1, l2, r2, cls) => { const [x1, y1] = P(l1, r1), [x2, y2] = P(l2, r2); return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cls}"/>`; };
+  const tx = (lon, r, text, cls) => { const [x, y] = P(lon, r); return `<text x="${x}" y="${y}" class="${cls}" text-anchor="middle" dominant-baseline="central">${text}</text>`; };
+  let s = `<circle cx="${C}" cy="${C}" r="300" class="w-out"/><circle cx="${C}" cy="${C}" r="255" class="w-band"/><circle cx="${C}" cy="${C}" r="150" class="w-inner"/>`;
+  for (let k = 0; k < 12; k++) {
+    s += ln(k * 30, 255, k * 30, 300, "w-line");
+    s += tx(k * 30 + 15, 277, SIGNS[k].g + "\uFE0E", "w-sign");
+  }
+  for (let i = 0; i < 12; i++) {
+    const lon = c.asc + 30 * i;
+    s += ln(lon, 150, lon, 255, i === 0 ? "w-asc" : "w-cusp");
+    s += tx(lon + 15, 132, i + 1, "w-house");
+  }
+  c.aspects.forEach(a => {
+    const A = c.bodies[a.a], B = c.bodies[a.b];
+    s += ln(A.lon, 118, B.lon, 118, `w-asp ${a.k}`);
+  });
+  const order = c.bodies.map((b, i) => i).sort((p, q) => norm(c.bodies[p].lon) - norm(c.bodies[q].lon));
+  let prev = -99, lvl = 0;
+  order.forEach(i => {
+    const b = c.bodies[i];
+    lvl = (norm(b.lon) - prev < 9) ? 1 - lvl : 0;
+    prev = norm(b.lon);
+    const rg = lvl ? 238 : 222, rd = lvl ? 214 : 199;
+    s += tx(b.lon, rg, b.g + "\uFE0E", "w-pl");
+    s += tx(b.lon, rd, Math.floor(norm(b.lon) % 30) + "°", "w-deg");
+  });
+  s += tx(c.asc, 318, "AC", "w-axis");
+  s += tx(c.mc, 318, "MC", "w-axis");
+  return `<svg viewBox="0 0 660 660" role="img" aria-label="Rueda astrológica">${s}</svg>`;
+}
+
+/* ---------- Cielo de hoy (hero) ---------- */
+function renderSky() {
+  const now = Date.now();
+  const c = natal(now, -34.6037, -58.3816);
+  $("#skyWheel").outerHTML = wheelSVG(c).replace("<svg", '<svg id="skyWheel"');
+  $("#skyCaption").textContent = `Cielo de hoy · Buenos Aires · ${fmtDate(now, { day: "numeric", month: "long", year: "numeric" })}`;
+  return c;
+}
+
+/* ---------- Fase lunar ---------- */
+function moonSVG(D) {
+  const r = 80, c = 90;
+  const w = D > 180 ? 360 - D : D;
+  const rx = r * Math.abs(Math.cos(w * RAD_));
+  const sweep = w < 90 ? 0 : 1;
+  const path = `M ${c} ${c - r} A ${r} ${r} 0 0 1 ${c} ${c + r} A ${rx.toFixed(2)} ${r} 0 0 ${sweep} ${c} ${c - r} Z`;
+  const flip = D > 180 ? ` transform="translate(180 0) scale(-1 1)"` : "";
+  return `<svg viewBox="0 0 180 180" role="img" aria-label="Fase de la Luna"><circle cx="${c}" cy="${c}" r="${r}" fill="#2e2238" stroke="#d9b470" stroke-width="1"/><path d="${path}" fill="#f3ece0"${flip}/></svg>`;
+}
+
+function renderMoon(sky) {
+  const now = Date.now();
+  const D = sky.phase;
+  const name = MOON_NAMES[Math.floor((D + 22.5) / 45) % 8];
+  const illum = Math.round((1 - Math.cos(D * RAD_)) / 2 * 100);
+  const moonLon = sky.bodies[1].lon;
+  $("#moonSvg").innerHTML = moonSVG(D);
+  $("#moonName").textContent = name;
+  $("#moonIllum").textContent = `Iluminación: ${illum}%`;
+  $("#moonSign").textContent = `Luna en ${signAt(moonLon).n} · ${signAt(moonLon).kw}`;
+  const ev = nextPhases(now, 45).slice(0, 6);
+  $("#moonEvents").innerHTML = ev.map(e => `<li><span class="ev-name">${esc(e.name)}</span><span class="ev-date">${fmtDate(e.ms, { day: "numeric", month: "long" })}</span></li>`).join("");
+}
+
+/* ---------- Tarot: tiradas ---------- */
+const SPREADS = {
+  dia: { labels: ["Energía de hoy"] },
+  pasado: { labels: ["Pasado", "Presente", "Futuro"] },
+  cruz: { labels: ["Situación", "Desafío", "Consejo", "Influencia", "Resultado"] }
+};
+let spread = "dia";
+
+function faceHTML(card, rev) {
+  return `<div class="face${rev ? " rev" : ""}"><span class="rom">${ROMAN[ARCANA.indexOf(card)]}</span><span class="sym">${card.g}\uFE0E</span><span class="nm">${esc(card.n)}</span><span class="st">${rev ? "Invertida" : "Derecha"}</span></div>`;
+}
+
+function tirar() {
+  const deck = shuffle(ARCANA.slice());
+  const labels = SPREADS[spread].labels;
+  const drawn = labels.map((label, i) => ({ label, card: deck[i], rev: Math.random() < 0.3 }));
+  $("#tirada").innerHTML = drawn.map((d, i) => `
+    <div class="slot">
+      <div class="slot-label">${esc(d.label)}</div>
+      <button class="tcard" type="button" data-i="${i}" aria-label="Revelar ${esc(d.label)}">
+        <div class="tcard-in"><div class="back"><span>✦</span></div>${faceHTML(d.card, d.rev)}</div>
+      </button>
+      <div class="slot-text" id="t${i}">Tocá la carta para revelarla.</div>
+    </div>`).join("");
+  $("#tirada").dataset.deck = JSON.stringify(drawn.map(d => ({ id: ARCANA.indexOf(d.card), rev: d.rev })));
+  $("#revelarTodas").hidden = drawn.length === 1;
+}
+
+function reveal(btn) {
+  if (btn.classList.contains("is-open")) return;
+  btn.classList.add("is-open");
+  const i = Number(btn.dataset.i);
+  const d = JSON.parse($("#tirada").dataset.deck)[i];
+  const card = ARCANA[d.id];
+  const [kw, txt] = d.rev ? card.rev : card.up;
+  $("#t" + i).innerHTML = `<strong>${esc(card.n)}${d.rev ? " · invertida" : ""}</strong>${esc(kw)}. ${esc(txt)}`;
+}
+
+/* Tirada interactiva de arcanos mayores */
+let arcanaOrder=[],arcanaPicked=[],arcanaReady=false;
+function initArcanaDraw(){
+ const count=$("#arcanaCount"),deck=$("#arcanaDeck"),hint=$("#arcanaHint");
+ const update=()=>{$("#arcanaSelected").textContent=arcanaPicked.length+" de "+count.value+" cartas elegidas";$("#readArcana").disabled=!arcanaReady||arcanaPicked.length!==Number(count.value)};
+ function renderDeck(){deck.innerHTML=arcanaOrder.map((id,i)=>'<button class="arcana-back" type="button" data-card="'+id+'" aria-label="Elegir carta '+(i+1)+'"><span>✦</span></button>').join("");deck.querySelectorAll(".arcana-back").forEach(btn=>btn.addEventListener("click",()=>{const id=Number(btn.dataset.card),max=Number(count.value);if(arcanaPicked.includes(id)||arcanaPicked.length>=max)return;arcanaPicked.push(id);btn.classList.add("selected");btn.disabled=true;hint.textContent=arcanaPicked.length===max?"Ya elegiste tus cartas. Ahora podés leer tu tirada.":"Elegí "+(max-arcanaPicked.length)+" carta(s) más.";update()}))}
+ function shuffle(){arcanaReady=false;arcanaPicked=[];arcanaOrder=Array.from({length:22},(_,i)=>i).sort(()=>Math.random()-.5);deck.classList.remove("shuffling");void deck.offsetWidth;deck.classList.add("shuffling");renderDeck();hint.textContent="El mazo se está mezclando…";$("#readArcana").disabled=true;update();setTimeout(()=>{arcanaReady=true;hint.textContent="Elegí "+count.value+" carta(s) boca abajo.";deck.classList.remove("shuffling");update()},750)}
+ count.addEventListener("change",()=>{if(arcanaReady)shuffle();else update()});$("#shuffleArcana").addEventListener("click",shuffle);
+ $("#readArcana").addEventListener("click",()=>{if(arcanaPicked.length!==Number(count.value))return;const chosen=arcanaPicked.map(id=>id+":"+(Math.random()<.28?"1":"0")).join(",");location.href="lectura-arcanos.html?cards="+encodeURIComponent(chosen)});
+ shuffle();
+}
+
+/* ---------- Arcanos ---------- */
+function renderArcana() {
+  $("#grid").innerHTML = ARCANA.map((c, i) => `
+    <button class="arc" type="button" data-i="${i}">
+      <span class="rom">${ROMAN[i]}</span>
+      <span class="gl">${c.g}\uFE0E</span>
+      <span class="nm">${esc(c.n)}</span>
+    </button>`).join("");
+}
+
+function openArcana(i) {
+  const c = ARCANA[i];
+  $("#modalBody").innerHTML = `
+    <div class="m-rom">ARCANO ${ROMAN[i]}</div>
+    <h3 id="modalTitle">${esc(c.n)}</h3>
+    <div class="m-glyph">${c.g}\uFE0E</div>
+    <div class="modal-cols">
+      <div><h4>Derecha</h4><p class="kw">${esc(c.up[0])}</p><p>${esc(c.up[1])}</p></div>
+      <div><h4>Invertida</h4><p class="kw">${esc(c.rev[0])}</p><p>${esc(c.rev[1])}</p></div>
+    </div>`;
+  $("#modal").hidden = false;
+}
+
+/* ---------- Signos ---------- */
+function renderSigns() {
+  $("#signosGrid").innerHTML = SIGNS.map(s => `
+    <article class="sign">
+      <div class="gl">${s.g}\uFE0E</div>
+      <h3>${s.n}</h3>
+      <div class="meta">${s.el} · ${s.mod}<br>Regido por ${s.ruler}</div>
+      <span class="kw">${esc(s.kw)}</span>
+      <p>${esc(s.txt)}</p>
+    </article>`).join("");
+}
+
+/* ---------- Bienestar ---------- */
+function renderWellness() {
+  $("#rituales").innerHTML = RITUALES.map(r => `
+    <article class="ritual ${r.cls}">
+      <div class="el">${r.el}</div>
+      <h3>${esc(r.t)}</h3>
+      <p>${esc(r.txt)}</p>
+    </article>`).join("");
+  $("#prompts").innerHTML = PREGUNTAS.map(q => `<li>${esc(q)}</li>`).join("");
+}
+
+const BREATH = [
+  { t: "Inhalá", ms: 4000, s: 1.35 },
+  { t: "Retené", ms: 7000, s: 1.35 },
+  { t: "Exhalá", ms: 8000, s: 0.7 }
+];
+let breathTimer = null, breathIdx = 0;
+function breathStep() {
+  const p = BREATH[breathIdx];
+  const circle = $("#breathCircle");
+  circle.style.transition = `transform ${p.ms}ms ease-in-out`;
+  circle.style.transform = `scale(${p.s})`;
+  $("#breathLabel").textContent = p.t;
+  breathTimer = setTimeout(() => { breathIdx = (breathIdx + 1) % BREATH.length; breathStep(); }, p.ms);
+}
+function breathToggle() {
+  const btn = $("#breathBtn");
+  if (breathTimer) {
+    clearTimeout(breathTimer); breathTimer = null; breathIdx = 0;
+    $("#breathCircle").style.transition = "transform .8s ease-in-out";
+    $("#breathCircle").style.transform = "scale(.7)";
+    $("#breathLabel").textContent = "Listo cuando quieras";
+    btn.textContent = "Empezar";
+  } else {
+    btn.textContent = "Pausar";
+    breathStep();
+  }
+}
+
+/* ---------- Eventos ---------- */
+function init() {
+  const sky = renderSky();
+  renderMoon(sky);
+  renderArcana();
+  renderSigns();
+  renderWellness();
+
+  document.querySelectorAll(".spread").forEach(b => b.addEventListener("click", () => {
+    spread = b.dataset.spread;
+    document.querySelectorAll(".spread").forEach(x => x.classList.toggle("is-on", x === b));
+    $("#obtenerLectura").href = "tarot.html?spread=" + encodeURIComponent(spread);
+  }));
+  initArcanaDraw();
+  $("#grid").addEventListener("click", e => {
+    const b = e.target.closest(".arc");
+    if (b) openArcana(Number(b.dataset.i));
+  });
+  const close = () => { $("#modal").hidden = true; };
+  $("#modalClose").addEventListener("click", close);
+  $("#modal").addEventListener("click", e => { if (e.target.id === "modal") close(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  $("#breathBtn").addEventListener("click", breathToggle);
+}
+
+init();
+</script>
+</body>
+</html
+const params=new URLSearchParams(location.search),raw=params.get("cards")||"",positions={1:["Mensaje del momento"],3:["Pasado","Presente","Futuro"],5:["Situación","Desafío","Consejo","Influencia","Resultado"]};
+const selected=raw.split(",").filter(Boolean).map(part=>{const [id,rev]=part.split(":").map(Number);return {id,rev:!!rev}}).filter(x=>Number.isInteger(x.id)&&x.id>=0&&x.id<ARCANA.length);
+const labels=positions[selected.length]||selected.map((_,i)=>"Carta "+(i+1));
+const results=document.getElementById("results");
+if(!selected.length){results.innerHTML='<p class="error">No encontramos una tirada válida. Volvé a mezclar el mazo y elegí tus cartas.</p>';}
+else{
+ results.innerHTML=selected.map((item,i)=>{const c=ARCANA[item.id],m=item.rev?c.rev:c.up;return '<article class="result"><div class="position">'+labels[i]+'</div><div class="roman">ARCANO '+c.r+'</div><div class="glyph">'+c.g+'</div><div class="name">'+c.n+'</div><div class="orientation">'+(item.rev?"Posición invertida":"Posición derecha")+'</div><div class="meaning"><strong>'+m[0]+'</strong>'+m[1]+'</div></article>'}).join("");
+ const themes=selected.map(item=>{const c=ARCANA[item.id],m=item.rev?c.rev:c.up;return c.n+(item.rev?" invertida":"")+" — "+m[0].toLowerCase()}).join("; ");
+ const focus=selected.length===1?"El mensaje central de esta carta invita a observar qué está activo en vos ahora mismo.":selected.length===3?"El pasado muestra el aprendizaje que te acompaña; el presente señala la energía disponible hoy; el futuro representa una tendencia posible si seguís transitando este camino.":"La situación describe el punto de partida; el desafío señala aquello que pide atención; el consejo ofrece una perspectiva para actuar; la influencia muestra un factor que rodea el proceso; y el resultado representa una posibilidad, no un destino inevitable.";
+ document.getElementById("synthesis").innerHTML="<h2>Interpretación de la tirada</h2><p>"+focus+"</p><p>En conjunto, tus arcanos hablan de: <strong>"+themes+"</strong>. Buscá los puntos de encuentro entre los mensajes: ¿qué tema se repite?, ¿qué te invita a cambiar de perspectiva?, ¿qué acción pequeña y concreta podrías tomar?</p><p>Tomá esta lectura como un espejo simbólico para pensar tus decisiones con libertad y criterio propio.</p>";
+}
+</script></body></html>
