@@ -725,15 +725,19 @@ body:before{background-image:linear-gradient(90deg,rgba(5,22,41,.9),rgba(7,31,55
   <div class="rituals" id="rituales"></div>
 
   <div class="breath">
-    <div class="breath-stage">
-      <span class="breath-label" id="breathLabel">Listo cuando quieras</span>
-      <div class="breath-circle" id="breathCircle"></div>
+    <div class="breath-main">
+      <div class="breath-stage">
+        <span class="breath-label" id="breathLabel">Listo cuando quieras</span>
+        <div class="breath-circle" id="breathCircle"></div>
+      </div>
+      <div class="breath-content">
+        <p class="kicker">Ejercicio guiado</p>
+        <h3>Respiración 4 · 7 · 8</h3>
+        <p>Inhalá por la nariz contando cuatro, retené siete y exhalá despacio contando ocho. Tres o cuatro vueltas bastan para notar la diferencia.</p>
+        <button class="btn btn-primary" id="breathBtn" type="button">Empezar</button>
+      </div>
     </div>
-    <div class="breath-content">
-      <p class="kicker">Ejercicio guiado</p>
-      <h3>Respiración 4 · 7 · 8</h3>
-      <p>Inhalá por la nariz contando cuatro, retené siete y exhalá despacio contando ocho. Tres o cuatro vueltas bastan para notar la diferencia.</p>
-      <button class="btn btn-primary" id="breathBtn" type="button">Empezar</button>
+    <div class="prompts-panel">
       <h3 class="prompts-title">Preguntas para escribir</h3>
       <ul class="prompts" id="prompts"></ul>
     </div>
@@ -812,12 +816,12 @@ body:before{background-image:linear-gradient(90deg,rgba(5,22,41,.9),rgba(7,31,55
           <circle cx="364" cy="132" r="6"/><circle cx="455" cy="132" r="6"/><circle cx="410" cy="154" r="6"/>
         </g>
         <g fill="#d3c8b6" font-family="Montserrat, sans-serif" font-size="11" letter-spacing="1.5">
-          <text x="143" y="224" text-anchor="middle">PLANTAR</text><text x="410" y="224" text-anchor="middle">PALMAR</text>
+          
         </g>
       </svg>
     </div>
     <div class="reflex-guide-copy">
-      <p class="kicker">Guía rápida</p>
+      <p class="kicker reflex-guide-label">Guía rápida <span>PLANTAR</span><span>PALMAR</span></p>
       <h3>Suave, presente y sin forzar</h3>
       <p>Los puntos del dibujo son referencias generales para orientar el contacto, no un mapa diagnóstico ni una correspondencia con órganos. La presión debe ser cómoda y nunca dolorosa.</p>
       <p class="reflex-note">La reflexología se presenta aquí como práctica complementaria de bienestar y relajación. No diagnostica, trata ni previene enfermedades, y no reemplaza la atención médica. Evitá masajear zonas lesionadas, inflamadas o doloridas; si tenés dudas, consultá con un profesional de salud.</p>
@@ -1426,53 +1430,71 @@ init();
 </script>
 <!-- DISEÑO ALMA CÓSMICA: pegar justo antes de 
 <style id="bienestar-reflexologia-styles">
-#bienestar,#reflexologia{scroll-margin-top:112px;padding:48px 5vw 52px}
-#bienestar>.intro{margin-bottom:28px}
-#bienestar .rituals{gap:16px}
-#bienestar .ritual{padding-top:18px}
-#bienestar .ritual h3{font-size:29px;margin-bottom:8px}
-#bienestar .breath{max-width:1120px;margin:38px auto 0;gap:38px;align-items:center}
-#bienestar .breath-stage{height:270px;min-width:0;align-items:center;justify-content:center}
-#bienestar .breath-label{top:0;bottom:auto;left:0;right:0;text-align:center;font-size:25px}
-#bienestar .breath-circle{width:150px;height:150px}
-#bienestar .breath-content h3{font-size:clamp(34px,3.6vw,48px);margin:0 0 12px}
-#bienestar .breath-content p{margin-bottom:16px}
-#bienestar .prompts-title{margin-top:28px!important}
-#bienestar .prompts{margin-top:12px}
-#bienestar .prompts li{padding:11px 0;font-size:22px}
+/* Bienestar + Reflexología: composición compacta */
+#bienestar,#reflexologia{scroll-margin-top:124px;padding:28px 5vw 30px}
+#bienestar>.kicker,#reflexologia>.kicker{margin-bottom:6px}
+#bienestar>h2,#reflexologia>h2{font-size:clamp(32px,4vw,48px);margin:0 0 7px}
+#bienestar>.intro,#reflexologia>.intro{font-size:13px;line-height:1.4;margin:0 0 14px;max-width:64em}
+#bienestar .rituals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+#bienestar .ritual{min-width:0;padding:10px 11px;border:1px solid rgba(240,196,108,.38);border-top:2px solid;background:rgba(11,15,46,.7)}
+#bienestar .ritual .el{font-size:9px;margin:0 0 3px}
+#bienestar .ritual h3{font-size:23px;line-height:1;margin:0 0 4px}
+#bienestar .ritual p{font-size:11px;line-height:1.3;margin:0}
+#bienestar .breath{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:10px;align-items:stretch;max-width:1120px;margin:14px auto 0}
+#bienestar .breath-main,#bienestar .prompts-panel{min-width:0;border:1px solid rgba(240,196,108,.38);background:rgba(11,15,46,.76);padding:11px}
+#bienestar .breath-main{display:grid;grid-template-columns:116px minmax(0,1fr);align-items:center;gap:10px}
+#bienestar .breath-stage{height:142px;min-width:0;display:flex;align-items:center;justify-content:center}
+#bienestar .breath-label{top:0;bottom:auto;left:0;right:0;text-align:center;font-size:12px;line-height:1.2}
+#bienestar .breath-circle{width:88px;height:88px}
+#bienestar .breath-content .kicker{font-size:9px;margin:0 0 4px}
+#bienestar .breath-content h3{font-size:clamp(23px,2.4vw,31px);line-height:1;margin:0 0 6px}
+#bienestar .breath-content p{font-size:11px;line-height:1.35;margin:0 0 8px}
+#bienestar #breathBtn{padding:8px 14px;font-size:9px}
+#bienestar .prompts-title{font-size:25px;line-height:1;margin:0 0 7px}
+#bienestar .prompts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;list-style:none;padding:0;margin:0}
+#bienestar .prompts li{min-width:0;padding:8px 9px;border:1px solid rgba(240,196,108,.2);font:500 16px/1.25 var(--serif)}
 #reflexologia{position:relative;isolation:isolate;background:linear-gradient(145deg,rgba(18,24,65,.88),rgba(11,15,46,.98));border-top:1px solid rgba(240,196,108,.24);border-bottom:1px solid rgba(240,196,108,.24)}
-#reflexologia:before{content:"";position:absolute;inset:16px;border:1px solid rgba(240,196,108,.12);pointer-events:none;z-index:-1}
+#reflexologia:before{content:"";position:absolute;inset:9px;border:1px solid rgba(240,196,108,.12);pointer-events:none;z-index:-1}
 #reflexologia>.kicker,#reflexologia>h2,#reflexologia>.intro{position:relative}
-#reflexologia>.intro{margin-bottom:30px}
-.reflex-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:1120px;margin:0 auto}
-.reflex-card{padding:24px 25px;border:1px solid rgba(240,196,108,.42);background:linear-gradient(145deg,rgba(20,26,69,.88),rgba(11,15,46,.94));box-shadow:inset 0 0 24px rgba(131,181,195,.035)}
-.reflex-number{display:block;margin-bottom:10px;color:#83b5c3;font:500 10px var(--sans);letter-spacing:.22em}
-.reflex-card h3{font:500 31px/1.05 var(--serif);margin:0 0 12px;color:#f0c46c}
-.reflex-card p{font-size:13px;line-height:1.7;color:#d3c8b6}
-.reflex-card .reflex-zones{margin-bottom:7px}
-.reflex-card .reflex-zones strong{color:#f8e7c4}
-.reflex-card .reflex-time{margin-bottom:14px;color:#83b5c3;font-size:11px;letter-spacing:.04em}
-.reflex-card ol{margin:0;padding-left:19px;color:#d3c8b6;font-size:13px;line-height:1.75}
-.reflex-card li{padding:2px 0 2px 3px}
-.reflex-guide{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:28px;max-width:1120px;margin:28px auto 0;padding:22px 24px;border:1px solid rgba(240,196,108,.32);background:rgba(8,13,40,.55)}
-.reflex-map svg{display:block;width:100%;height:auto;max-height:250px}
-.reflex-guide-copy h3{font:500 34px/1.05 var(--serif);margin:0 0 12px;color:#f0c46c}
-.reflex-guide-copy p{font-size:13px;line-height:1.75;color:#d3c8b6;margin:0 0 12px}
-.reflex-guide-copy .reflex-note{padding-top:12px;border-top:1px solid rgba(240,196,108,.22);font-size:12px;color:#b9cbd3}
-@media(max-width:760px){
- #bienestar,#reflexologia{padding:42px 5vw 46px}
- #bienestar .rituals{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
- #bienestar .breath{grid-template-columns:1fr;gap:16px;margin-top:28px}
- #bienestar .breath-stage{height:220px}
- #bienestar .breath-label{font-size:23px}
- .reflex-grid{grid-template-columns:1fr}
- .reflex-guide{grid-template-columns:1fr;gap:12px;padding:18px}
- .reflex-map svg{max-height:210px}
+#reflexologia>.intro{margin-bottom:12px}
+#reflexologia .reflex-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;max-width:1200px;margin:0 auto}
+#reflexologia .reflex-card{min-width:0;padding:10px 11px;border:1px solid rgba(240,196,108,.42);background:linear-gradient(145deg,rgba(20,26,69,.88),rgba(11,15,46,.94));box-shadow:inset 0 0 16px rgba(131,181,195,.035)}
+#reflexologia .reflex-number{display:block;margin:0 0 4px;color:#83b5c3;font:500 9px/1.2 var(--sans);letter-spacing:.15em}
+#reflexologia .reflex-card h3{font:500 22px/1 var(--serif);margin:0 0 6px;color:#f0c46c}
+#reflexologia .reflex-card p{font-size:10.5px;line-height:1.3;color:#d3c8b6;margin:0 0 5px}
+#reflexologia .reflex-card .reflex-zones strong{color:#f8e7c4}
+#reflexologia .reflex-card .reflex-time{margin-bottom:6px;color:#83b5c3;font-size:9px;letter-spacing:.02em}
+#reflexologia .reflex-card ol{margin:0;padding-left:15px;color:#d3c8b6;font-size:10.5px;line-height:1.3}
+#reflexologia .reflex-card li{padding:1px 0 1px 2px}
+#reflexologia .reflex-guide{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);align-items:center;gap:10px;max-width:1200px;margin:10px auto 0;padding:9px 11px;border:1px solid rgba(240,196,108,.32);background:rgba(8,13,40,.55)}
+#reflexologia .reflex-map svg{display:block;width:100%;height:auto;max-height:100px}
+#reflexologia .reflex-guide-label{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 4px;color:#f0c46c;font-size:9px;letter-spacing:.16em}
+#reflexologia .reflex-guide-label span{display:inline-block;padding:2px 6px;border:1px solid rgba(240,196,108,.38);border-radius:999px;color:#83b5c3;font-size:8px;letter-spacing:.12em}
+#reflexologia .reflex-guide-copy h3{font:500 22px/1 var(--serif);margin:0 0 5px;color:#f0c46c}
+#reflexologia .reflex-guide-copy p{font-size:10px;line-height:1.35;color:#d3c8b6;margin:0 0 5px}
+#reflexologia .reflex-guide-copy .reflex-note{padding-top:5px;border-top:1px solid rgba(240,196,108,.22);font-size:9px;line-height:1.3;color:#b9cbd3;margin:0}
+@media(max-width:980px){
+ #bienestar .rituals,#reflexologia .reflex-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #bienestar .breath{grid-template-columns:1fr}
+ #bienestar .breath-main{grid-template-columns:116px minmax(0,1fr)}
+ #reflexologia .reflex-guide{grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr)}
 }
-@media(max-width:460px){
- #bienestar .rituals{grid-template-columns:1fr}
- .reflex-card{padding:21px 19px}
- .reflex-card h3{font-size:28px}
+@media(max-width:600px){
+ #bienestar,#reflexologia{padding:24px 5vw 26px;scroll-margin-top:116px}
+ #bienestar>h2,#reflexologia>h2{font-size:32px}
+ #bienestar .rituals,#reflexologia .reflex-grid{grid-template-columns:1fr;gap:8px}
+ #bienestar .ritual{padding:10px}
+ #bienestar .breath{grid-template-columns:1fr;gap:8px;margin-top:10px}
+ #bienestar .breath-main{grid-template-columns:88px minmax(0,1fr);gap:8px;padding:9px}
+ #bienestar .breath-stage{height:116px}
+ #bienestar .breath-circle{width:68px;height:68px}
+ #bienestar .breath-label{font-size:10px}
+ #bienestar .prompts-panel{padding:10px}
+ #bienestar .prompts{gap:5px}
+ #bienestar .prompts li{font-size:15px;padding:7px}
+ #reflexologia .reflex-card{padding:10px 11px}
+ #reflexologia .reflex-guide{grid-template-columns:1fr;gap:6px;padding:9px}
+ #reflexologia .reflex-map svg{max-height:78px}
 }
 </style>
 </body>, al final de almacosmica.html -->
