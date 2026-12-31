@@ -82,17 +82,20 @@ h2{font-size:clamp(44px,5.6vw,80px);margin-bottom:20px}
 @media(max-width:650px){.natal-chart-art{margin:28px auto 36px}.natal-chart-art svg{min-height:270px}.natal-chart-art .chart-caption{left:5%;top:12%;transform:none;width:42%}.natal-chart-art .chart-caption small{font-size:7px;margin-bottom:8px}.natal-chart-art .chart-caption strong{font-size:27px}.natal-chart-art .chart-caption span{font-size:8px;margin-top:8px}.natal-chart-art:after{inset:7px}}
 
 /* Tarot · tarjetas de acceso a las tiradas */
+/* Tarot · tarjetas de acceso a las tiradas */
+.tt-card-art{display:block;width:100%;max-width:240px;height:170px;overflow:visible;filter:drop-shadow(0 5px 9px rgba(0,0,0,.35))}
+.tt-card-art rect[stroke="#f28a24"]{filter:drop-shadow(0 0 2px rgba(242,138,36,.35))}
 .tt-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:1200px;margin:34px auto 48px}
 .tt-card{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;padding:28px 22px 26px;border:1px solid rgba(217,180,112,.35);background:linear-gradient(160deg,#2a1f35,#17111f);color:#f3ece0;transition:transform .25s,border-color .25s,box-shadow .25s}
 .tt-card:hover{transform:translateY(-5px);border-color:#d9b470;box-shadow:0 16px 38px rgba(0,0,0,.2)}
-.tt-card-art{display:block;width:100%;max-width:220px;height:150px}
+.tt-card-art{display:block;width:100%;max-width:240px;height:170px;overflow:visible;filter:drop-shadow(0 5px 9px rgba(0,0,0,.35))}
 .tt-card h3{margin:18px 0 8px;font:500 29px/1.05 var(--serif);color:#f3ece0}
 .tt-card p{flex:1;margin:0 0 18px;font-size:13px;line-height:1.7;color:#cfc4d6}
 .tt-meta{margin:0 0 20px;color:#d9b470;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
 .tt-btn{display:inline-block;padding:13px 22px;border:1px solid #d9b470;background:transparent;color:#d9b470;text-decoration:none;font:500 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;transition:background .2s,color .2s}
 .tt-btn:hover,.tt-btn:focus-visible{background:#d9b470;color:#17111f}
 @media(max-width:980px){.tt-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px;gap:18px}}
-@media(max-width:600px){.tt-grid{grid-template-columns:1fr;max-width:480px;gap:16px}.tt-card{padding:24px 20px}.tt-card-art{height:130px;max-width:200px}}
+@media(max-width:600px){.tt-grid{grid-template-columns:1fr;max-width:480px;gap:16px}.tt-card{padding:24px 20px}.tt-card-art{height:150px;max-width:220px}}
 
 .tirada{display:flex;flex-wrap:wrap;gap:28px 22px;justify-content:center;min-height:320px}
 .slot{width:180px;text-align:center}
@@ -377,61 +380,62 @@ body{position:relative;isolation:isolate}body:before{content:"";position:fixed;i
   <p class="intro">Elegí la lectura que mejor acompaña tu pregunta. Vas a descubrir primero un mensaje breve y, si querés profundizar, podrás acceder a la tirada completa.</p>
   <div class="tt-grid">
     <article class="tt-card">
-      <svg class="tt-card-art" viewBox="0 0 220 150" aria-hidden="true" focusable="false">
-        <rect x="82" y="8" width="56" height="112" rx="5" fill="#1d1528" stroke="#d9b470" stroke-width="1.6"/>
-        <rect x="88" y="14" width="44" height="100" rx="3" fill="none" stroke="#e39a86" stroke-opacity=".7"/>
-        <circle cx="110" cy="64" r="19" fill="none" stroke="#d9b470" stroke-width="1.2"/>
-        <path d="M110 37v54M83 64h54M91 45l38 38M129 45 91 83" stroke="#d9b470" stroke-width="1" opacity=".75"/>
-        <circle cx="110" cy="64" r="5" fill="#e39a86"/>
-        <path d="M110 0v5M110 125v8M74 64h5M141 64h5" stroke="#d9b470" stroke-width="1.4"/>
-      </svg>
+      <svg class="tt-card-art" viewBox="0 0 220 170" aria-hidden="true" focusable="false">
+<defs><linearGradient id="foilMag" x2="1" y2="1"><stop stop-color="#fff0b5"/><stop offset=".35" stop-color="#d9a94e"/><stop offset=".68" stop-color="#8f5a20"/><stop offset="1" stop-color="#f6d98a"/></linearGradient><linearGradient id="nightMag" x2="0" y2="1"><stop stop-color="#1d3150"/><stop offset="1" stop-color="#090f22"/></linearGradient></defs>
+<rect x="69" y="3" width="82" height="164" rx="4" fill="url(#nightMag)" stroke="#f28a24" stroke-width="1.8"/>
+<rect x="74" y="8" width="72" height="154" rx="2" fill="none" stroke="url(#foilMag)" stroke-width="1"/>
+<path d="M78 27Q78 12 93 12H127Q142 12 142 27V143Q142 158 127 158H93Q78 158 78 143Z" fill="none" stroke="#d9b470" stroke-opacity=".55"/>
+<g fill="none" stroke="url(#foilMag)" stroke-width="1"><path d="M77 31Q90 31 90 18M143 31Q130 31 130 18M77 139Q90 139 90 152M143 139Q130 139 130 152"/><path d="M82 22l5 5-5 5-5-5zM138 22l5 5-5 5-5-5zM82 143l5 5-5 5-5-5zM138 143l5 5-5 5-5-5z"/></g>
+<g fill="url(#foilMag)" stroke="#f4d58a" stroke-width=".45"><text x="110" y="23" font-size="9" text-anchor="middle" font-family="serif">I</text><text x="110" y="153" font-size="8" text-anchor="middle" font-family="serif" letter-spacing="2">EL MAGO</text><path d="M110 39l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><circle cx="91" cy="52" r="1.5"/><circle cx="129" cy="52" r="1.5"/><circle cx="91" cy="113" r="1.5"/><circle cx="129" cy="113" r="1.5"/></g>
+<g fill="none" stroke="url(#foilMag)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="110" cy="87" r="23"/><path d="M110 62l6 12 13 2-10 9 3 13-12-7-12 7 3-13-10-9 13-2z"/><path d="M100 82q10-12 20 0l-2 18h-16zM96 105q14-9 28 0l5 11H91zM110 70V57m-9 6 9-8 9 8"/><path d="M94 45l-5-6m42 6 5-6M95 128l-6 6m40-6 6 6"/></g>
+<g fill="url(#foilMag)"><circle cx="110" cy="87" r="3"/><path d="M87 76l3 3-3 3-3-3zM133 76l3 3-3 3-3-3zM110 117l3 3-3 3-3-3z"/></g>
+</svg>
       <h3>Carta del día</h3>
       <p>Una carta para observar la energía que te acompaña hoy y encontrar una clave para tu jornada.</p>
       <div class="tt-meta">1 carta · $25.000</div>
       <a class="tt-btn" href="tarot.html?spread=dia">Obtener lectura</a>
     </article>
     <article class="tt-card">
-      <svg class="tt-card-art" viewBox="0 0 220 150" aria-hidden="true" focusable="false">
-        <g transform="translate(20 20)"><rect width="48" height="104" rx="5" fill="#1d1528" stroke="#d9b470" stroke-width="1.5"/><rect x="5" y="5" width="38" height="94" rx="3" fill="none" stroke="#e39a86" stroke-opacity=".65"/><path d="M24 24v54M12 51h24" stroke="#d9b470"/><circle cx="24" cy="51" r="9" fill="none" stroke="#e39a86"/></g>
-        <g transform="translate(86 8)"><rect width="48" height="116" rx="5" fill="#1d1528" stroke="#d9b470" stroke-width="1.5"/><rect x="5" y="5" width="38" height="106" rx="3" fill="none" stroke="#e39a86" stroke-opacity=".65"/><path d="M24 29l12 22-12 22-12-22z" fill="none" stroke="#d9b470"/><circle cx="24" cy="51" r="4" fill="#e39a86"/></g>
-        <g transform="translate(152 20)"><rect width="48" height="104" rx="5" fill="#1d1528" stroke="#d9b470" stroke-width="1.5"/><rect x="5" y="5" width="38" height="94" rx="3" fill="none" stroke="#e39a86" stroke-opacity=".65"/><circle cx="24" cy="51" r="14" fill="none" stroke="#d9b470"/><path d="M24 31v40M4 51h40" stroke="#e39a86"/></g>
-      </svg>
+      <svg class="tt-card-art" viewBox="0 0 220 170" aria-hidden="true" focusable="false">
+<defs><linearGradient id="foilTri" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset=".5" stop-color="#d6a44a"/><stop offset="1" stop-color="#86531d"/></linearGradient><linearGradient id="cardTri" x2="0" y2="1"><stop stop-color="#1b2944"/><stop offset="1" stop-color="#0b1021"/></linearGradient></defs>
+<g transform="translate(13 26) rotate(-13 36 66)"><rect width="70" height="124" rx="4" fill="url(#cardTri)" stroke="#f28a24" stroke-width="1.5"/><rect x="5" y="5" width="60" height="114" fill="none" stroke="url(#foilTri)"/><path d="M10 17h50M10 107h50" stroke="#d9b470"/><text x="35" y="17" text-anchor="middle" font-size="7" fill="#f3d58b">XVIII</text><circle cx="35" cy="59" r="20" fill="none" stroke="url(#foilTri)" stroke-width="1.5"/><path d="M35 37l5 16 15 6-15 6-5 16-5-16-15-6 15-6zM18 88l8-13 8 13M36 88l8-13 8 13" fill="none" stroke="#e5bd67"/><text x="35" y="114" text-anchor="middle" font-size="7" fill="#f3d58b">LA LUNA</text></g>
+<g transform="translate(75 10)"><rect width="70" height="140" rx="4" fill="url(#cardTri)" stroke="#f28a24" stroke-width="1.7"/><rect x="5" y="5" width="60" height="130" fill="none" stroke="url(#foilTri)"/><path d="M9 18h52M9 122h52" stroke="#d9b470"/><text x="35" y="17" text-anchor="middle" font-size="7" fill="#f3d58b">X</text><circle cx="35" cy="68" r="23" fill="none" stroke="url(#foilTri)" stroke-width="1.5"/><circle cx="35" cy="68" r="14" fill="none" stroke="#e6bd68"/><path d="M35 37v62M4 68h62M13 46l44 44M57 46 13 90" stroke="#d9b470" stroke-width=".8"/><circle cx="35" cy="68" r="8" fill="url(#foilTri)"/><path d="M35 39l4 7-4 7-4-7zM35 83l4 7-4 7-4-7z" fill="#f1d48a"/><text x="35" y="130" text-anchor="middle" font-size="7" fill="#f3d58b">LA RUEDA</text></g>
+<g transform="translate(137 26) rotate(13 36 66)"><rect width="70" height="124" rx="4" fill="url(#cardTri)" stroke="#f28a24" stroke-width="1.5"/><rect x="5" y="5" width="60" height="114" fill="none" stroke="url(#foilTri)"/><path d="M10 17h50M10 107h50" stroke="#d9b470"/><text x="35" y="17" text-anchor="middle" font-size="7" fill="#f3d58b">XVII</text><path d="M35 35l5 16 16 5-16 5-5 16-5-16-16-5 16-5z" fill="none" stroke="url(#foilTri)" stroke-width="1.5"/><g fill="#f0d28a"><circle cx="17" cy="83" r="2"/><circle cx="53" cy="83" r="2"/><circle cx="35" cy="94" r="2"/><circle cx="20" cy="39" r="1.5"/><circle cx="50" cy="39" r="1.5"/></g><path d="M15 98l20-12 20 12" fill="none" stroke="#d9b470"/><text x="35" y="114" text-anchor="middle" font-size="7" fill="#f3d58b">LA ESTRELLA</text></g>
+</svg>
       <h3>Pasado · presente · futuro</h3>
       <p>Tres cartas para mirar de dónde venís, qué está activo en este momento y qué posibilidades se abren.</p>
       <div class="tt-meta">3 cartas · $55.000</div>
       <a class="tt-btn" href="tarot.html?spread=pasado">Obtener lectura</a>
     </article>
     <article class="tt-card">
-      <svg class="tt-card-art" viewBox="0 0 220 150" aria-hidden="true" focusable="false">
-        <g fill="#1d1528" stroke="#d9b470" stroke-width="1.4">
-          <rect x="86" y="0" width="48" height="70" rx="4"/><rect x="18" y="42" width="48" height="70" rx="4"/><rect x="154" y="42" width="48" height="70" rx="4"/><rect x="86" y="80" width="48" height="70" rx="4"/><rect x="86" y="40" width="48" height="70" rx="4"/>
-        </g>
-        <g fill="none" stroke="#e39a86" stroke-opacity=".75"><rect x="91" y="5" width="38" height="60" rx="2"/><rect x="23" y="47" width="38" height="60" rx="2"/><rect x="159" y="47" width="38" height="60" rx="2"/><rect x="91" y="85" width="38" height="60" rx="2"/><rect x="91" y="45" width="38" height="60" rx="2"/></g>
-        <g fill="#d9b470" font-size="16" text-anchor="middle"><text x="110" y="41">✦</text><text x="42" y="83">☽</text><text x="178" y="83">☉</text><text x="110" y="122">♃</text><text x="110" y="85">✧</text></g>
-      </svg>
+      <svg class="tt-card-art" viewBox="0 0 220 170" aria-hidden="true" focusable="false">
+<defs><linearGradient id="foilCross" x2="1" y2="1"><stop stop-color="#fff0b5"/><stop offset=".5" stop-color="#d6a34a"/><stop offset="1" stop-color="#8a551d"/></linearGradient><linearGradient id="navCross" x2="0" y2="1"><stop stop-color="#1b2a47"/><stop offset="1" stop-color="#0b1020"/></linearGradient></defs>
+<g fill="url(#navCross)" stroke="#f28a24" stroke-width="1.3">
+<rect x="85" y="0" width="50" height="72" rx="3"/><rect x="12" y="48" width="50" height="72" rx="3"/><rect x="158" y="48" width="50" height="72" rx="3"/><rect x="85" y="98" width="50" height="72" rx="3"/><rect x="85" y="48" width="50" height="72" rx="3"/>
+</g>
+<g fill="none" stroke="url(#foilCross)" stroke-width=".9"><rect x="89" y="4" width="42" height="64"/><rect x="16" y="52" width="42" height="64"/><rect x="162" y="52" width="42" height="64"/><rect x="89" y="102" width="42" height="64"/><rect x="89" y="52" width="42" height="64"/></g>
+<g fill="#f3d58b" font-family="serif" font-size="8" text-anchor="middle"><text x="110" y="14">V</text><text x="37" y="62">II</text><text x="183" y="62">VI</text><text x="110" y="112">IV</text><text x="110" y="62">I</text></g>
+<g fill="none" stroke="#e6bd68" stroke-width="1"><circle cx="110" cy="39" r="14"/><path d="M110 22l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/><path d="M25 87q12-22 24 0q-12 22-24 0zM171 87l12-18 12 18-12 18zM96 139l14-16 14 16-14 16zM97 84l13-13 13 13-13 13z"/></g>
+<g fill="#f3d58b"><circle cx="110" cy="39" r="3"/><circle cx="37" cy="87" r="2"/><circle cx="183" cy="87" r="2"/><circle cx="110" cy="139" r="2"/></g>
+</svg>
       <h3>Cruz de cinco</h3>
       <p>Una lectura amplia sobre tu situación, el desafío, el consejo, las influencias y el resultado posible.</p>
       <div class="tt-meta">5 cartas · $65.000</div>
       <a class="tt-btn" href="tarot.html?spread=cruz">Obtener lectura</a>
     </article>
     <article class="tt-card">
-      <svg class="tt-card-art" viewBox="0 0 220 150" aria-hidden="true" focusable="false">
-        <g fill="#1d1528" stroke="#d9b470" stroke-width="1.4">
-          <rect x="5" y="34" width="38" height="82" rx="4" transform="rotate(-12 24 75)"/>
-          <rect x="48" y="17" width="42" height="94" rx="4" transform="rotate(-6 69 64)"/>
-          <rect x="92" y="8" width="42" height="102" rx="4"/>
-          <rect x="136" y="17" width="42" height="94" rx="4" transform="rotate(6 157 64)"/>
-          <rect x="178" y="34" width="38" height="82" rx="4" transform="rotate(12 197 75)"/>
-        </g>
-        <g fill="none" stroke="#e39a86" stroke-opacity=".7">
-          <rect x="10" y="39" width="28" height="72" rx="2" transform="rotate(-12 24 75)"/>
-          <rect x="53" y="22" width="32" height="84" rx="2" transform="rotate(-6 69 64)"/>
-          <rect x="97" y="13" width="32" height="92" rx="2"/>
-          <rect x="141" y="22" width="32" height="84" rx="2" transform="rotate(6 157 64)"/>
-          <rect x="183" y="39" width="28" height="72" rx="2" transform="rotate(12 197 75)"/>
-        </g>
-        <g fill="#d9b470" font-size="17" text-anchor="middle"><text x="24" y="82">♃</text><text x="69" y="70">✧</text><text x="113" y="67">☉</text><text x="157" y="70">☽</text><text x="197" y="82">♀</text></g>
-      </svg>
+      <svg class="tt-card-art" viewBox="0 0 220 170" aria-hidden="true" focusable="false">
+<defs><linearGradient id="foilFan" x2="1" y2="1"><stop stop-color="#fff0b8"/><stop offset=".45" stop-color="#d9a84c"/><stop offset="1" stop-color="#85501b"/></linearGradient><linearGradient id="navFan" x2="0" y2="1"><stop stop-color="#1b2c49"/><stop offset="1" stop-color="#090f20"/></linearGradient></defs>
+<g fill="url(#navFan)" stroke="#f28a24" stroke-width="1.3">
+<g transform="rotate(-18 35 90)"><rect x="4" y="28" width="43" height="119" rx="3"/><rect x="8" y="32" width="35" height="111" fill="none" stroke="url(#foilFan)" stroke-width=".8"/><circle cx="25" cy="86" r="13" fill="none" stroke="#d9b470"/><path d="M25 66l5 13 13 7-13 7-5 13-5-13-13-7 13-7z" fill="none" stroke="#d9b470"/></g>
+<g transform="rotate(-9 76 83)"><rect x="52" y="15" width="45" height="132" rx="3"/><rect x="56" y="19" width="37" height="124" fill="none" stroke="url(#foilFan)" stroke-width=".8"/><circle cx="74" cy="83" r="15" fill="none" stroke="#d9b470"/><path d="M74 60v46M58 83h32M62 71l24 24M86 71 62 95" fill="none" stroke="#d9b470"/></g>
+<g><rect x="88" y="7" width="46" height="140" rx="3"/><rect x="92" y="11" width="38" height="132" fill="none" stroke="url(#foilFan)" stroke-width=".8"/><circle cx="111" cy="80" r="20" fill="none" stroke="#d9b470"/><circle cx="111" cy="80" r="11" fill="none" stroke="#d9b470"/><path d="M111 54v52M85 80h52M93 62l36 36M129 62 93 98" fill="none" stroke="#d9b470"/><circle cx="111" cy="80" r="5" fill="#e9c36d"/></g>
+<g transform="rotate(9 144 83)"><rect x="123" y="15" width="45" height="132" rx="3"/><rect x="127" y="19" width="37" height="124" fill="none" stroke="url(#foilFan)" stroke-width=".8"/><path d="M145 58l17 26-17 26-17-26z" fill="none" stroke="#d9b470"/><circle cx="145" cy="84" r="5" fill="#e9c36d"/></g>
+<g transform="rotate(18 185 90)"><rect x="173" y="28" width="43" height="119" rx="3"/><rect x="177" y="32" width="35" height="111" fill="none" stroke="url(#foilFan)" stroke-width=".8"/><path d="M194 62l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="none" stroke="#d9b470"/><circle cx="194" cy="87" r="4" fill="#e9c36d"/></g>
+</g>
+<g fill="#f3d58b" font-family="serif" font-size="7" text-anchor="middle"><text x="25" y="42">IV</text><text x="74" y="29">XIX</text><text x="111" y="22">X</text><text x="145" y="29">VII</text><text x="194" y="42">0</text></g>
+<g fill="#f2d18a"><circle cx="16" cy="112" r="2"/><circle cx="34" cy="120" r="2"/><circle cx="64" cy="113" r="2"/><circle cx="84" cy="121" r="2"/><circle cx="111" cy="115" r="2"/><circle cx="138" cy="120" r="2"/><circle cx="159" cy="113" r="2"/><circle cx="186" cy="119" r="2"/><circle cx="204" cy="111" r="2"/></g>
+</svg>
       <h3>Proyectos y dinero</h3>
       <p>Cinco cartas para explorar tu proyecto, tus recursos, los obstáculos, el próximo paso y el rumbo que puede tomar.</p>
       <div class="tt-meta">5 cartas · Lectura temática</div>
