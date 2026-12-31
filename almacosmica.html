@@ -1674,35 +1674,10 @@ h2{font-style:italic}
     }
   }
 
-  form.addEventListener("submit", async function(event){
+  form.addEventListener("submit", function(event){
     event.preventDefault();
     if(!form.reportValidity()) return;
-    const name = document.getElementById("velaName").value.trim();
-    const wish = document.getElementById("velaWish").value.trim();
-    const amount = Number(document.getElementById("velaAmount").value);
-    if(!name || !wish || !Number.isSafeInteger(amount) || amount < 1){
-      message("Completá tu nombre, tu deseo y un importe válido.", true);
-      return;
-    }
-    sessionStorage.setItem(draftKey, JSON.stringify({name,wish,amount}));
-    submit.disabled = true;
-    message("Preparando tu donación voluntaria con Ualá…", false);
-    try{
-      const response = await fetch(SUPABASE + "/functions/v1/" + checkoutFunction, {
-        method:"POST",
-        headers:{"Content-Type":"application/json","apikey":PUBLIC_KEY},
-        body:JSON.stringify({customer_name:name,wish_text:wish,amount_ars:amount})
-      });
-      const data = await response.json().catch(()=>({}));
-      if(!response.ok || !data.checkout_url || !/^https:\/\//i.test(data.checkout_url)){
-        throw new Error(data.error || "No pudimos preparar el pago. No se realizó ningún cobro.");
-      }
-      currentReference = data.order_reference || "";
-      window.location.assign(data.checkout_url);
-    }catch(error){
-      message(error.message || "No pudimos conectar con Ualá. No se realizó ningún cobro.", true);
-      submit.disabled = false;
-    }
+    message("Modo revisión activo: los pagos están desactivados temporalmente. Tu deseo no fue enviado ni se realizó ningún cobro.", false);
   });
 
   checkAgain.addEventListener("click", async function(){
