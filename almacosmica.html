@@ -275,19 +275,14 @@ h2{font-size:clamp(44px,5.6vw,80px);margin-bottom:20px}
 </section>
 
 <section class="section" id="tarot">
-  <p class="kicker">Tarot</p>
-  <h2>Tiradas de tarot</h2>
-  <p class="intro">Elegí una tirada, pensá en tu pregunta y tocá cada carta para revelarla. Algunas aparecen invertidas: también tienen mensaje.</p>
+  <p class="kicker">Tarot · Tu momento</p><h2>Tiradas de tarot</h2>
+  <p class="intro">Elegí una tirada y pensá en aquello que querés explorar. Primero vas a recibir una lectura breve; si querés profundizar, podés acceder a la tirada completa.</p>
   <div class="spreads" role="group" aria-label="Tipo de tirada">
     <button class="spread is-on" data-spread="dia" type="button"><strong>Carta del día</strong><span>Una carta para tu energía de hoy.</span></button>
     <button class="spread" data-spread="pasado" type="button"><strong>Pasado · presente · futuro</strong><span>Tres cartas para leer un proceso.</span></button>
     <button class="spread" data-spread="cruz" type="button"><strong>Cruz de cinco</strong><span>Situación, desafío, consejo, influencia y resultado.</span></button>
   </div>
-  <div class="table-actions">
-    <button class="btn btn-primary" id="barajar" type="button">Barajar y tirar</button>
-    <button class="btn" id="revelarTodas" type="button" hidden>Revelar todas</button>
-  </div>
-  <div class="tirada" id="tirada" aria-live="polite"></div>
+  <div class="table-actions"><a class="btn btn-primary" id="obtenerLectura" href="tarot.html?spread=dia">Obtener lectura</a></div>
 </section>
 
 <section class="section band" id="arcanos">
@@ -777,16 +772,8 @@ function init() {
   document.querySelectorAll(".spread").forEach(b => b.addEventListener("click", () => {
     spread = b.dataset.spread;
     document.querySelectorAll(".spread").forEach(x => x.classList.toggle("is-on", x === b));
-    tirar();
+    $("#obtenerLectura").href = "tarot.html?spread=" + encodeURIComponent(spread);
   }));
-  $("#barajar").addEventListener("click", tirar);
-  $("#revelarTodas").addEventListener("click", () => {
-    document.querySelectorAll("#tirada .tcard").forEach((b, i) => setTimeout(() => reveal(b), i * 350));
-  });
-  $("#tirada").addEventListener("click", e => {
-    const b = e.target.closest(".tcard");
-    if (b) reveal(b);
-  });
   $("#grid").addEventListener("click", e => {
     const b = e.target.closest(".arc");
     if (b) openArcana(Number(b.dataset.i));
@@ -796,7 +783,6 @@ function init() {
   $("#modal").addEventListener("click", e => { if (e.target.id === "modal") close(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
   $("#breathBtn").addEventListener("click", breathToggle);
-  tirar();
 }
 
 init();
