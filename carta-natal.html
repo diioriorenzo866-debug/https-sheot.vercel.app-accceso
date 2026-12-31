@@ -150,7 +150,7 @@ function calc(data){
  const dominantElement=Object.keys(elements).sort((a,b)=>elements[b]-elements[a])[0];
  const dominantMode=Object.keys(modalities).sort((a,b)=>modalities[b]-modalities[a])[0];
  const houses=Array.from({length:12},(_,i)=>({number:i+1,sign:unknown?null:(ascSign+i)%12,area:HOUSES[i],planets:unknown?[]:planets.filter(p=>p.house===i+1).map(p=>p.n)}));
- const report={version:1,generatedAt:new Date().toISOString(),serviceSlug:data.service_slug,serviceTitle:data.service_title,name:data.customer_name||"Tu carta natal",focus:data.natal_focus||"general",focusText:FOCUS[data.natal_focus||"general"]||FOCUS.general,birth:{date:data.birth_date,time:unknown?"Hora desconocida":data.birth_time,unknown:unknown,city:data.birth_city,country:data.birth_country,timezone:zone,latitude:data.birth_latitude,longitude:data.birth_longitude},ascendant:asc,mc:mc,ascSign:ascSign,moonRange:moonRange,planets:planets,aspects:aspects,elements:elements,modalities:modalities,dominantElement:dominantElement,dominantMode:dominantMode,houses:houses};
+ const report={version:1,generatedAt:new Date().toISOString(),serviceSlug:data.service_slug,serviceTitle:data.service_title,name:data.customer_name||"Tu carta natal",focus:data.natal_focus||"general",focusText:FOCUS[data.natal_focus||"general"]||FOCUS.general,customerNotes:data.customer_notes||"",birth:{date:data.birth_date,time:unknown?"Hora desconocida":data.birth_time,unknown:unknown,city:data.birth_city,country:data.birth_country,timezone:zone,latitude:data.birth_latitude,longitude:data.birth_longitude},ascendant:asc,mc:mc,ascSign:ascSign,moonRange:moonRange,planets:planets,aspects:aspects,elements:elements,modalities:modalities,dominantElement:dominantElement,dominantMode:dominantMode,houses:houses};
  report.planets=planets.map(p=>Object.assign({},p,{interpretation:planetReading(p,report)}));
  report.summary=buildSummary(report);
  report.sections=buildSections(report);
@@ -173,7 +173,7 @@ function buildSections(r){
  if(r.focus==="trabajo")text+=" En lo vocacional, conviene observar especialmente Saturno, Júpiter, Marte y las casas sexta y décima cuando la hora está disponible. La carta no predice resultados laborales ni financieros.";
  if(r.focus==="vinculos")text+=" En los vínculos, Venus, la Luna y Mercurio ofrecen claves simbólicas para pensar afecto, necesidades y diálogo. Ninguna posición determina lo que otra persona siente o hará.";
  if(r.focus==="autoconocimiento")text+=" El crecimiento personal aparece al reconocer recursos, aceptar contradicciones y convertir los desafíos en decisiones conscientes.";
- return[{title:"La síntesis de tu mapa",text:text},{title:"El enfoque elegido",text:focusText}];
+ const sections=[{title:"La síntesis de tu mapa",text:text},{title:"El enfoque elegido",text:focusText}];if(r.customerNotes)sections.push({title:"Tu intención para esta lectura",text:"Compartiste esta inquietud: “"+r.customerNotes+"”. Tomamos este tema como punto de reflexión para acompañar la lectura, sin convertirlo en una predicción cerrada."});return sections;
 }
 function wheel(r){
  const cx=300,cy=300,outer=270,inner=205,mid=238,base=r.ascendant===null?0:r.ascendant;
