@@ -370,6 +370,40 @@ body{position:relative;isolation:isolate}body:before{content:"";position:fixed;i
 @media(max-width:760px){#arcanaDeck{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}}
 @media(max-width:520px){#arcanaDeck{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}}
 </style>
+
+<style id="vela-deseos-styles">
+#vela-deseos{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,rgba(91,56,112,.24),transparent 58%),linear-gradient(145deg,rgba(15,13,39,.96),rgba(8,12,34,.98));}
+#vela-deseos:before{content:"";position:absolute;inset:18px;border:1px solid rgba(240,196,108,.16);pointer-events:none}
+.vela-shell{display:grid;grid-template-columns:minmax(260px,.9fr) minmax(320px,1.1fr);gap:clamp(28px,6vw,76px);align-items:center;max-width:1060px!important;margin:42px auto 0!important;padding:clamp(22px,4vw,48px);border:1px solid rgba(240,196,108,.45);background:linear-gradient(145deg,rgba(24,19,54,.9),rgba(11,15,43,.94));box-shadow:0 22px 65px rgba(0,0,0,.24)}
+.vela-art{margin:0;display:grid;place-items:center;min-height:360px;position:relative}
+.vela-art:before,.vela-art:after{content:"";position:absolute;width:250px;height:250px;border:1px solid rgba(240,196,108,.2);border-radius:50%;pointer-events:none}
+.vela-art:after{width:290px;height:290px;border-style:dashed;opacity:.5}
+.vela-art svg{position:relative;z-index:1;width:min(100%,340px);height:auto;filter:drop-shadow(0 0 26px rgba(239,170,94,.2))}
+.vela-copy{min-width:0}
+.vela-copy h3{font:italic 500 clamp(38px,5vw,58px)/.98 var(--serif);color:var(--gold);margin:0 0 18px}
+.vela-copy .vela-intro{color:var(--mute);font-size:15px;line-height:1.9;margin:0 0 26px}
+.vela-form{display:grid;gap:15px}
+.vela-form label{display:grid;gap:8px;color:var(--gold);font:500 10px var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.vela-form input,.vela-form textarea{width:100%;border:1px solid rgba(240,196,108,.48);border-radius:2px;background:rgba(6,11,34,.78);color:var(--bone);padding:14px 15px;font:400 14px/1.6 var(--sans);outline:none;transition:border-color .2s,box-shadow .2s}
+.vela-form input:focus,.vela-form textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(240,196,108,.1)}
+.vela-form textarea{min-height:124px;resize:vertical}
+.vela-form input::placeholder,.vela-form textarea::placeholder{color:rgba(211,200,182,.55)}
+.vela-amount-note{color:var(--mute);font-size:11px;line-height:1.7;margin-top:-7px}
+.vela-submit{width:100%;margin-top:5px;border:1px solid var(--gold);background:linear-gradient(135deg,#f4d18c,#d9a957);color:#17132d;padding:16px 20px;font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:filter .2s,transform .2s}
+.vela-submit:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.vela-submit:disabled{opacity:.65;cursor:wait;transform:none}
+.vela-status{min-height:22px;color:var(--mute);font-size:12px;line-height:1.7;margin-top:12px}
+.vela-status.error{color:#ffb8b0}
+.vela-pending{padding:22px;border:1px solid rgba(240,196,108,.4);background:rgba(8,12,34,.55);color:var(--bone);font-size:13px;line-height:1.8}
+.vela-pending-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.vela-pending-actions button{border:1px solid var(--gold);padding:11px 15px;background:transparent;color:var(--gold);font:500 10px var(--sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.vela-success{max-width:850px!important;margin:42px auto 0!important;padding:42px 28px;text-align:center;border:1px solid rgba(240,196,108,.55);background:radial-gradient(ellipse at 50% 0,rgba(197,143,90,.18),transparent 70%),rgba(17,15,43,.88)}
+.vela-success .vela-success-symbol{font-size:34px;color:var(--gold);margin-bottom:14px}
+.vela-success h3{font:italic 500 clamp(34px,5vw,56px)/1.05 var(--serif);color:var(--gold);margin:0 auto 12px}
+.vela-success p{color:var(--bone);font:italic 400 22px/1.5 var(--serif)}
+@media(max-width:760px){.vela-shell{grid-template-columns:1fr;gap:18px;padding:22px 18px}.vela-art{min-height:280px}.vela-art svg{max-width:270px}.vela-art:before{width:210px;height:210px}.vela-art:after{width:245px;height:245px}.vela-copy h3{text-align:center}.vela-copy .vela-intro{text-align:center}.vela-success{padding:32px 20px}}
+</style>
+
 </head>
 <body><button class="alma-sound-toggle" id="almaSoundToggle" type="button" aria-pressed="false" aria-label="Activar música ambiental">♫ <span>Activar sonido</span></button>
 
@@ -560,6 +594,85 @@ body{position:relative;isolation:isolate}body:before{content:"";position:fixed;i
     <p class="arcana-hint" id="arcanaHint" aria-live="polite">Mezclá el mazo para descubrir las cartas. Después elegí las que te llamen la atención.</p>
     <div class="arcana-deck" id="arcanaDeck" aria-label="Mazo de arcanos mayores"></div>
     <div class="arcana-finish"><span id="arcanaSelected">0 cartas elegidas</span><button class="btn btn-primary" id="readArcana" type="button" disabled>Leer el tarot</button></div>
+  </div>
+</section>
+
+
+<section class="section band" id="vela-deseos">
+  <p class="kicker">Un momento para intencionar · ALMA CÓSMICA</p>
+  <h2>La Vela de los Deseos</h2>
+  <p class="intro">Un espacio para poner en palabras aquello que nace del corazón y acompañarlo con una intención.</p>
+  <div class="vela-shell" id="velaFormWrap">
+    <figure class="vela-art" aria-label="Ilustración de una vela encendida rodeada de estrellas y ornamentos dorados">
+      <svg viewBox="0 0 360 420" role="img" aria-labelledby="velaTitle velaDesc" xmlns="http://www.w3.org/2000/svg">
+        <title id="velaTitle">La Vela de los Deseos</title><desc id="velaDesc">Una vela encendida con una llama dorada, rodeada de estrellas y círculos celestes.</desc>
+        <defs>
+          <radialGradient id="velaHalo"><stop stop-color="#f6cf86" stop-opacity=".34"/><stop offset="1" stop-color="#f6cf86" stop-opacity="0"/></radialGradient>
+          <linearGradient id="velaWax" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#9d6c45"/><stop offset=".22" stop-color="#f0d6a3"/><stop offset=".52" stop-color="#fff0c8"/><stop offset=".82" stop-color="#d6a66e"/><stop offset="1" stop-color="#79503d"/></linearGradient>
+          <linearGradient id="velaGold" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff0bd"/><stop offset=".5" stop-color="#e5b968"/><stop offset="1" stop-color="#9a6937"/></linearGradient>
+          <linearGradient id="velaFlame" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff9d8"/><stop offset=".48" stop-color="#ffd17b"/><stop offset="1" stop-color="#e77c45"/></linearGradient>
+        </defs>
+        <circle cx="180" cy="190" r="150" fill="url(#velaHalo)"/>
+        <g fill="none" stroke="#d9b470" opacity=".58">
+          <circle cx="180" cy="190" r="136"/><circle cx="180" cy="190" r="119" stroke-dasharray="2 9"/>
+          <path d="M180 18v34M180 328v34M8 190h34M318 190h34M58 68l24 24M278 288l24 24M302 68l-24 24M82 288l-24 24"/>
+        </g>
+        <g fill="#f4d58e">
+          <path d="M180 38l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/>
+          <path d="M65 166l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+          <path d="M295 222l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+          <circle cx="91" cy="112" r="2"/><circle cx="270" cy="112" r="2"/><circle cx="88" cy="264" r="2"/><circle cx="270" cy="274" r="2"/>
+        </g>
+        <g fill="none" stroke="url(#velaGold)" stroke-width="1.5" opacity=".8">
+          <path d="M180 84c-24 26-25 53-1 76 23-24 25-51 1-76z"/>
+          <path d="M180 105v50M160 130h40"/>
+          <path d="M115 310q65 28 130 0M130 322q50 20 100 0"/>
+        </g>
+        <path d="M180 88c-6-26 20-39 7-70 33 28 34 57 13 78-7 7-14 10-20 10-17 0-29-14-27-30 2-12 12-22 27-32-5 18-5 31 0 44z" fill="url(#velaFlame)" stroke="#f5d28b" stroke-width="1.5"/>
+        <path d="M180 87c-3-13 7-21 7-32 15 17 13 31 3 39-7 5-15 0-10-7z" fill="#fff6d8" opacity=".9"/>
+        <path d="M177 165v-20q3-8 6 0v20" fill="#6b4534"/>
+        <rect x="128" y="164" width="104" height="151" rx="8" fill="url(#velaWax)" stroke="#e4c58a" stroke-width="1.5"/>
+        <ellipse cx="180" cy="165" rx="52" ry="12" fill="#f5dfb4" stroke="#d4ad73" stroke-width="1.4"/>
+        <ellipse cx="180" cy="165" rx="43" ry="7" fill="#493146" opacity=".75"/>
+        <path d="M145 180v112M215 180v112" stroke="#fff0cf" stroke-opacity=".42" stroke-width="2"/>
+        <path d="M145 230q16-11 28 0t28 0t17 0" fill="none" stroke="#b88b57" stroke-opacity=".5"/>
+        <path d="M180 207l7 17 18 7-18 7-7 18-7-18-18-7 18-7z" fill="none" stroke="#a87843" stroke-width="1.6"/>
+        <circle cx="180" cy="231" r="5" fill="#d5aa62"/>
+        <path d="M128 315q52 18 104 0" fill="none" stroke="#f2d59a" stroke-width="2"/>
+        <ellipse cx="180" cy="320" rx="76" ry="13" fill="none" stroke="#d9b470" stroke-width="1.5"/>
+        <path d="M104 320q76 26 152 0" fill="none" stroke="#d9b470" stroke-width="1" opacity=".65"/>
+      </svg>
+    </figure>
+    <div class="vela-copy">
+      <h3>Encendé tu intención</h3>
+      <p class="vela-intro">Hay deseos que nacen del corazón y merecen ser acompañados. Escribí tu nombre y aquello que deseás pedirle al universo.</p>
+      <form class="vela-form" id="velaWishForm">
+        <label for="velaName">Tu nombre
+          <input id="velaName" name="customer_name" type="text" maxlength="120" autocomplete="name" placeholder="¿Cómo te llamás?" required>
+        </label>
+        <label for="velaWish">Tu deseo
+          <textarea id="velaWish" name="wish_text" maxlength="2000" placeholder="Escribí tu deseo o pedido al universo..." required></textarea>
+        </label>
+        <label for="velaAmount">Donación voluntaria · ARS
+          <input id="velaAmount" name="amount_ars" type="number" min="1" max="9999999" step="1" inputmode="numeric" placeholder="Elegí el importe que quieras" required>
+        </label>
+        <p class="vela-amount-note">El importe es libre. Elegí cuánto querés aportar para acompañar tu deseo.</p>
+        <button class="vela-submit" id="velaSubmit" type="submit">Acompañar mi deseo</button>
+      </form>
+      <p class="vela-status" id="velaStatus" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="vela-pending" id="velaPending" hidden aria-live="polite">
+    <p id="velaPendingText">Estamos verificando la confirmación de Ualá. Tu deseo todavía no figura como enviado.</p>
+    <div class="vela-pending-actions">
+      <button type="button" id="velaCheckAgain">Volver a consultar</button>
+      <button type="button" id="velaEditWish">Volver al formulario</button>
+    </div>
+  </div>
+  <div class="vela-success" id="velaSuccess" hidden aria-live="polite">
+    <div class="vela-success-symbol">✧</div>
+    <h3>Acompañamos tus deseos</h3>
+    <p>Tus pedidos han sido enviados al universo.</p>
   </div>
 </section>
 
@@ -1288,5 +1401,144 @@ h2{font-style:italic}
   });
 })();
 </script>
+
+<script id="vela-deseos-payment">
+(function(){
+  const SUPABASE = "https://kakenaucwygnoiyxnezx.supabase.co";
+  const PUBLIC_KEY = "sb_publishable_AdPTg6hHdZ_niV8l21oLYw_lxFesvpN";
+  const form = document.getElementById("velaWishForm");
+  if (!form) return;
+  const formWrap = document.getElementById("velaFormWrap");
+  const status = document.getElementById("velaStatus");
+  const pending = document.getElementById("velaPending");
+  const pendingText = document.getElementById("velaPendingText");
+  const success = document.getElementById("velaSuccess");
+  const submit = document.getElementById("velaSubmit");
+  const checkAgain = document.getElementById("velaCheckAgain");
+  const editWish = document.getElementById("velaEditWish");
+  const draftKey = "almaVelaDeseosDraft";
+  let currentReference = "";
+
+  function message(text, isError){
+    status.textContent = text || "";
+    status.classList.toggle("error", !!isError);
+  }
+  function readDraft(){
+    try{
+      const draft = JSON.parse(sessionStorage.getItem(draftKey) || "null");
+      if (!draft) return;
+      document.getElementById("velaName").value = draft.name || "";
+      document.getElementById("velaWish").value = draft.wish || "";
+      document.getElementById("velaAmount").value = draft.amount || "";
+    }catch(_){}
+  }
+  function showPending(text){
+    formWrap.hidden = true;
+    pending.hidden = false;
+    pendingText.textContent = text;
+    success.hidden = true;
+  }
+  function showForm(text, isError){
+    pending.hidden = true;
+    success.hidden = true;
+    formWrap.hidden = false;
+    message(text, isError);
+  }
+  function showSuccess(){
+    formWrap.hidden = true;
+    pending.hidden = true;
+    success.hidden = false;
+    sessionStorage.removeItem(draftKey);
+    history.replaceState({}, document.title, location.pathname + "#vela-deseos");
+  }
+  async function checkStatus(reference){
+    const response = await fetch(SUPABASE + "/functions/v1/estado-vela-deseos", {
+      method:"POST",
+      headers:{"Content-Type":"application/json","apikey":PUBLIC_KEY},
+      body:JSON.stringify({reference})
+    });
+    const data = await response.json().catch(()=>({}));
+    if (!response.ok) throw new Error(data.error || "No pudimos consultar el estado del pago.");
+    return data.paid === true;
+  }
+  async function pollPayment(reference, attempts){
+    for(let i=0;i<attempts;i++){
+      try{
+        if(await checkStatus(reference)){showSuccess();return true;}
+      }catch(error){
+        pendingText.textContent = "Estamos intentando verificar el pago con Ualá. " + (error.message || "");
+      }
+      if(i<attempts-1) await new Promise(resolve=>setTimeout(resolve,4000));
+    }
+    pendingText.textContent = "Ualá todavía no confirmó el pago. Tu deseo no se marcó como enviado. Podés volver a consultar o regresar al formulario.";
+    return false;
+  }
+
+  readDraft();
+  const params = new URLSearchParams(location.search);
+  const returnMode = params.get("vela");
+  const reference = params.get("ref");
+  if ((returnMode === "retorno" || returnMode === "fallido") && reference) {
+    currentReference = reference;
+    if(returnMode === "retorno"){
+      showPending("Estamos verificando la confirmación de Ualá. Tu deseo se enviará únicamente cuando el pago figure aprobado.");
+      pollPayment(reference, 45);
+    }else{
+      checkStatus(reference).then(paid=>{
+        if(paid) showSuccess();
+        else showForm("El pago no se completó. Tu deseo no fue enviado; podés intentarlo nuevamente.", true);
+      }).catch(()=>showForm("No pudimos verificar el pago. Tu deseo no se marcó como enviado; podés volver a intentarlo.", true));
+    }
+  }
+
+  form.addEventListener("submit", async function(event){
+    event.preventDefault();
+    if(!form.reportValidity()) return;
+    const name = document.getElementById("velaName").value.trim();
+    const wish = document.getElementById("velaWish").value.trim();
+    const amount = Number(document.getElementById("velaAmount").value);
+    if(!name || !wish || !Number.isSafeInteger(amount) || amount < 1){
+      message("Completá tu nombre, tu deseo y un importe válido.", true);
+      return;
+    }
+    sessionStorage.setItem(draftKey, JSON.stringify({name,wish,amount}));
+    submit.disabled = true;
+    message("Preparando tu donación voluntaria con Ualá…", false);
+    try{
+      const response = await fetch(SUPABASE + "/functions/v1/crear-checkout-vela-deseos", {
+        method:"POST",
+        headers:{"Content-Type":"application/json","apikey":PUBLIC_KEY},
+        body:JSON.stringify({customer_name:name,wish_text:wish,amount_ars:amount})
+      });
+      const data = await response.json().catch(()=>({}));
+      if(!response.ok || !data.checkout_url || !/^https:\/\//i.test(data.checkout_url)){
+        throw new Error(data.error || "No pudimos preparar el pago. No se realizó ningún cobro.");
+      }
+      currentReference = data.order_reference || "";
+      window.location.assign(data.checkout_url);
+    }catch(error){
+      message(error.message || "No pudimos conectar con Ualá. No se realizó ningún cobro.", true);
+      submit.disabled = false;
+    }
+  });
+
+  checkAgain.addEventListener("click", async function(){
+    if(!currentReference){
+      const ref = new URLSearchParams(location.search).get("ref");
+      currentReference = ref || "";
+    }
+    if(!currentReference) return;
+    checkAgain.disabled = true;
+    pendingText.textContent = "Consultando nuevamente el estado de Ualá…";
+    const paid = await pollPayment(currentReference, 1);
+    checkAgain.disabled = false;
+    if(paid) return;
+  });
+  editWish.addEventListener("click", function(){
+    showForm("Tu deseo sigue pendiente. Si el pago no fue aprobado, podés volver a intentarlo.", false);
+  });
+})();
+</script>
+
 </body>
 </html>
