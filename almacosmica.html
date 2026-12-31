@@ -1202,8 +1202,8 @@ h2{font-style:italic}
 <script>
 (function(){
   var WHATSAPP=''; // tu número, solo cifras (549...). Vacío: el botón lleva a servicios.html
-  var files='00_Fool,01_Magician,02_High_Priestess,03_Empress,04_Emperor,05_Hierophant,06_Lovers,07_Chariot,08_Strength,09_Hermit,10_Wheel_of_Fortune,11_Justice,12_Hanged_Man,13_Death,14_Temperance,15_Devil,16_Tower,17_Star,18_Moon,19_Sun,20_Judgement,21_World'.split(',');
-  function img(i,cls){return '<img class="'+(cls||'')+'" src="https://commons.wikimedia.org/wiki/Special:FilePath/RWS_Tarot_'+files[i]+'.jpg?width=300" alt="'+ARCANA[i].n+'" loading="lazy">';}
+  var files='00-loco,01-mago,02-sacerdotisa,03-emperatriz,04-emperador,05-hierofante,06-enamorados,07-carro,08-fuerza,09-ermitano,10-rueda-fortuna,11-justicia,12-colgado,13-muerte,14-templanza,15-diablo,16-torre,17-estrella,18-luna,19-sol,20-juicio,21-mundo'.split(',');
+  function img(i,cls){return '<img class="'+(cls||'')+'" src="/assets/tarot/'+files[i]+'.webp" alt="'+ARCANA[i].n+'" loading="lazy">';}
 
   var top=document.querySelector('.top');
   top.querySelector('.brand').outerHTML='<div class="am-marca"><a class="am-logo" href="#inicio"><svg width="70" height="52" viewBox="0 0 100 74" fill="none" stroke="#f0c46c" stroke-width="2.5" aria-hidden="true"><path d="M50 6C66 24 66 48 50 64C34 48 34 24 50 6ZM50 64C32 62 18 48 18 24C36 28 48 44 50 64ZM50 64C68 62 82 48 82 24C64 28 52 44 50 64ZM50 66C30 74 10 64 4 46C24 42 42 50 50 66ZM50 66C70 74 90 64 96 46C76 42 58 50 50 66Z"/></svg><span><b>ALMA CÓSMICA</b><i>Tarot · Luz · Guía Interior</i></span></a><p class="am-frase">Conectá con tu energía,<br>recibí orientación y encontrá tu camino.</p></div>';
