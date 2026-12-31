@@ -101,11 +101,8 @@ h2{font-size:clamp(44px,5.6vw,80px);margin-bottom:20px}
 .arcana-card-back{background:radial-gradient(circle at center,rgba(217,180,112,.18),transparent 48%),repeating-linear-gradient(45deg,rgba(217,180,112,.07) 0 2px,transparent 2px 9px),#30213b}
 .arcana-card-back:before,.arcana-card-front:before{content:"";position:absolute;inset:7px;border:1px solid rgba(217,180,112,.4);pointer-events:none}
 .arcana-card-back{font-size:32px}
-.arcana-card-front{transform:rotateY(180deg);background:linear-gradient(145deg,#f3ece0,#e4d6c3);color:#382a47;padding:13px 8px}
-.arcana-card-number{font:600 11px var(--sans);letter-spacing:.15em}
-.arcana-card-symbol{font:44px/1 Georgia,serif;color:#8a4f3a}
-.arcana-card-name{font:600 17px/1.05 var(--serif);text-align:center}
-.arcana-card-caption{font:500 7px var(--sans);letter-spacing:.16em}
+.arcana-card-front{transform:rotateY(180deg);padding:0;background:#1d1424;overflow:hidden}
+.arcana-card-art{display:block;width:100%;height:100%;object-fit:cover}
 .arcana-back.is-reversed .arcana-card-front{transform:rotateY(180deg) rotate(180deg)}
 .arcana-back:disabled{cursor:default}
 .arcana-back.selected{filter:drop-shadow(0 5px 12px rgba(217,180,112,.25))}
@@ -615,6 +612,8 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const RAD_ = Math.PI / 180;
 const ROMAN = ["0", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI"];
+// Ilustraciones originales Rider-Waite-Smith de Pamela Colman Smith (dominio público).
+const ARCANA_ART = ["https://upload.wikimedia.org/wikipedia/commons/c/c0/The_Fool_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/5/57/The_Magician_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/0/0d/The_High_Priestess_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/f/fb/The_Empress_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/f/f8/The_Emperor_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/f/fe/The_Hierophant_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/1/1b/The_Lovers_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/8/88/The_Chariot_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/7/74/Strength_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/1/1a/The_Hermit_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/0/03/Wheel_of_Fortune_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/8/85/Justice_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/8/8e/The_Hanged_Man_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/d/d3/Death_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/6/66/Temperance_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/b/b5/The_Devil_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/8/8c/The_Tower_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/0/09/The_Star_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/1/18/The_Moon_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/0/0a/The_Sun_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/2/2e/Judgement_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/9/95/The_World_%28Rider-Waite_Smith_tarot_deck%29.png"];
 const signAt = lon => SIGNS[Math.floor(norm(lon) / 30)];
 const degIn = lon => { const v = norm(lon) % 30, d = Math.floor(v), m = Math.floor((v - d) * 60); return `${d}° ${String(m).padStart(2, "0")}′`; };
 const houseOf = (lon, asc) => Math.floor(norm(lon - asc) / 30) + 1;
@@ -734,7 +733,7 @@ function initArcanaDraw(){
  const count=$("#arcanaCount"),deck=$("#arcanaDeck"),hint=$("#arcanaHint");
  const update=()=>{$("#arcanaSelected").textContent=arcanaPicked.length+" de "+count.value+" cartas elegidas";$("#readArcana").disabled=!arcanaReady||arcanaPicked.length!==Number(count.value)};
  function renderDeck(){
-  deck.innerHTML=arcanaOrder.map((id,i)=>'<button class="arcana-back" type="button" data-card="'+id+'" aria-label="Elegir carta '+(i+1)+'"><span class="arcana-card-inner"><span class="arcana-card-back">✦</span><span class="arcana-card-front"><span class="arcana-card-number">'+ROMAN[id]+'</span><span class="arcana-card-symbol">'+ARCANA[id].g+'</span><span class="arcana-card-name">'+esc(ARCANA[id].n)+'</span><span class="arcana-card-caption">ALMA CÓSMICA</span></span></span></button>').join("");
+  deck.innerHTML=arcanaOrder.map((id,i)=>'<button class="arcana-back" type="button" data-card="'+id+'" aria-label="Elegir carta '+(i+1)+'"><span class="arcana-card-inner"><span class="arcana-card-back">✦</span><span class="arcana-card-front"><img class="arcana-card-art" src="'+ARCANA_ART[id]+'" alt="'+esc(ARCANA[id].n)+' — Rider-Waite-Smith" loading="lazy"></span></span></button>').join("");
   deck.querySelectorAll(".arcana-back").forEach(btn=>btn.addEventListener("click",()=>{
    const id=Number(btn.dataset.card),max=Number(count.value);
    if(arcanaPicked.some(card=>card.id===id)||arcanaPicked.length>=max)return;
