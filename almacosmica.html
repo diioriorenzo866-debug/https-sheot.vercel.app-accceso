@@ -432,6 +432,30 @@ body:before{background-image:linear-gradient(90deg,rgba(5,22,41,.9),rgba(7,31,55
 @media(max-width:760px){.natal-option,.tt-card,.vela-shell{background-color:#0b2946}}
 </style>
 
+
+<style id="mobile-arcana-compact">
+/* Mazo de 22 arcanos: cartas más compactas en navegación móvil */
+@media (max-width:600px){
+  .arcana-deck{
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    gap:7px!important;
+  }
+  .arcana-deck .arcana-back{
+    width:100%!important;
+    min-height:0!important;
+    height:auto!important;
+    margin:0!important;
+    aspect-ratio:29/50!important;
+  }
+  .arcana-card-back:before{inset:5px!important}
+  .arcana-card-art{padding:7px 4px 6px!important}
+  .arcana-art-roman{font-size:9px}
+  .arcana-art-orbit{width:68%}
+  .arcana-art-glyph{font-size:clamp(19px,6vw,27px)}
+  .arcana-art-name{font-size:clamp(7px,2.1vw,9px)}
+}
+</style>
+
 </head>
 <body><button class="alma-sound-toggle" id="almaSoundToggle" type="button" aria-pressed="false" aria-label="Activar música ambiental">♫ <span>Activar sonido</span></button>
 
