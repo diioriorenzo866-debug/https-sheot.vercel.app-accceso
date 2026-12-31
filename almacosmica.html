@@ -81,14 +81,18 @@ h2{font-size:clamp(44px,5.6vw,80px);margin-bottom:20px}
 .natal-chart-art .chart-caption span{display:block;margin-top:16px;color:var(--mute);font:300 10px/1.8 var(--sans);letter-spacing:.16em;text-transform:uppercase}
 @media(max-width:650px){.natal-chart-art{margin:28px auto 36px}.natal-chart-art svg{min-height:270px}.natal-chart-art .chart-caption{left:5%;top:12%;transform:none;width:42%}.natal-chart-art .chart-caption small{font-size:7px;margin-bottom:8px}.natal-chart-art .chart-caption strong{font-size:27px}.natal-chart-art .chart-caption span{font-size:8px;margin-top:8px}.natal-chart-art:after{inset:7px}}
 
-/* Tarot */
-.spreads{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px}
-.spread{text-align:left;background:transparent;border:1px solid var(--line);color:var(--mute);padding:26px;cursor:pointer;font:300 14px/1.5 var(--sans);display:flex;flex-direction:column;gap:8px;transition:border-color .2s,background .2s}
-.spread:hover{border-color:rgba(217,180,112,.6)}
-.spread strong{font:500 28px/1.05 var(--serif);color:var(--bone)}
-.spread.is-on{border-color:var(--gold);background:rgba(217,180,112,.08)}
-.table-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:48px}
-.table-actions .btn[hidden]{display:none}
+/* Tarot · tarjetas de acceso a las tiradas */
+.tt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;max-width:1100px;margin:34px auto 48px}
+.tt-card{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;padding:28px 22px 26px;border:1px solid rgba(217,180,112,.35);background:linear-gradient(160deg,#2a1f35,#17111f);color:#f3ece0;transition:transform .25s,border-color .25s,box-shadow .25s}
+.tt-card:hover{transform:translateY(-5px);border-color:#d9b470;box-shadow:0 16px 38px rgba(0,0,0,.2)}
+.tt-card-art{display:block;width:100%;max-width:220px;height:150px}
+.tt-card h3{margin:18px 0 8px;font:500 29px/1.05 var(--serif);color:#f3ece0}
+.tt-card p{flex:1;margin:0 0 18px;font-size:13px;line-height:1.7;color:#cfc4d6}
+.tt-meta{margin:0 0 20px;color:#d9b470;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.tt-btn{display:inline-block;padding:13px 22px;border:1px solid #d9b470;background:transparent;color:#d9b470;text-decoration:none;font:500 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;transition:background .2s,color .2s}
+.tt-btn:hover,.tt-btn:focus-visible{background:#d9b470;color:#17111f}
+@media(max-width:760px){.tt-grid{grid-template-columns:1fr;max-width:480px;gap:16px}.tt-card{padding:24px 20px}.tt-card-art{height:130px;max-width:200px}}
+
 .tirada{display:flex;flex-wrap:wrap;gap:28px 22px;justify-content:center;min-height:320px}
 .slot{width:180px;text-align:center}
 .slot-label{font:500 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
@@ -367,14 +371,49 @@ body{position:relative;isolation:isolate}body:before{content:"";position:fixed;i
 </section>
 
 <section class="section" id="tarot">
-  <p class="kicker">Tarot · Tu momento</p><h2>Tiradas de tarot</h2>
-  <p class="intro">Elegí una tirada y pensá en aquello que querés explorar. Primero vas a recibir una lectura breve; si querés profundizar, podés acceder a la tirada completa.</p>
-  <div class="spreads" role="group" aria-label="Tipo de tirada">
-    <button class="spread is-on" data-spread="dia" type="button"><strong>Carta del día</strong><span>Una carta para tu energía de hoy.</span></button>
-    <button class="spread" data-spread="pasado" type="button"><strong>Pasado · presente · futuro</strong><span>Tres cartas para leer un proceso.</span></button>
-    <button class="spread" data-spread="cruz" type="button"><strong>Cruz de cinco</strong><span>Situación, desafío, consejo, influencia y resultado.</span></button>
+  <p class="kicker">Tarot · Tu momento</p>
+  <h2>Tiradas de tarot</h2>
+  <p class="intro">Elegí la lectura que mejor acompaña tu pregunta. Vas a descubrir primero un mensaje breve y, si querés profundizar, podrás acceder a la tirada completa.</p>
+  <div class="tt-grid">
+    <article class="tt-card">
+      <svg class="tt-card-art" viewBox="0 0 220 150" aria-hidden="true" focusable="false">
+        <rect x="82" y="8" width="56" height="112" rx="5" fill="#1d1528" stroke="#d9b470" stroke-width="1.6"/>
+        <rect x="88" y="14" width="44" height="100" rx="3" fill="none" stroke="#e39a86" stroke-opacity=".7"/>
+        <circle cx="110" cy="64" r="19" fill="none" stroke="#d9b470" stroke-width="1.2"/>
+        <path d="M110 37v54M83 64h54M91 45l38 38M129 45 91 83" stroke="#d9b470" stroke-width="1" opacity=".75"/>
+        <circle cx="110" cy="64" r="5" fill="#e39a86"/>
+        <path d="M110 0v5M110 125v8M74 64h5M141 64h5" stroke="#d9b470" stroke-width="1.4"/>
+      </svg>
+      <h3>Carta del día</h3>
+      <p>Una carta para observar la energía que te acompaña hoy y encontrar una clave para tu jornada.</p>
+      <div class="tt-meta">1 carta · $25.000</div>
+      <a class="tt-btn" href="tarot.html?spread=dia">Obtener lectura</a>
+    </article>
+    <article class="tt-card">
+      <svg class="tt-card-art" viewBox="0 0 220 150" aria-hidden="true" focusable="false">
+        <g transform="translate(20 20)"><rect width="48" height="104" rx="5" fill="#1d1528" stroke="#d9b470" stroke-width="1.5"/><rect x="5" y="5" width="38" height="94" rx="3" fill="none" stroke="#e39a86" stroke-opacity=".65"/><path d="M24 24v54M12 51h24" stroke="#d9b470"/><circle cx="24" cy="51" r="9" fill="none" stroke="#e39a86"/></g>
+        <g transform="translate(86 8)"><rect width="48" height="116" rx="5" fill="#1d1528" stroke="#d9b470" stroke-width="1.5"/><rect x="5" y="5" width="38" height="106" rx="3" fill="none" stroke="#e39a86" stroke-opacity=".65"/><path d="M24 29l12 22-12 22-12-22z" fill="none" stroke="#d9b470"/><circle cx="24" cy="51" r="4" fill="#e39a86"/></g>
+        <g transform="translate(152 20)"><rect width="48" height="104" rx="5" fill="#1d1528" stroke="#d9b470" stroke-width="1.5"/><rect x="5" y="5" width="38" height="94" rx="3" fill="none" stroke="#e39a86" stroke-opacity=".65"/><circle cx="24" cy="51" r="14" fill="none" stroke="#d9b470"/><path d="M24 31v40M4 51h40" stroke="#e39a86"/></g>
+      </svg>
+      <h3>Pasado · presente · futuro</h3>
+      <p>Tres cartas para mirar de dónde venís, qué está activo en este momento y qué posibilidades se abren.</p>
+      <div class="tt-meta">3 cartas · $55.000</div>
+      <a class="tt-btn" href="tarot.html?spread=pasado">Obtener lectura</a>
+    </article>
+    <article class="tt-card">
+      <svg class="tt-card-art" viewBox="0 0 220 150" aria-hidden="true" focusable="false">
+        <g fill="#1d1528" stroke="#d9b470" stroke-width="1.4">
+          <rect x="86" y="0" width="48" height="70" rx="4"/><rect x="18" y="42" width="48" height="70" rx="4"/><rect x="154" y="42" width="48" height="70" rx="4"/><rect x="86" y="80" width="48" height="70" rx="4"/><rect x="86" y="40" width="48" height="70" rx="4"/>
+        </g>
+        <g fill="none" stroke="#e39a86" stroke-opacity=".75"><rect x="91" y="5" width="38" height="60" rx="2"/><rect x="23" y="47" width="38" height="60" rx="2"/><rect x="159" y="47" width="38" height="60" rx="2"/><rect x="91" y="85" width="38" height="60" rx="2"/><rect x="91" y="45" width="38" height="60" rx="2"/></g>
+        <g fill="#d9b470" font-size="16" text-anchor="middle"><text x="110" y="41">✦</text><text x="42" y="83">☽</text><text x="178" y="83">☉</text><text x="110" y="122">♃</text><text x="110" y="85">✧</text></g>
+      </svg>
+      <h3>Cruz de cinco</h3>
+      <p>Una lectura amplia sobre tu situación, el desafío, el consejo, las influencias y el resultado posible.</p>
+      <div class="tt-meta">5 cartas · $65.000</div>
+      <a class="tt-btn" href="tarot.html?spread=cruz">Obtener lectura</a>
+    </article>
   </div>
-  <div class="table-actions"><a class="btn btn-primary" id="obtenerLectura" href="tarot.html?spread=dia">Obtener lectura</a></div>
 </section>
 
 <section class="section band" id="arcanos">
@@ -1006,11 +1045,6 @@ function init() {
   renderSigns();
   renderWellness();
 
-  document.querySelectorAll(".spread").forEach(b => b.addEventListener("click", () => {
-    spread = b.dataset.spread;
-    document.querySelectorAll(".spread").forEach(x => x.classList.toggle("is-on", x === b));
-    $("#obtenerLectura").href = "tarot.html?spread=" + encodeURIComponent(spread);
-  }));
   initArcanaDraw();
   const close = () => { $("#modal").hidden = true; };
   $("#modalClose").addEventListener("click", close);
