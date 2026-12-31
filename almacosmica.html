@@ -1600,6 +1600,9 @@ h2{font-style:italic}
 (function(){
   const SUPABASE = "https://kakenaucwygnoiyxnezx.supabase.co";
   const PUBLIC_KEY = "sb_publishable_AdPTg6hHdZ_niV8l21oLYw_lxFesvpN";
+  const isStage = new URLSearchParams(location.search).get("stage") === "1";
+  const checkoutFunction = isStage ? "crear-checkout-vela-deseos-stage" : "crear-checkout-vela-deseos";
+  const statusFunction = isStage ? "estado-vela-deseos-stage" : "estado-vela-deseos";
   const form = document.getElementById("velaWishForm");
   if (!form) return;
   const formWrap = document.getElementById("velaFormWrap");
@@ -1646,7 +1649,7 @@ h2{font-style:italic}
     history.replaceState({}, document.title, location.pathname + "#vela-deseos");
   }
   async function checkStatus(reference){
-    const response = await fetch(SUPABASE + "/functions/v1/estado-vela-deseos", {
+    const response = await fetch(SUPABASE + "/functions/v1/" + statusFunction, {
       method:"POST",
       headers:{"Content-Type":"application/json","apikey":PUBLIC_KEY},
       body:JSON.stringify({reference})
@@ -1699,7 +1702,7 @@ h2{font-style:italic}
     submit.disabled = true;
     message("Preparando tu donación voluntaria con Ualá…", false);
     try{
-      const response = await fetch(SUPABASE + "/functions/v1/crear-checkout-vela-deseos", {
+      const response = await fetch(SUPABASE + "/functions/v1/" + checkoutFunction, {
         method:"POST",
         headers:{"Content-Type":"application/json","apikey":PUBLIC_KEY},
         body:JSON.stringify({customer_name:name,wish_text:wish,amount_ars:amount})
