@@ -1224,7 +1224,7 @@ h2{font-style:italic}
     return '<button type="button" class="am-op" data-k="'+k+'"><span class="am-abanico">'+t[2].map(function(i){return img(i);}).join('')+'</span>'+t[0]+'</button>';
   }).join('')+'</div><div class="am-panel" hidden aria-live="polite"></div>';
   var hero=document.getElementById('inicio');
-  hero.parentNode.insertBefore(s,hero);
+  hero.parentNode.insertBefore(s,hero.nextSibling);
   hero.id='cielo';s.parentNode.insertAdjacentHTML('afterbegin','<div id="inicio"></div>');
 
   var panel=s.querySelector('.am-panel');
