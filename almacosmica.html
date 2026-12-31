@@ -331,6 +331,25 @@ body{position:relative;isolation:isolate}body:before{content:"";position:fixed;i
 }
 </style>
 
+<style>
+/* Barajado cinematográfico: abanico, cruce y reunión del mazo */
+.arcana-deck.shuffling{position:relative;isolation:isolate}
+.arcana-deck.shuffling .arcana-back{
+  z-index:2;transform-origin:50% 82%;
+  animation:almaCosmicShuffle 1.68s cubic-bezier(.22,.72,.18,1) var(--shuffle-delay,0ms) both;
+  will-change:transform,filter;
+}
+.arcana-deck.shuffling .arcana-back:nth-child(odd){z-index:3}
+@keyframes almaCosmicShuffle{
+  0%{transform:translate3d(0,0,0) rotate(0) scale(1);filter:brightness(1);box-shadow:0 0 0 transparent}
+  16%{transform:translate3d(0,-24px,0) rotate(-3deg) scale(1.04);filter:brightness(1.18);box-shadow:0 0 18px rgba(240,196,108,.24)}
+  43%{transform:translate3d(var(--shuffle-x),var(--shuffle-y),0) rotate(var(--shuffle-r)) scale(1.09);filter:brightness(1.3);box-shadow:0 0 24px rgba(240,196,108,.38)}
+  63%{transform:translate3d(calc(var(--shuffle-x)*-.62),calc(var(--shuffle-y)*-.38),0) rotate(calc(var(--shuffle-r)*-.72)) scale(1.06);filter:brightness(1.2);box-shadow:0 0 17px rgba(131,181,195,.32)}
+  82%{transform:translate3d(calc(var(--shuffle-x)*.18),-8px,0) rotate(calc(var(--shuffle-r)*.2)) scale(1.025);filter:brightness(1.1);box-shadow:0 0 10px rgba(240,196,108,.2)}
+  100%{transform:translate3d(0,0,0) rotate(0) scale(1);filter:brightness(1);box-shadow:0 0 0 transparent}
+}
+@media(prefers-reduced-motion:reduce){.arcana-deck.shuffling .arcana-back{animation:none;transform:none;filter:none}}
+</style>
 </head>
 <body><button class="alma-sound-toggle" id="almaSoundToggle" type="button" aria-pressed="false" aria-label="Activar música ambiental">♫ <span>Activar sonido</span></button>
 
@@ -975,7 +994,7 @@ function initArcanaDraw(){
  const count=$("#arcanaCount"),deck=$("#arcanaDeck"),hint=$("#arcanaHint");
  const update=()=>{$("#arcanaSelected").textContent=arcanaPicked.length+" de "+count.value+" cartas elegidas";$("#readArcana").disabled=!arcanaReady||arcanaPicked.length!==Number(count.value)};
  function renderDeck(){
-  deck.innerHTML=arcanaOrder.map((id,i)=>'<button class="arcana-back" type="button" data-card="'+id+'" aria-label="Elegir carta '+(i+1)+'"><span class="arcana-card-inner"><span class="arcana-card-back" aria-hidden="true"></span><span class="arcana-card-front"><img class="arcana-card-art" src="'+ARCANA_ART[id]+'" alt="" loading="lazy"></span></span></button>').join("");
+  deck.innerHTML=arcanaOrder.map((id,i)=>{const lane=i<11?-1:1,slot=i%11,spread=(slot-5)*17,tilt=(slot-5)*5+lane*7;return '<button class="arcana-back" type="button" data-card="'+id+'" style="--shuffle-x:'+spread+'px;--shuffle-y:'+(lane*34)+'px;--shuffle-r:'+tilt+'deg;--shuffle-delay:'+(i*22)+'ms" aria-label="Elegir carta '+(i+1)+'"><span class="arcana-card-inner"><span class="arcana-card-back" aria-hidden="true"></span><span class="arcana-card-front"><img class="arcana-card-art" src="'+ARCANA_ART[id]+'" alt="" loading="lazy"></span></span></button>'}).join("");
   deck.querySelectorAll(".arcana-back").forEach(btn=>btn.addEventListener("click",()=>{
    const id=Number(btn.dataset.card),max=Number(count.value);
    if(arcanaPicked.some(card=>card.id===id)||arcanaPicked.length>=max)return;
@@ -990,7 +1009,7 @@ function initArcanaDraw(){
    update();
   }));
  }
- function shuffle(){almaSound.effect("shuffle");arcanaReady=false;arcanaPicked=[];arcanaOrder=Array.from({length:22},(_,i)=>i).sort(()=>Math.random()-.5);deck.classList.remove("shuffling");void deck.offsetWidth;deck.classList.add("shuffling");renderDeck();hint.textContent="El mazo se está mezclando…";$("#readArcana").disabled=true;update();setTimeout(()=>{arcanaReady=true;hint.textContent="Elegí "+count.value+" carta(s) boca abajo. Cada una se dará vuelta al seleccionarla.";deck.classList.remove("shuffling");update()},750)}
+ function shuffle(){almaSound.effect("shuffle");arcanaReady=false;arcanaPicked=[];arcanaOrder=Array.from({length:22},(_,i)=>i).sort(()=>Math.random()-.5);deck.classList.remove("shuffling");void deck.offsetWidth;deck.classList.add("shuffling");renderDeck();hint.textContent="El mazo se está mezclando…";$("#readArcana").disabled=true;update();setTimeout(()=>{arcanaReady=true;hint.textContent="Elegí "+count.value+" carta(s) boca abajo. Cada una se dará vuelta al seleccionarla.";deck.classList.remove("shuffling");update()},2250)}
  count.addEventListener("change",()=>{if(arcanaReady)shuffle();else update()});$("#shuffleArcana").addEventListener("click",shuffle);
  $("#readArcana").addEventListener("click",()=>{if(arcanaPicked.length!==Number(count.value))return;const chosen=arcanaPicked.map(card=>card.id+":"+(card.rev?"1":"0")).join(",");location.href="lectura-arcanos.html?cards="+encodeURIComponent(chosen)});
  shuffle();
