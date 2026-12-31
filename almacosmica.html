@@ -695,76 +695,44 @@ function nextPhases(ms0, days) {
 }
 
 
-/* Música ambiental cálida y relajante; se inicia al tocar el control. */
+/* Sonidos reales de arroyo y aves; reproducción a pedido del usuario. */
 const almaSound = (() => {
- let ctx=null,master=null,enabled=false,timer=null,step=0;
  const button=document.getElementById("almaSoundToggle");
- const progression=[
-  [130.81,164.81,196.00,246.94],
-  [110.00,130.81,164.81,196.00],
-  [130.81,164.81,174.61,220.00],
-  [98.00,146.83,196.00,246.94]
- ];
+ const natureAudio=new Audio("https://aves.bio/audio/soundscapes/south-island-stream.mp3");
+ natureAudio.loop=true;
+ natureAudio.preload="none";
+ natureAudio.volume=.38;
+ let enabled=false;
  function paint(){
   if(!button)return;
   button.setAttribute("aria-pressed",String(enabled));
-  button.setAttribute("aria-label",enabled?"Silenciar música ambiental":"Activar música ambiental");
+  button.setAttribute("aria-label",enabled?"Silenciar sonidos de naturaleza":"Activar sonidos de naturaleza");
   const span=button.querySelector("span");
-  if(span)span.textContent=enabled?"♫ Música activada":"♫ Activar música";
- }
- function pad(freqs,at){
-  const voices=[];
-  freqs.forEach((freq,i)=>{
-   const osc=ctx.createOscillator(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();
-   osc.type="sine";
-   osc.frequency.setValueAtTime(freq,at);
-   filter.type="lowpass";
-   filter.frequency.setValueAtTime(1250,at);
-   gain.gain.setValueAtTime(.0001,at);
-   gain.gain.linearRampToValueAtTime(i===0?.038:.027,at+4.2);
-   gain.gain.setValueAtTime(i===0?.038:.027,at+8.5);
-   gain.gain.linearRampToValueAtTime(.0001,at+12.5);
-   osc.connect(filter);filter.connect(gain);gain.connect(master);
-   osc.start(at);osc.stop(at+12.8);
-   voices.push(osc);
-  });
-  return voices;
- }
- function phrase(){
-  if(!enabled||!ctx||ctx.state!=="running")return;
-  const at=ctx.currentTime+.05;
-  pad(progression[step%progression.length],at);
-  step++;
+  if(span)span.textContent=enabled?"♫ Sonidos de naturaleza activados":"♫ Escuchar naturaleza";
  }
  async function start(){
-  const AC=window.AudioContext||window.webkitAudioContext;
-  if(!AC){if(button){const s=button.querySelector("span");if(s)s.textContent="Audio no disponible";}return;}
-  if(!ctx){
-   ctx=new AC();
-   master=ctx.createGain();
-   master.gain.value=.72;
-   master.connect(ctx.destination);
+  try{
+   await natureAudio.play();
+   enabled=true;
+   paint();
+  }catch(error){
+   enabled=false;
+   paint();
+   if(button){
+    const span=button.querySelector("span");
+    if(span)span.textContent="No se pudo cargar el sonido";
+   }
   }
-  await ctx.resume();
-  enabled=ctx.state==="running";
-  if(enabled){
-   if(timer)clearInterval(timer);
-   step=0;
-   phrase();
-   timer=setInterval(phrase,10000);
-  }
-  paint();
  }
  function stop(){
+  natureAudio.pause();
   enabled=false;
-  if(timer){clearInterval(timer);timer=null;}
-  if(ctx&&ctx.state==="running")ctx.suspend();
   paint();
  }
- if(button)button.addEventListener("click",()=>{if(enabled)stop();else start().catch(()=>{enabled=false;paint();});});
+ if(button)button.addEventListener("click",()=>{if(enabled)stop();else start();});
  paint();
  return{effect:()=>{}};
-})();;
+})();;;
 
 /* ===== Interfaz ===== */
 const $ = s => document.querySelector(s);
