@@ -1497,10 +1497,6 @@ init();
  #reflexologia .reflex-map svg{max-height:78px}
 }
 </style>
-
-<script>
-(function(){const p=new URLSearchParams(location.search);if(p.get("stage")!=="1")return;document.querySelectorAll('a[href]').forEach(a=>{try{const u=new URL(a.getAttribute("href"),location.href);if(u.origin===location.origin&&/\\.html$/.test(u.pathname)&&!u.searchParams.has("stage")){u.searchParams.set("stage","1");a.href=u.pathname+u.search+u.hash;}}catch(e){}});})();
-</script>
 </body>, al final de almacosmica.html -->
 <style>
 :root{--ink:#0b0f2e;--ink2:#141a45;--ink3:#1c2456;--bone:#f8e7c4;--mute:#d3c8b6;--gold:#f0c46c;--line:rgba(240,196,108,.5)}
@@ -1734,6 +1730,23 @@ h2{font-style:italic}
   });
   editWish.addEventListener("click", function(){
     showForm("Tu deseo sigue pendiente. Si el pago no fue aprobado, podés volver a intentarlo.", false);
+  });
+})();
+</script>
+
+
+<script>
+(function(){
+  const params=new URLSearchParams(location.search);
+  if(params.get("stage")!=="1") return;
+  document.querySelectorAll('a[href]').forEach(a=>{
+    try{
+      const u=new URL(a.getAttribute("href"),location.href);
+      if(u.origin===location.origin && /\.html$/.test(u.pathname) && !u.searchParams.has("stage")){
+        u.searchParams.set("stage","1");
+        a.href=u.pathname+u.search+u.hash;
+      }
+    }catch(e){}
   });
 })();
 </script>
