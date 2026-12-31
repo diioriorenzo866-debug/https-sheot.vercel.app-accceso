@@ -1600,7 +1600,7 @@ h2{font-style:italic}
 (function(){
   const SUPABASE = "https://kakenaucwygnoiyxnezx.supabase.co";
   const PUBLIC_KEY = "sb_publishable_AdPTg6hHdZ_niV8l21oLYw_lxFesvpN";
-  const isStage = new URLSearchParams(location.search).get("stage") === "1";
+  const isStage = true;
   const checkoutFunction = isStage ? "crear-checkout-vela-deseos-stage" : "crear-checkout-vela-deseos";
   const statusFunction = isStage ? "estado-vela-deseos-stage" : "estado-vela-deseos";
   const form = document.getElementById("velaWishForm");
