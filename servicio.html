@@ -90,74 +90,112 @@ if(!s){
   root.innerHTML='<section class="missing"><p class="eyebrow">ALMA CÓSMICA</p><h1>Servicio no encontrado</h1><p>El enlace puede estar incompleto o el servicio ya no está disponible.</p><a href="servicios.html">Volver al catálogo</a></section>';
 }else{
   document.title=s.titulo+" · Alma Cósmica";
-  const needsBirth=natalSlugs.includes(id);
   const priceNumber=Number(s.precio.replace(/[^0-9]/g,""));
-  const returnNotice=pago==="retorno"
-    ? '<div class="status" role="status">Volviste desde Ualá. Estamos esperando la confirmación oficial del pago. <strong>El regreso a esta página no significa que el pago ya esté aprobado.</strong>'+(reference?' Referencia: '+reference:'')+'</div>'
-    : pago==="fallido"
-      ? '<div class="status error" role="alert">Ualá informó que el proceso no se completó. No consideres el servicio abonado. Podés revisar tus datos e intentar nuevamente.'+(reference?' Referencia: '+reference:'')+'</div>'
-      : "";
-  root.innerHTML='<section class="hero"><div class="eyebrow">'+s.categoria+'</div><h1>'+s.titulo+'</h1><p class="intro">'+s.intro+'</p><div class="price">'+s.precio+'<small>Valor en pesos argentinos · ARS</small></div>'+returnNotice+'</section>'+
-  '<section class="content"><div><h2>¿En qué consiste?</h2><p>'+s.que+'</p><p>La experiencia se coordina previamente para acordar los detalles, resolver tus dudas y confirmar la modalidad disponible.</p><p class="note">Estas propuestas son experiencias de bienestar, reflexión o exploración espiritual. No reemplazan atención médica, psicológica, legal ni asesoramiento financiero.</p></div><aside class="includes"><div class="kicker">La experiencia incluye</div><ul>'+s.incluye.map(x=>'<li>'+x+'</li>').join('')+'</ul></aside></section>'+
-  '<section class="purchase" aria-labelledby="purchaseTitle"><h2 id="purchaseTitle">Reservá tu experiencia</h2><p class="purchase-intro">Completá tus datos para generar el pago seguro mediante Ualá Bis. El importe final se valida en el servidor.</p>'+
-  '<form id="checkoutForm"><div class="purchase-grid">'+
-  '<div class="field"><label for="customerName">Nombre y apellido *</label><input id="customerName" name="customer_name" autocomplete="name" maxlength="120" required></div>'+
-  '<div class="field"><label for="customerEmail">Correo electrónico *</label><input id="customerEmail" name="customer_email" type="email" autocomplete="email" maxlength="254" required></div>'+
-  (needsBirth?'<div class="field"><label for="birthDate">Fecha de nacimiento *</label><input id="birthDate" name="birth_date" type="date" required></div><div class="field"><label for="birthTime">Hora de nacimiento *</label><input id="birthTime" name="birth_time" type="time" required></div><div class="field"><label for="birthCity">Ciudad de nacimiento *</label><input id="birthCity" name="birth_city" maxlength="120" required></div><div class="field"><label for="birthCountry">País de nacimiento *</label><input id="birthCountry" name="birth_country" maxlength="120" required></div><div class="field full"><label class="checkline"><input id="birthTimeUnknown" type="checkbox" name="birth_time_unknown"> No conozco mi hora de nacimiento</label></div>':'')+
-  '<div class="field full"><label for="customerNotes">'+(id.startsWith("tarot-")?"Tu pregunta o comentario (opcional)":"Comentarios adicionales (opcional)")+'</label><textarea id="customerNotes" name="customer_notes" maxlength="2000" placeholder="Contanos si hay algún detalle que debamos tener en cuenta."></textarea></div>'+
-  '<div class="field full"><button class="btn" id="buyBtn" type="submit">Continuar al pago · '+money(priceNumber)+'</button></div></div>'+
-  '<p class="purchase-legal">Tus datos se utilizarán para gestionar esta solicitud y coordinar el servicio. El pago se considera confirmado únicamente cuando Ualá informa la aprobación.</p><p class="status" id="checkoutMessage" role="status" aria-live="polite" hidden></p></form></section>';
-  const form=document.getElementById("checkoutForm");
-  const buyButton=document.getElementById("buyBtn");
-  const checkoutMessage=document.getElementById("checkoutMessage");
-  const birthUnknown=document.getElementById("birthTimeUnknown");
-  const birthTime=document.getElementById("birthTime");
-  if(birthUnknown){
-    birthUnknown.addEventListener("change",()=>{
-      birthTime.disabled=birthUnknown.checked;
-      birthTime.required=!birthUnknown.checked;
-      if(birthUnknown.checked)birthTime.value="";
+  const returnNotice=pago==="fallido"?'<div class="status error" role="alert">Ualá informó que el proceso no se completó. No consideres el servicio abonado. Podés revisar tus datos e intentar nuevamente.'+(reference?' Referencia: '+reference:'')+'</div>':"";
+  const contentSection='<section class="content"><div><h2>¿En qué consiste?</h2><p>'+s.que+'</p><p>La experiencia se coordina previamente para acordar los detalles, resolver tus dudas y confirmar la modalidad disponible.</p><p class="note">Estas propuestas son experiencias de bienestar, reflexión o exploración espiritual. No reemplazan atención médica, psicológica, legal ni asesoramiento financiero.</p></div><aside class="includes"><div class="kicker">La experiencia incluye</div><ul>'+s.incluye.map(x=>'<li>'+x+'</li>').join('')+'</ul></aside></section>';
+  const isReturn=pago==="retorno" && !!reference;
+  const purchaseSection='<section class="purchase" aria-labelledby="purchaseTitle"><h2 id="purchaseTitle">Reservá tu experiencia</h2><p class="purchase-intro">Completá tus datos de contacto para generar el pago seguro mediante Ualá Bis. El importe final se valida en el servidor.</p>'+
+    '<form id="checkoutForm"><div class="purchase-grid">'+
+    '<div class="field"><label for="customerName">Nombre y apellido *</label><input id="customerName" name="customer_name" autocomplete="name" maxlength="120" required></div>'+
+    '<div class="field"><label for="customerEmail">Correo electrónico *</label><input id="customerEmail" name="customer_email" type="email" autocomplete="email" maxlength="254" required></div>'+
+    '<div class="field full"><button class="btn" id="buyBtn" type="submit">Continuar al pago · '+money(priceNumber)+'</button></div></div>'+
+    '<p class="purchase-legal">Usaremos estos datos únicamente para identificar tu compra y coordinar el servicio. El pago se considera confirmado únicamente cuando Ualá informa la aprobación.</p><p class="status" id="checkoutMessage" role="status" aria-live="polite" hidden></p></form></section>';
+  const returnSection='<section class="purchase" aria-labelledby="returnTitle"><h2 id="returnTitle">Estamos verificando tu pago</h2><p class="purchase-intro">Ualá nos está notificando el resultado. No necesitás volver a pagar ni compartir los datos de tu nacimiento en esta etapa.</p><p class="status" id="paymentCheckMessage" role="status" aria-live="polite">Consultando la confirmación oficial de Ualá…</p>'+
+    '<form id="intakeForm" hidden><h2>Completá tus datos para preparar tu carta natal</h2><p class="purchase-intro">El pago ya fue aprobado. Ahora sí, necesitamos tus datos de nacimiento para realizar la interpretación.</p><div class="purchase-grid">'+
+    '<div class="field"><label for="birthDate">Fecha de nacimiento *</label><input id="birthDate" name="birth_date" type="date" required></div>'+
+    '<div class="field"><label for="birthTime">Hora de nacimiento *</label><input id="birthTime" name="birth_time" type="time" required></div>'+
+    '<div class="field full"><label class="checkline"><input id="birthTimeUnknown" type="checkbox" name="birth_time_unknown"> No conozco mi hora de nacimiento</label></div>'+
+    '<div class="field"><label for="birthCity">Ciudad de nacimiento *</label><input id="birthCity" name="birth_city" maxlength="120" required></div>'+
+    '<div class="field"><label for="birthCountry">País de nacimiento *</label><input id="birthCountry" name="birth_country" maxlength="120" required></div>'+
+    '<div class="field full"><label for="customerNotes">Comentarios adicionales (opcional)</label><textarea id="customerNotes" name="customer_notes" maxlength="2000" placeholder="Podés agregar algún detalle que quieras compartir."></textarea></div>'+
+    '<div class="field full"><button class="btn" id="sendIntakeBtn" type="submit">Enviar datos para mi carta natal</button></div></div>'+
+    '<p class="purchase-legal">Estos datos se utilizarán para preparar el servicio que ya abonaste.</p><p class="status" id="intakeMessage" role="status" aria-live="polite" hidden></p></form></section>';
+  root.innerHTML='<section class="hero"><div class="eyebrow">'+s.categoria+'</div><h1>'+s.titulo+'</h1><p class="intro">'+s.intro+'</p><div class="price">'+s.precio+'<small>Valor en pesos argentinos · ARS</small></div>'+returnNotice+'</section>'+contentSection+(isReturn?returnSection:purchaseSection);
+
+  if(isReturn){
+    const paymentMessage=document.getElementById("paymentCheckMessage");
+    const intakeForm=document.getElementById("intakeForm");
+    const intakeMessage=document.getElementById("intakeMessage");
+    const checkPayment=async()=>{
+      try{
+        const response=await fetch("https://kakenaucwygnoiyxnezx.supabase.co/functions/v1/completar-datos-carta",{
+          method:"POST",headers:{"Content-Type":"application/json","apikey":"sb_publishable_AdPTg6hHdZ_niV8l21oLYw_lxFesvpN"},
+          body:JSON.stringify({action:"status",reference})
+        });
+        const data=await response.json().catch(()=>({}));
+        if(!response.ok)throw new Error(data.error||"status_check_failed");
+        if(data.status!=="paid"){
+          paymentMessage.textContent="Todavía no recibimos la aprobación de Ualá. Esta página volverá a consultar automáticamente; no realices otro pago.";
+          return false;
+        }
+        if(data.intake_required && data.intake_submitted){
+          paymentMessage.textContent="¡Pago confirmado y datos recibidos! Ya tenemos la información necesaria para preparar tu carta natal.";
+          return true;
+        }
+        if(data.intake_required){
+          paymentMessage.textContent="¡Pago confirmado! Ahora podés completar tus datos de nacimiento.";
+          intakeForm.hidden=false;
+        }else{
+          paymentMessage.textContent="¡Pago confirmado! Te contactaremos por correo para coordinar tu experiencia.";
+        }
+        return true;
+      }catch(error){
+        paymentMessage.textContent="No pudimos consultar el estado en este momento. Volveremos a intentarlo sin generar otro cobro.";
+        return false;
+      }
+    };
+    const unknown=document.getElementById("birthTimeUnknown");
+    const time=document.getElementById("birthTime");
+    unknown.addEventListener("change",()=>{
+      time.disabled=unknown.checked;time.required=!unknown.checked;if(unknown.checked)time.value="";
+    });
+    intakeForm.addEventListener("submit",async event=>{
+      event.preventDefault();if(!intakeForm.reportValidity())return;
+      const button=document.getElementById("sendIntakeBtn");
+      button.disabled=true;button.textContent="Enviando datos…";
+      intakeMessage.hidden=false;intakeMessage.className="status";intakeMessage.textContent="Estamos guardando tus datos de nacimiento.";
+      try{
+        const response=await fetch("https://kakenaucwygnoiyxnezx.supabase.co/functions/v1/completar-datos-carta",{
+          method:"POST",headers:{"Content-Type":"application/json","apikey":"sb_publishable_AdPTg6hHdZ_niV8l21oLYw_lxFesvpN"},
+          body:JSON.stringify({action:"submit",reference,birth_date:intakeForm.elements.birth_date.value,birth_time:unknown.checked?"":time.value,birth_time_unknown:unknown.checked,birth_city:intakeForm.elements.birth_city.value.trim(),birth_country:intakeForm.elements.birth_country.value.trim(),customer_notes:intakeForm.elements.customer_notes.value.trim()})
+        });
+        const data=await response.json().catch(()=>({}));
+        if(!response.ok)throw new Error(data.error||"intake_processing_failed");
+        intakeForm.hidden=true;paymentMessage.textContent="¡Listo! Recibimos tus datos de nacimiento y comenzaremos a preparar tu carta natal.";
+      }catch(error){
+        intakeMessage.className="status error";intakeMessage.textContent="No pudimos guardar los datos. Revisalos e intentá nuevamente.";
+        button.disabled=false;button.textContent="Enviar datos para mi carta natal";
+      }
+    });
+    let attempts=0;
+    const poll=async()=>{const done=await checkPayment();attempts++;if(!done&&attempts<30)setTimeout(poll,4000);};
+    poll();
+  }else{
+    const form=document.getElementById("checkoutForm");
+    const buyButton=document.getElementById("buyBtn");
+    const checkoutMessage=document.getElementById("checkoutMessage");
+    form.addEventListener("submit",async event=>{
+      event.preventDefault();if(!form.reportValidity())return;
+      buyButton.disabled=true;buyButton.textContent="Conectando con Ualá…";
+      checkoutMessage.hidden=false;checkoutMessage.className="status";
+      checkoutMessage.textContent="Estamos preparando tu enlace de pago seguro. Todavía no se realizó ningún cobro.";
+      const payload={slug:id,customer_name:form.elements.customer_name.value.trim(),customer_email:form.elements.customer_email.value.trim()};
+      try{
+        const response=await fetch("https://kakenaucwygnoiyxnezx.supabase.co/functions/v1/crear-checkout-uala",{
+          method:"POST",headers:{"Content-Type":"application/json","apikey":"sb_publishable_AdPTg6hHdZ_niV8l21oLYw_lxFesvpN"},
+          body:JSON.stringify(payload)
+        });
+        const data=await response.json().catch(()=>({}));
+        if(!response.ok||!data.checkout_url)throw new Error(data.error||"checkout_creation_failed");
+        checkoutMessage.textContent="Enlace seguro generado. Te estamos redirigiendo a Ualá Bis…";
+        window.location.assign(data.checkout_url);
+      }catch(error){
+        checkoutMessage.className="status error";
+        checkoutMessage.textContent=messages[error.message]||"No pudimos iniciar el pago. No se realizó ningún cobro. Revisá los datos e intentá nuevamente.";
+        buyButton.disabled=false;buyButton.textContent="Continuar al pago · "+money(priceNumber);
+      }
     });
   }
-  form.addEventListener("submit",async event=>{
-    event.preventDefault();
-    if(!form.reportValidity())return;
-    buyButton.disabled=true;
-    buyButton.textContent="Conectando con Ualá…";
-    checkoutMessage.hidden=false;
-    checkoutMessage.className="status";
-    checkoutMessage.textContent="Estamos preparando tu enlace de pago seguro. Todavía no se realizó ningún cobro.";
-    const payload={
-      slug:id,
-      customer_name:form.elements.customer_name.value.trim(),
-      customer_email:form.elements.customer_email.value.trim(),
-      birth_date:form.elements.birth_date?.value||null,
-      birth_time:birthUnknown?.checked?null:(birthTime?.value||null),
-      birth_time_unknown:birthUnknown?.checked||false,
-      birth_city:form.elements.birth_city?.value.trim()||"",
-      birth_country:form.elements.birth_country?.value.trim()||"",
-      customer_notes:form.elements.customer_notes.value.trim()
-    };
-    try{
-      const response=await fetch("https://kakenaucwygnoiyxnezx.supabase.co/functions/v1/crear-checkout-uala",{
-        method:"POST",
-        headers:{
-          "Content-Type":"application/json",
-          "apikey":"sb_publishable_AdPTg6hHdZ_niV8l21oLYw_lxFesvpN"
-        },
-        body:JSON.stringify(payload)
-      });
-      const data=await response.json().catch(()=>({}));
-      if(!response.ok||!data.checkout_url)throw new Error(data.error||"checkout_creation_failed");
-      checkoutMessage.textContent="Enlace seguro generado. Te estamos redirigiendo a Ualá Bis…";
-      window.location.assign(data.checkout_url);
-    }catch(error){
-      checkoutMessage.className="status error";
-      checkoutMessage.textContent=messages[error.message]||"No pudimos iniciar el pago. No se realizó ningún cobro. Revisá los datos e intentá nuevamente.";
-      buyButton.disabled=false;
-      buyButton.textContent="Continuar al pago · "+money(priceNumber);
-    }
-  });
 }
 </script>
 </body></html>
