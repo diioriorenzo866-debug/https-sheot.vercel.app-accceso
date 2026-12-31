@@ -165,6 +165,7 @@ h2{font-size:clamp(44px,5.6vw,80px);margin-bottom:20px}
 .sign-horoscope{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
 .sign-horoscope h4{font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
 .sign-horoscope p{color:var(--mute);font-size:15px;line-height:1.8;white-space:pre-line}
+.sign-credit-line{margin:18px 0 0;color:var(--mute);font:400 10px var(--sans);letter-spacing:.1em;text-align:right}.sign-credit-line a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 .sign-credit{display:inline-block;margin-top:14px;color:var(--gold);font:500 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px}
 .sign-loading{color:var(--mute);font-size:14px;margin-top:22px}
 @media(max-width:760px){.signs{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.sign{padding:15px 6px}.sign .gl{font-size:29px}.sign h3{font-size:19px}}
@@ -389,6 +390,7 @@ body{position:relative;isolation:isolate}body:before{content:"";position:fixed;i
   <h2>Los 12 signos</h2>
   <p class="intro">Elegí tu signo para descubrir sus características y el horóscopo de hoy.</p>
   <div class="signs" id="signosGrid" aria-label="Elegí tu signo zodiacal"></div>
+  <p class="sign-credit-line">Horóscopo diario por <a href="https://sigastra.com/es/partners/api" target="_blank" rel="noopener noreferrer">Sigastra</a></p>
 </section>
 
 <section class="section" id="bienestar">
@@ -829,7 +831,6 @@ function renderSigns() {
 async function openSign(index) {
   const s = SIGNS[index];
   const slug = ["aries","taurus","gemini","cancer","leo","virgo","libra","scorpio","sagittarius","capricorn","aquarius","pisces"][index];
-  $("#modalTitle").textContent = s.n;
   $("#modalBody").innerHTML = `
     <div class="m-rom">ASTROLOGÍA · ${esc(s.el)} · ${esc(s.mod)}</div>
     <h3 id="modalTitle">${esc(s.n)}</h3>
