@@ -42,9 +42,9 @@ body{position:relative;isolation:isolate}body:before{content:"";position:fixed;i
 </style>
 </head>
 <body>
-<header class="top"><a class="brand" href="almacosmica.html">ALMA CÓSMICA</a><a class="back" href="servicios.html">← Volver a todos los servicios</a></header>
+<header class="top"><a class="brand" href="almacosmica.html">ALMA CÓSMICA</a><a class="back" href="almacosmica.html#carta">← Volver a todos los servicios</a></header>
 <main id="detail" aria-live="polite"></main>
-<footer class="foot"><span>ALMA CÓSMICA</span><a class="back" href="servicios.html">Explorar otras experiencias ↗</a></footer>
+<footer class="foot"><span>ALMA CÓSMICA</span><a class="back" href="almacosmica.html#carta">Explorar otras experiencias ↗</a></footer>
 <script>
 const servicios={
 "tarot-1-pregunta":{categoria:"Tarot · Lectura puntual",titulo:"Tirada de 1 pregunta",precio:"$25.000",intro:"Una lectura enfocada en una inquietud concreta que hoy ocupa tu atención. Ideal para ordenar lo que sentís y explorar nuevas perspectivas.",que:"La consulta se centra en una pregunta clara. Las cartas se interpretan como una herramienta simbólica de reflexión: no dictan un destino ni reemplazan tus propias decisiones.",incluye:["Lectura enfocada en una pregunta","Interpretación de las cartas vinculadas con tu consulta","Orientación y reflexión sobre los mensajes de la tirada"]},
@@ -100,7 +100,7 @@ const messages={
 const s=servicios[id];
 if(natalSlugs.includes(id))document.body.classList.add("natal-page");
 if(!s){
-  root.innerHTML='<section class="missing"><p class="eyebrow">ALMA CÓSMICA</p><h1>Servicio no encontrado</h1><p>El enlace puede estar incompleto o el servicio ya no está disponible.</p><a href="servicios.html">Volver al catálogo</a></section>';
+  root.innerHTML='<section class="missing"><p class="eyebrow">ALMA CÓSMICA</p><h1>Servicio no encontrado</h1><p>El enlace puede estar incompleto o el servicio ya no está disponible.</p><a href="almacosmica.html#carta">Volver al catálogo</a></section>';
 }else{
   document.title=s.titulo+" · Alma Cósmica";
   const priceNumber=Number(s.precio.replace(/[^0-9]/g,""));
