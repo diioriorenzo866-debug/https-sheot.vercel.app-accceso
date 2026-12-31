@@ -62,43 +62,6 @@ h2{font-size:clamp(44px,5.6vw,80px);margin-bottom:20px}
 .pillar h3{font-size:38px;margin-bottom:14px}
 .pillar p{color:var(--mute)}
 
-/* Formulario de carta */
-.form{display:grid;grid-template-columns:1.3fr 1fr .8fr 1.2fr auto;gap:20px;align-items:end;background:var(--ink);padding:34px;border:1px solid var(--line)}
-label{display:flex;flex-direction:column;gap:9px;font:500 10px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
-input,select{font:400 16px var(--sans);letter-spacing:0;text-transform:none;color:var(--bone);background:var(--ink2);border:1px solid rgba(243,236,224,.24);padding:13px 14px;border-radius:0;color-scheme:dark;width:100%;min-width:0}
-input:focus,select:focus{outline:2px solid var(--gold);outline-offset:2px}
-.form .btn{height:52px;white-space:nowrap}
-.form-msg{grid-column:1/-1;color:var(--rose);font-size:14px;min-height:1em}
-.note{grid-column:1/-1;font-size:13px;color:var(--mute)}
-
-/* Resultado de la carta */
-.resultado{margin-top:64px}
-.res-head{margin-bottom:40px}
-.res-head h3{font-size:clamp(44px,5vw,70px);margin-bottom:10px}
-.res-head p{color:var(--mute)}
-.res-top{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:start}
-.res-top > svg,.wheel{width:100%;height:auto;display:block}
-.res-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.big-card{border:1px solid var(--line);padding:24px 20px;background:var(--ink)}
-.big-card .gl{font-size:38px;color:var(--gold);line-height:1}
-.big-card h4{font-size:30px;margin:12px 0 6px}
-.big-card small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);line-height:1.5}
-.aspects-title{font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin:36px 0 14px}
-.aspects{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
-.aspects li{border:1px solid var(--line);padding:8px 12px;font-size:13px}
-.aspects li.pos{border-color:rgba(143,179,176,.6);color:#a8cbc7}
-.aspects li.neg{border-color:rgba(227,154,134,.6);color:var(--rose)}
-.aspects li.neu{border-color:rgba(217,180,112,.6);color:var(--gold)}
-.aspects small{color:var(--mute);font-size:12px}
-table{width:100%;border-collapse:collapse;margin-top:56px;font-size:15px}
-th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font:500 10px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
-td .tg{color:var(--gold);font-size:18px;display:inline-block;width:26px}
-.lectura-carta{display:grid;grid-template-columns:1fr 1fr;gap:30px 48px;margin-top:56px}
-.lectura-carta h4{font-size:28px;margin-bottom:8px}
-.lectura-carta p{color:var(--mute);font-size:15px}
-.disclaimer{margin-top:40px;font-size:13px;color:var(--mute);max-width:52em}
-
 /* Tarot */
 .spreads{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px}
 .spread{text-align:left;background:transparent;border:1px solid var(--line);color:var(--mute);padding:26px;cursor:pointer;font:300 14px/1.5 var(--sans);display:flex;flex-direction:column;gap:8px;transition:border-color .2s,background .2s}
@@ -264,9 +227,9 @@ td .tg{color:var(--gold);font-size:18px;display:inline-block;width:26px}
   <div class="hero-text">
     <p class="eyebrow">TAROT · ASTROLOGÍA · BIENESTAR</p>
     <h1>ALMA<br>CÓSMICA</h1>
-    <p class="lead">Un lugar para leer el cielo y las cartas como espejos. Calculá tu carta natal, tirá tarot con intención y encontrá rituales que acompañen tu ritmo.</p>
+    <p class="lead">Un lugar para leer el cielo y las cartas como espejos. Explorá el tarot, conocé los ciclos astrológicos y encontrá rituales que acompañen tu ritmo.</p>
     <div class="cta">
-      <a class="btn btn-primary" href="#carta">Calcular mi carta</a>
+      <a class="btn btn-primary" href="servicios.html#astrologia">Conocer servicios de astrología</a>
       <a class="btn" href="#tarot">Tirar cartas</a>
     </div>
   </div>
@@ -289,7 +252,7 @@ td .tg{color:var(--gold);font-size:18px;display:inline-block;width:26px}
     <article class="pillar">
       <div class="glyph">☉</div>
       <h3>Astrología</h3>
-      <p>Carta natal con Sol, Luna, Ascendente, planetas, casas y aspectos, calculada con tu fecha, hora y ciudad de nacimiento.</p>
+      <p>Lecturas personalizadas de tu mapa natal, con Sol, Luna, Ascendente, planetas, casas y aspectos, disponibles al contratar el servicio.</p>
     </article>
     <article class="pillar">
       <div class="glyph">☽</div>
@@ -302,17 +265,13 @@ td .tg{color:var(--gold);font-size:18px;display:inline-block;width:26px}
 <section class="section band" id="carta">
   <p class="kicker">Astrología</p>
   <h2>Tu carta astral</h2>
-  <p class="intro">Ingresá tu fecha de nacimiento. Con la hora y la ciudad también calculamos tu Ascendente y tus casas.</p>
-  <form class="form" id="formCarta" novalidate>
-    <label>Nombre (opcional)<input name="nombre" type="text" placeholder="Tu nombre" maxlength="40" autocomplete="given-name"></label>
-    <label>Fecha de nacimiento<input name="fecha" type="date" required></label>
-    <label>Hora<input name="hora" type="time" value="12:00"></label>
-    <label>Ciudad<select name="ciudad" id="ciudad"></select></label>
-    <button class="btn btn-primary" type="submit">Calcular mi carta</button>
-    <p class="form-msg" id="formMsg" role="alert"></p>
-    <p class="note">Si no sabés la hora exacta, dejá 12:00: el Ascendente y las casas serán orientativos.</p>
-  </form>
-  <div class="resultado" id="resultado" hidden></div>
+  <p class="intro">Una lectura personalizada de tu mapa de nacimiento, con tus posiciones planetarias, Ascendente, casas y aspectos.</p>
+  <div class="pillar">
+    <div class="glyph">☉</div>
+    <h3>Un mapa único de tu cielo</h3>
+    <p>La carta astral completa es un servicio pago. El formulario con tus datos de nacimiento y el acceso a la lectura se habilitarán únicamente después de confirmar el pago correspondiente.</p>
+    <p style="margin-top:24px"><a class="btn btn-primary" href="servicios.html#astrologia">Ver servicios y valores de astrología</a></p>
+  </div>
 </section>
 
 <section class="section" id="tarot">
@@ -695,75 +654,6 @@ function renderMoon(sky) {
   $("#moonEvents").innerHTML = ev.map(e => `<li><span class="ev-name">${esc(e.name)}</span><span class="ev-date">${fmtDate(e.ms, { day: "numeric", month: "long" })}</span></li>`).join("");
 }
 
-/* ---------- Carta natal ---------- */
-function setupForm() {
-  $("#ciudad").innerHTML = CITIES.map((c, i) => `<option value="${i}"${i === 0 ? " selected" : ""}>${esc(c.n)}</option>`).join("");
-  $("#formCarta").addEventListener("submit", e => {
-    e.preventDefault();
-    const f = new FormData(e.target);
-    const fecha = f.get("fecha");
-    const msg = $("#formMsg");
-    if (!fecha) { msg.textContent = "Ingresá tu fecha de nacimiento para calcular la carta."; return; }
-    msg.textContent = "";
-    const [y, m, d] = fecha.split("-").map(Number);
-    const [hh, mi] = String(f.get("hora") || "12:00").split(":").map(Number);
-    const city = CITIES[Number(f.get("ciudad"))];
-    const ms = Date.UTC(y, m - 1, d, hh, mi) - city.tz * 3600000;
-    const c = natal(ms, city.lat, city.lon);
-    renderNatal(c, String(f.get("nombre") || "").trim(), ms, city.n);
-  });
-}
-
-function renderNatal(c, nombre, ms, cityName) {
-  const sunS = signAt(c.bodies[0].lon), moonS = signAt(c.bodies[1].lon), ascS = signAt(c.asc);
-  const fechaTxt = fmtDate(ms, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-  const bodyName = i => c.bodies[i].g + " " + c.bodies[i].n;
-
-  const rows = c.bodies.map(b => {
-    const s = signAt(b.lon), h = houseOf(b.lon, c.asc);
-    return `<tr><td><span class="tg">${b.g}\uFE0E</span>${b.n}</td><td>${s.g} ${s.n} ${degIn(b.lon)}</td><td>${h} · ${HOUSES[h - 1]}</td></tr>`;
-  }).join("") + `<tr><td><span class="tg">AC</span>Ascendente</td><td>${ascS.g} ${ascS.n} ${degIn(c.asc)}</td><td>1 · ${HOUSES[0]}</td></tr>`;
-
-  const asp = c.aspects.slice(0, 14).map(a => `<li class="${a.k}">${esc(bodyName(a.a))} · ${esc(a.name.toLowerCase())} · ${esc(bodyName(a.b))} <small>orbe ${a.orb.toFixed(1)}°</small></li>`).join("")
-    || `<li class="neu">Sin aspectos estrechos entre los planetas</li>`;
-
-  const lect = [
-    { t: `Sol en ${sunS.n}`, p: `${PLANETS[0].frase}${sunS.kw}. ${sunS.txt}` },
-    { t: `Luna en ${moonS.n}`, p: `${PLANETS[1].frase}${moonS.kw}. ${moonS.txt}` },
-    { t: `Ascendente en ${ascS.n}`, p: `Tu primera impresión es ${ascS.kw}. ${ascS.txt}` },
-    ...c.bodies.slice(2).map(b => { const s = signAt(b.lon); return { t: `${b.n} en ${s.n}`, p: `${b.frase}${s.kw}.` }; })
-  ].map(x => `<div><h4>${esc(x.t)}</h4><p>${esc(x.p)}</p></div>`).join("");
-
-  const cards = [
-    { l: "Sol", s: sunS, g: sunS.g },
-    { l: "Luna", s: moonS, g: moonS.g },
-    { l: "Ascendente", s: ascS, g: ascS.g }
-  ].map(x => `<div class="big-card"><div class="gl">${x.g}\uFE0E</div><h4>${x.s.n}</h4><small>${x.l} · ${x.s.el} · ${x.s.mod}</small></div>`).join("");
-
-  $("#resultado").innerHTML = `
-    <div class="res-head">
-      <p class="kicker">Tu carta natal</p>
-      <h3>${nombre ? "Carta de " + esc(nombre) : "Tu carta astral"}</h3>
-      <p>Nacimiento: ${esc(fechaTxt)} · ${esc(cityName)}</p>
-    </div>
-    <div class="res-top">
-      <div>${wheelSVG(c)}</div>
-      <div>
-        <div class="res-cards">${cards}</div>
-        <p class="aspects-title">Aspectos principales</p>
-        <ul class="aspects">${asp}</ul>
-      </div>
-    </div>
-    <table>
-      <thead><tr><th>Cuerpo</th><th>Posición</th><th>Casa</th></tr></thead>
-      <tbody>${rows}</tbody>
-    </table>
-    <div class="lectura-carta">${lect}</div>
-    <p class="disclaimer">Cálculo aproximado con órbitas medias y casas iguales. Usalo como una invitación a reflexionar, no como una verdad cerrada.</p>`;
-  $("#resultado").hidden = false;
-  $("#resultado").scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
 /* ---------- Tarot: tiradas ---------- */
 const SPREADS = {
   dia: { labels: ["Energía de hoy"] },
@@ -880,7 +770,6 @@ function breathToggle() {
 function init() {
   const sky = renderSky();
   renderMoon(sky);
-  setupForm();
   renderArcana();
   renderSigns();
   renderWellness();
