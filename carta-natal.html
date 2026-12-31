@@ -185,15 +185,16 @@ function wheel(r){
   s+='<text x="'+pt[0].toFixed(1)+'" y="'+pt[1].toFixed(1)+'" fill="#d9b470" font-size="21" text-anchor="middle" dominant-baseline="central">'+SIGNS[i].g+'</text>';
  }
  r.aspects.forEach(a=>{
-  const p=xy(a.lon1,120),q=xy(a.lon2,120);
-  s+='<line x1="'+p[0].toFixed(1)+'" y1="'+p[1].toFixed(1)+'" x2="'+q[0].toFixed(1)+'" y2="'+q[1].toFixed(1)+'" stroke="'+a.color+'" stroke-width="1.5" opacity=".72"/>';
+  const p=xy(Number(a.lon1),120),q=xy(Number(a.lon2),120),tone=(ASPECTS.find(x=>x.n===a.name)||{}).color||"#d9b470";
+  if(p.concat(q).every(Number.isFinite))s+='<line x1="'+p[0].toFixed(1)+'" y1="'+p[1].toFixed(1)+'" x2="'+q[0].toFixed(1)+'" y2="'+q[1].toFixed(1)+'" stroke="'+tone+'" stroke-width="1.5" opacity=".72"/>';
  });
  const sorted=r.planets.slice().sort((a,b)=>a.lon-b.lon);let prev=-100,stack=0;
  sorted.forEach(p=>{
-  stack=p.lon-prev<8?(stack+1)%3:0;prev=p.lon;
-  const pos=xy(p.lon,185-stack*19);
+  const lon=Number(p.lon);if(!Number.isFinite(lon))return;
+  stack=lon-prev<8?(stack+1)%3:0;prev=lon;
+  const pos=xy(lon,185-stack*19);
   s+='<circle cx="'+pos[0].toFixed(1)+'" cy="'+pos[1].toFixed(1)+'" r="3" fill="#e39a86"/>';
-  s+='<text x="'+pos[0].toFixed(1)+'" y="'+(pos[1]-8).toFixed(1)+'" fill="#f3ece0" font-size="17" text-anchor="middle">'+p.g+'</text>';
+  s+='<text x="'+pos[0].toFixed(1)+'" y="'+(pos[1]-8).toFixed(1)+'" fill="#f3ece0" font-size="17" text-anchor="middle">'+esc(p.g)+'</text>';
  });
  if(r.ascendant!==null){
   const a=xy(r.ascendant,120),b=xy(r.ascendant,270),c=xy(r.ascendant+180,120),d=xy(r.ascendant+180,270);
