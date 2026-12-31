@@ -82,7 +82,7 @@ h2{font-size:clamp(44px,5.6vw,80px);margin-bottom:20px}
 @media(max-width:650px){.natal-chart-art{margin:28px auto 36px}.natal-chart-art svg{min-height:270px}.natal-chart-art .chart-caption{left:5%;top:12%;transform:none;width:42%}.natal-chart-art .chart-caption small{font-size:7px;margin-bottom:8px}.natal-chart-art .chart-caption strong{font-size:27px}.natal-chart-art .chart-caption span{font-size:8px;margin-top:8px}.natal-chart-art:after{inset:7px}}
 
 /* Tarot · tarjetas de acceso a las tiradas */
-.tt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;max-width:1100px;margin:34px auto 48px}
+.tt-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:1200px;margin:34px auto 48px}
 .tt-card{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;padding:28px 22px 26px;border:1px solid rgba(217,180,112,.35);background:linear-gradient(160deg,#2a1f35,#17111f);color:#f3ece0;transition:transform .25s,border-color .25s,box-shadow .25s}
 .tt-card:hover{transform:translateY(-5px);border-color:#d9b470;box-shadow:0 16px 38px rgba(0,0,0,.2)}
 .tt-card-art{display:block;width:100%;max-width:220px;height:150px}
@@ -91,7 +91,8 @@ h2{font-size:clamp(44px,5.6vw,80px);margin-bottom:20px}
 .tt-meta{margin:0 0 20px;color:#d9b470;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
 .tt-btn{display:inline-block;padding:13px 22px;border:1px solid #d9b470;background:transparent;color:#d9b470;text-decoration:none;font:500 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;transition:background .2s,color .2s}
 .tt-btn:hover,.tt-btn:focus-visible{background:#d9b470;color:#17111f}
-@media(max-width:760px){.tt-grid{grid-template-columns:1fr;max-width:480px;gap:16px}.tt-card{padding:24px 20px}.tt-card-art{height:130px;max-width:200px}}
+@media(max-width:980px){.tt-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px;gap:18px}}
+@media(max-width:600px){.tt-grid{grid-template-columns:1fr;max-width:480px;gap:16px}.tt-card{padding:24px 20px}.tt-card-art{height:130px;max-width:200px}}
 
 .tirada{display:flex;flex-wrap:wrap;gap:28px 22px;justify-content:center;min-height:320px}
 .slot{width:180px;text-align:center}
@@ -412,6 +413,29 @@ body{position:relative;isolation:isolate}body:before{content:"";position:fixed;i
       <p>Una lectura amplia sobre tu situación, el desafío, el consejo, las influencias y el resultado posible.</p>
       <div class="tt-meta">5 cartas · $65.000</div>
       <a class="tt-btn" href="tarot.html?spread=cruz">Obtener lectura</a>
+    </article>
+    <article class="tt-card">
+      <svg class="tt-card-art" viewBox="0 0 220 150" aria-hidden="true" focusable="false">
+        <g fill="#1d1528" stroke="#d9b470" stroke-width="1.4">
+          <rect x="5" y="34" width="38" height="82" rx="4" transform="rotate(-12 24 75)"/>
+          <rect x="48" y="17" width="42" height="94" rx="4" transform="rotate(-6 69 64)"/>
+          <rect x="92" y="8" width="42" height="102" rx="4"/>
+          <rect x="136" y="17" width="42" height="94" rx="4" transform="rotate(6 157 64)"/>
+          <rect x="178" y="34" width="38" height="82" rx="4" transform="rotate(12 197 75)"/>
+        </g>
+        <g fill="none" stroke="#e39a86" stroke-opacity=".7">
+          <rect x="10" y="39" width="28" height="72" rx="2" transform="rotate(-12 24 75)"/>
+          <rect x="53" y="22" width="32" height="84" rx="2" transform="rotate(-6 69 64)"/>
+          <rect x="97" y="13" width="32" height="92" rx="2"/>
+          <rect x="141" y="22" width="32" height="84" rx="2" transform="rotate(6 157 64)"/>
+          <rect x="183" y="39" width="28" height="72" rx="2" transform="rotate(12 197 75)"/>
+        </g>
+        <g fill="#d9b470" font-size="17" text-anchor="middle"><text x="24" y="82">♃</text><text x="69" y="70">✧</text><text x="113" y="67">☉</text><text x="157" y="70">☽</text><text x="197" y="82">♀</text></g>
+      </svg>
+      <h3>Proyectos y dinero</h3>
+      <p>Cinco cartas para explorar tu proyecto, tus recursos, los obstáculos, el próximo paso y el rumbo que puede tomar.</p>
+      <div class="tt-meta">5 cartas · Lectura temática</div>
+      <a class="tt-btn" href="tarot.html?spread=dinero">Explorar mi proyecto</a>
     </article>
   </div>
 </section>
