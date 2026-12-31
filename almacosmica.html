@@ -149,6 +149,7 @@ h2{font-size:clamp(44px,5.6vw,80px);margin-bottom:20px}
 .arcana-deck.shuffling .arcana-back{animation:arcanaShuffle .65s ease both}
 @keyframes arcanaShuffle{0%{transform:translateY(0) rotate(0)}30%{transform:translateY(-15px) rotate(-4deg)}65%{transform:translateY(7px) rotate(3deg)}100%{transform:translateY(0) rotate(0)}}
 .arcana-finish{display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap;margin-top:28px;color:var(--gold);font-size:12px}
+.arcana-reading{margin:26px auto 0;max-width:850px;text-align:left}.arcana-reading h3{font:500 38px var(--serif);color:var(--gold);text-align:center;margin:0 0 18px}.arcana-reading article{padding:18px 0;border-top:1px solid var(--line)}.arcana-reading article span{display:block;color:var(--gold);font:500 10px var(--sans);letter-spacing:.18em;text-transform:uppercase}.arcana-reading article strong{display:block;color:var(--bone);font:500 26px var(--serif);margin:5px 0}.arcana-reading article b{display:block;color:var(--gold);font-size:12px;margin-bottom:5px}.arcana-reading article p{color:var(--mute);font-size:14px;line-height:1.7}
 .arcana-finish button:disabled{opacity:.4;cursor:not-allowed}.arcana-library{padding-top:36px;border-top:1px solid var(--line)}
 .arcana-library h3{font:500 36px var(--serif);margin:0 0 8px}
 @media(max-width:600px){.arcana-draw{padding:18px 12px}.arcana-controls{align-items:stretch}.arcana-controls label,.arcana-controls select,.arcana-controls .btn{width:100%;min-width:0}.arcana-deck{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.arcana-back{min-height:112px}}
@@ -546,7 +547,7 @@ body:before{background-image:linear-gradient(90deg,rgba(5,22,41,.9),rgba(7,31,55
       <h3>Carta del día</h3>
       <p>Una carta para observar la energía que te acompaña hoy y encontrar una clave para tu jornada.</p>
       <div class="tt-meta">1 carta · $25.000</div>
-      <a class="tt-btn" href="tarot.html?spread=dia">Obtener lectura</a>
+      <a class="tt-btn" href="#tarot">Obtener lectura</a>
     </article>
     <article class="tt-card">
       <svg class="tt-card-art" viewBox="0 0 220 170" aria-hidden="true" focusable="false">
@@ -558,7 +559,7 @@ body:before{background-image:linear-gradient(90deg,rgba(5,22,41,.9),rgba(7,31,55
       <h3>Pasado · presente · futuro</h3>
       <p>Tres cartas para mirar de dónde venís, qué está activo en este momento y qué posibilidades se abren.</p>
       <div class="tt-meta">3 cartas · $55.000</div>
-      <a class="tt-btn" href="tarot.html?spread=pasado">Obtener lectura</a>
+      <a class="tt-btn" href="#tarot">Obtener lectura</a>
     </article>
     <article class="tt-card">
       <svg class="tt-card-art" viewBox="0 0 220 170" aria-hidden="true" focusable="false">
@@ -574,7 +575,7 @@ body:before{background-image:linear-gradient(90deg,rgba(5,22,41,.9),rgba(7,31,55
       <h3>Cruz de cinco</h3>
       <p>Una lectura amplia sobre tu situación, el desafío, el consejo, las influencias y el resultado posible.</p>
       <div class="tt-meta">5 cartas · $65.000</div>
-      <a class="tt-btn" href="tarot.html?spread=cruz">Obtener lectura</a>
+      <a class="tt-btn" href="#tarot">Obtener lectura</a>
     </article>
     <article class="tt-card">
       <svg class="tt-card-art" viewBox="0 0 220 170" aria-hidden="true" focusable="false">
@@ -592,7 +593,7 @@ body:before{background-image:linear-gradient(90deg,rgba(5,22,41,.9),rgba(7,31,55
       <h3>Proyectos y dinero</h3>
       <p>Cinco cartas para explorar tu proyecto, tus recursos, los obstáculos, el próximo paso y el rumbo que puede tomar.</p>
       <div class="tt-meta">5 cartas · Lectura temática</div>
-      <a class="tt-btn" href="tarot.html?spread=dinero">Explorar mi proyecto</a>
+      <a class="tt-btn" href="#tarot">Explorar mi proyecto</a>
     </article>
   </div>
 </section>
@@ -1275,7 +1276,7 @@ function initArcanaDraw(){
  }
  function shuffle(){almaSound.effect("shuffle");arcanaReady=false;arcanaPicked=[];arcanaOrder=Array.from({length:22},(_,i)=>i).sort(()=>Math.random()-.5);deck.classList.remove("shuffling");void deck.offsetWidth;deck.classList.add("shuffling");renderDeck();hint.textContent="El mazo se está mezclando…";$("#readArcana").disabled=true;update();setTimeout(()=>{arcanaReady=true;hint.textContent="Elegí "+count.value+" carta(s) boca abajo. Cada una se dará vuelta al seleccionarla.";deck.classList.remove("shuffling");update()},2250)}
  count.addEventListener("change",()=>{if(arcanaReady)shuffle();else update()});$("#shuffleArcana").addEventListener("click",shuffle);
- $("#readArcana").addEventListener("click",()=>{if(arcanaPicked.length!==Number(count.value))return;const chosen=arcanaPicked.map(card=>card.id+":"+(card.rev?"1":"0")).join(",");location.href="lectura-arcanos.html?cards="+encodeURIComponent(chosen)});
+ $("#readArcana").addEventListener("click",()=>{if(arcanaPicked.length!==Number(count.value))return;const positions=Number(count.value)===1?["Mensaje del momento"]:Number(count.value)===3?["Pasado","Presente","Futuro"]:["Situación","Desafío","Consejo","Influencia","Resultado"];hint.innerHTML="<div class=\"arcana-reading\"><h3>Tu lectura</h3>"+arcanaPicked.map((picked,index)=>{const card=ARCANA[picked.id];const meaning=picked.rev?card.rev:card.up;return "<article><span>"+esc(positions[index])+"</span><strong>"+esc(card.n)+(picked.rev?" · invertida":"")+"</strong><b>"+esc(meaning[0])+"</b><p>"+esc(meaning[1])+"</p></article>"}).join("")+"</div>";hint.scrollIntoView({behavior:"smooth",block:"center"})});
  shuffle();
 }
 
