@@ -62,7 +62,7 @@ buyButton.addEventListener("click",async()=>{
   buyButton.textContent="Conectando con Ualá…";
   checkoutMessage.textContent="Estamos preparando tu enlace de pago seguro.";
   try{
-    const response=await fetch("https://kakenaucwygnoiyxnezx.supabase.co/functions/v1/crear-checkout-uala",{
+    const response=await fetch("https://kakenaucwygnoiyxnezx.supabase.co/functions/v1/crear-checkout-uala-stage",{
       method:"POST",
       headers:{
         "Content-Type":"application/json",
