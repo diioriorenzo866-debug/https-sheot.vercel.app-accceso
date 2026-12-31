@@ -15,7 +15,7 @@
   --sans:'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
 body{margin:0;background:radial-gradient(ellipse at 50% -12%,#153b58 0,transparent 48%),var(--ink);color:var(--bone);font:300 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
 h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.05;margin:0}
@@ -277,7 +277,7 @@ body{position:relative;isolation:isolate}body:before{content:"";position:fixed;i
 .alma-sound-toggle{position:fixed;right:22px;bottom:22px;z-index:90;display:flex;align-items:center;gap:9px;padding:11px 15px;border:1px solid var(--gold,#d9b470);background:rgba(29,20,36,.94);color:var(--bone,#f3ece0);font:500 10px/1.2 Montserrat, sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.28);backdrop-filter:blur(10px)}
 .alma-sound-toggle:hover{border-color:#f0d49a}.alma-sound-toggle[aria-pressed="true"]{color:var(--gold,#d9b470)}
 @media(max-width:600px){.alma-sound-toggle{right:12px;bottom:12px;padding:10px 12px;font-size:9px}}
-.alma-sound-toggle{position:fixed;right:22px;bottom:22px;z-index:1000;padding:12px 16px;border:1px solid rgba(217,180,112,.65);border-radius:999px;background:rgba(29,20,36,.96);color:#f3ece0;font:500 10px/1.2 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.35);backdrop-filter:blur(10px)}.alma-sound-toggle:hover{border-color:#f0d49a}.alma-sound-toggle[aria-pressed="true"]{color:#d9b470}@media(max-width:600px){.alma-sound-toggle{right:12px;bottom:12px;padding:11px 13px;font-size:9px}}\n/* Cartas propias del mazo Alma Cósmica */\n.back{background:url("/assets/tarot/dorso.webp") center/cover no-repeat!important}\n.back span{display:none}\n.face{padding:0!important;overflow:hidden}\n.face-card-art{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#071426}\n.face.rev .face-card-art{transform:none}\n.arcana-card-back{background:url("/assets/tarot/dorso.webp") center/cover no-repeat!important;font-size:0!important}\n.arcana-card-art{display:block!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:contain!important;object-position:center!important;background:#071426!important;padding:0!important;border:0!important}
+.alma-sound-toggle{position:fixed;right:22px;bottom:22px;z-index:1000;padding:12px 16px;border:1px solid rgba(217,180,112,.65);border-radius:999px;background:rgba(29,20,36,.96);color:#f3ece0;font:500 10px/1.2 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.35);backdrop-filter:blur(10px)}.alma-sound-toggle:hover{border-color:#f0d49a}.alma-sound-toggle[aria-pressed="true"]{color:#d9b470}@media(max-width:600px){.alma-sound-toggle{right:12px;bottom:12px;padding:11px 13px;font-size:9px}}\n/* Cartas propias del mazo Alma Cósmica */\n.back{background:url("/assets/tarot/dorso.webp") center/cover no-repeat!important}\n.back span{display:none}\n.face{padding:0!important;overflow:hidden}\n.face-card-art{display:block;width:100%;height:100%;object-fit:cover;object-position:center;background:#071426}\n.face.rev .face-card-art{transform:rotate(180deg)}\n.arcana-card-back{background:url("/assets/tarot/dorso.webp") center/cover no-repeat!important;font-size:0!important}\n.arcana-card-art{display:block!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center!important;background:#071426!important;padding:0!important;border:0!important}
 /* Proporción editorial original 1044×1800: marco completo sin recortes. */
 .tcard{height:auto!important;aspect-ratio:29/50!important}
 .arcana-back{height:auto!important;min-height:0!important;aspect-ratio:29/50!important}
@@ -355,6 +355,15 @@ body{position:relative;isolation:isolate}body:before{content:"";position:fixed;i
   100%{transform:translate3d(0,0,0) rotate(0) scale(1);filter:brightness(1);box-shadow:0 0 0 transparent}
 }
 @media(prefers-reduced-motion:reduce){.arcana-deck.shuffling .arcana-back{animation:none;transform:none;filter:none}}
+/* Mazo completo: 22 cartas en dos filas en escritorio */
+.arcana-draw{width:100%;max-width:none;scroll-margin-top:110px}
+#arcanaDeck{width:100%;grid-template-columns:repeat(11,minmax(0,1fr));gap:9px}
+#arcanaDeck .arcana-back{width:100%!important;min-width:0;margin:0!important;aspect-ratio:29/50!important;height:auto!important;min-height:0!important;justify-self:stretch}
+#arcanaDeck .arcana-card-art{object-fit:cover!important}
+#arcanaDeck .arcana-back.is-reversed .arcana-card-art{transform:rotate(180deg)!important}
+@media(max-width:1100px){#arcanaDeck{grid-template-columns:repeat(8,minmax(0,1fr));gap:9px}}
+@media(max-width:760px){#arcanaDeck{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}}
+@media(max-width:520px){#arcanaDeck{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}}
 </style>
 </head>
 <body><button class="alma-sound-toggle" id="almaSoundToggle" type="button" aria-pressed="false" aria-label="Activar música ambiental">♫ <span>Activar sonido</span></button>
