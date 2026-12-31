@@ -383,7 +383,6 @@ body{position:relative;isolation:isolate}body:before{content:"";position:fixed;i
     <div class="arcana-deck" id="arcanaDeck" aria-label="Mazo de arcanos mayores"></div>
     <div class="arcana-finish"><span id="arcanaSelected">0 cartas elegidas</span><button class="btn btn-primary" id="readArcana" type="button" disabled>Leer el tarot</button></div>
   </div>
-  <div class="arcana-library"><h3>Conocé los 22 arcanos</h3><p class="intro">Explorá cada carta y sus significados en posición derecha e invertida.</p><div class="arcana-grid" id="grid"></div></div>
 </section>
 
 <section class="section" id="signos">
@@ -793,29 +792,6 @@ function initArcanaDraw(){
  shuffle();
 }
 
-/* ---------- Arcanos ---------- */
-function renderArcana() {
-  $("#grid").innerHTML = ARCANA.map((c, i) => `
-    <button class="arc" type="button" data-i="${i}">
-      <span class="rom">${ROMAN[i]}</span>
-      <span class="gl">${c.g}\uFE0E</span>
-      <span class="nm">${esc(c.n)}</span>
-    </button>`).join("");
-}
-
-function openArcana(i) {
-  const c = ARCANA[i];
-  $("#modalBody").innerHTML = `
-    <div class="m-rom">ARCANO ${ROMAN[i]}</div>
-    <h3 id="modalTitle">${esc(c.n)}</h3>
-    <div class="m-glyph">${c.g}\uFE0E</div>
-    <div class="modal-cols">
-      <div><h4>Derecha</h4><p class="kw">${esc(c.up[0])}</p><p>${esc(c.up[1])}</p></div>
-      <div><h4>Invertida</h4><p class="kw">${esc(c.rev[0])}</p><p>${esc(c.rev[1])}</p></div>
-    </div>`;
-  $("#modal").hidden = false;
-}
-
 /* ---------- Signos ---------- */
 function renderSigns() {
   $("#signosGrid").innerHTML = SIGNS.map((s, i) => `
@@ -951,7 +927,6 @@ function breathToggle() {
 /* ---------- Eventos ---------- */
 function init() {
   const sky = renderSky();
-  renderArcana();
   renderSigns();
   renderWellness();
 
@@ -961,10 +936,6 @@ function init() {
     $("#obtenerLectura").href = "tarot.html?spread=" + encodeURIComponent(spread);
   }));
   initArcanaDraw();
-  $("#grid").addEventListener("click", e => {
-    const b = e.target.closest(".arc");
-    if (b) openArcana(Number(b.dataset.i));
-  });
   const close = () => { $("#modal").hidden = true; };
   $("#modalClose").addEventListener("click", close);
   $("#modal").addEventListener("click", e => { if (e.target.id === "modal") close(); });
