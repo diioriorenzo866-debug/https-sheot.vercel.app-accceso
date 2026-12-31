@@ -4,33 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Alma Cósmica · Tarot · Astrología · Bienestar</title>
-<meta name="description" content="Carta astral, tiradas de tarot, los 22 arcanos mayores, los signos del zodíaco y rituales de bienestar.">
+<meta name="description" content="Carta astral, tiradas de tarot, los 22 arcanos mayores, los signos del zodíaco, el ciclo lunar y rituales de bienestar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#071a2d;--ink2:#0d2941;--ink3:#163a55;--bone:#f2eee5;--mute:#a8bdca;--gold:#c9a36b;--rose:#d58e91;--line:rgba(159,195,215,.18);--sky:#83b5c3;
+  --ink:#1d1424; --ink2:#2a1f35; --ink3:#382a47;
+  --bone:#f3ece0; --mute:#b9abc2; --gold:#d9b470; --gold-soft:rgba(217,180,112,.38); --rose:#e39a86;
+  --line:rgba(243,236,224,.14);
   --serif:'Cormorant Garamond', Georgia, serif;
   --sans:'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:radial-gradient(ellipse at 50% -12%,#153b58 0,transparent 48%),var(--ink);color:var(--bone);font:300 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--ink);color:var(--bone);font:300 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
 h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.05;margin:0}
 p{margin:0}
 .glyph,.gl,.w-pl,.w-sign,.sym{font-variant-emoji:text}
 
 /* Cabecera */
-.top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 5vw;background:var(--ink);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 5vw;background:rgba(29,20,36,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .brand{font:600 13px var(--sans);letter-spacing:.24em;text-decoration:none;color:var(--gold)}
 .nav{display:flex;gap:24px}
 .nav a{text-decoration:none;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 .nav a:hover{color:var(--bone)}
 
 /* Botones */
-.btn{display:inline-block;padding:15px 26px;border:1px solid var(--gold);color:var(--bone);background:transparent;font:500 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s}
+.btn{display:inline-block;padding:15px 26px;border:1px solid var(--gold);color:var(--bone);background:transparent;font:500 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
 .btn:hover{background:rgba(217,180,112,.14)}
 .btn-primary{background:var(--gold);color:var(--ink)}
 .btn-primary:hover{background:#e6c383}
@@ -41,12 +43,12 @@ p{margin:0}
 .hero h1{font-size:clamp(68px,11.5vw,184px);font-weight:500;letter-spacing:.01em;line-height:.88}
 .lead{font-size:18px;color:var(--mute);max-width:32em;margin:34px 0 42px}
 .cta{display:flex;gap:14px;flex-wrap:wrap}
-.hero-sky svg{display:block;width:100%;max-width:600px;height:auto;margin:0 auto;filter:drop-shadow(0 0 24px rgba(91,157,190,.12))}
+.hero-sky svg{display:block;width:100%;max-width:600px;height:auto;margin:0 auto}
 .caption{text-align:center;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-top:14px}
 
 /* Secciones */
 .section{padding:120px 5vw}
-.band{background:linear-gradient(135deg,rgba(16,48,72,.92),rgba(8,27,45,.96));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.section#carta{position:relative;isolation:isolate;overflow:hidden}.section#carta:after{content:"";position:absolute;z-index:-1;width:min(52vw,560px);aspect-ratio:1;right:-9vw;top:8%;border:1px solid rgba(201,163,107,.24);border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 42px,rgba(131,181,195,.13) 43px 44px),conic-gradient(from 12deg,transparent 0 8%,rgba(201,163,107,.16) 8.2% 8.4%,transparent 8.6% 25%,rgba(131,181,195,.13) 25.2% 25.4%,transparent 25.6% 50%);opacity:.65;pointer-events:none}
+.band{background:var(--ink2)}
 .section > *{max-width:1280px;margin-left:auto;margin-right:auto}
 .section > .intro{margin-left:0}
 .kicker{font:500 11px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
@@ -55,139 +57,180 @@ h2{font-size:clamp(44px,5.6vw,80px);margin-bottom:20px}
 
 /* Pilares */
 .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.pillar{border:1px solid var(--line);padding:44px 36px;background:linear-gradient(145deg,rgba(18,51,75,.9),rgba(8,27,45,.92));position:relative;overflow:hidden}.pillar:after{content:"";position:absolute;width:210px;height:210px;right:-125px;top:-125px;border:1px solid rgba(201,163,107,.22);border-radius:50%;box-shadow:0 0 0 18px rgba(131,181,195,.035),0 0 0 38px rgba(201,163,107,.035);pointer-events:none}
+.pillar{border:1px solid var(--line);padding:44px 36px;background:var(--ink2)}
 .pillar .glyph{font-size:34px;color:var(--gold);margin-bottom:22px;line-height:1}
 .pillar h3{font-size:38px;margin-bottom:14px}
 .pillar p{color:var(--mute)}
-  .natal-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px;text-align:left}
-  .natal-option{display:block;padding:30px 26px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(42,31,53,.88),rgba(29,20,36,.94));position:relative;text-decoration:none;transition:border-color .2s,transform .2s}
-  .natal-option:hover{border-color:var(--gold);transform:translateY(-3px)}
-  .natal-option .natal-link{display:inline-block;margin-top:20px;color:var(--gold);font:500 10px var(--sans);letter-spacing:.12em;text-transform:uppercase}
-  .natal-option .glyph{font-size:30px;color:var(--gold);margin:0 0 18px;line-height:1}
-  .natal-option h3{font:500 29px/1.08 var(--serif);margin:0 0 14px;color:var(--bone)}
-  .natal-option p{margin:0;color:var(--mute);font-size:13px;line-height:1.8}
-  .natal-cta{margin:30px 0 0;text-align:center}
-  @media(max-width:760px){.natal-options{grid-template-columns:1fr}.natal-option{padding:26px 22px}}
 
+/* Formulario de carta */
+.form{display:grid;grid-template-columns:1.3fr 1fr .8fr 1.2fr auto;gap:20px;align-items:end;background:var(--ink);padding:34px;border:1px solid var(--line)}
+label{display:flex;flex-direction:column;gap:9px;font:500 10px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+input,select{font:400 16px var(--sans);letter-spacing:0;text-transform:none;color:var(--bone);background:var(--ink2);border:1px solid rgba(243,236,224,.24);padding:13px 14px;border-radius:0;color-scheme:dark;width:100%;min-width:0}
+input:focus,select:focus{outline:2px solid var(--gold);outline-offset:2px}
+.form .btn{height:52px;white-space:nowrap}
+.form-msg{grid-column:1/-1;color:var(--rose);font-size:14px;min-height:1em}
+.note{grid-column:1/-1;font-size:13px;color:var(--mute)}
 
+/* Resultado de la carta */
+.resultado{margin-top:64px}
+.res-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;margin-bottom:36px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.res-head h3{font-size:clamp(44px,5vw,70px);margin-bottom:8px}
+.res-head p{color:var(--mute)}
+.res-badges{display:flex;flex-wrap:wrap;gap:10px}
+.res-badge{border:1px solid var(--gold-soft);background:var(--ink);padding:8px 14px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.res-top{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:start}
+.wheel-frame{background:var(--ink);border:1px solid var(--line);padding:18px}
+.res-top > svg,.wheel,.wheel-frame svg{width:100%;height:auto;display:block}
+.res-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.big-card{border:1px solid var(--line);padding:24px 20px;background:var(--ink)}
+.big-card .gl{font-size:38px;color:var(--gold);line-height:1}
+.big-card h4{font-size:30px;margin:12px 0 6px}
+.big-card small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);line-height:1.5}
+.aspects-title{font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin:32px 0 14px}
+.aspects{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.aspects li{border:1px solid var(--line);background:var(--ink);padding:8px 12px;font-size:13px}
+.aspects li.pos{border-color:rgba(143,179,176,.6);color:#a8cbc7}
+.aspects li.neg{border-color:rgba(227,154,134,.6);color:var(--rose)}
+.aspects li.neu{border-color:rgba(217,180,112,.6);color:var(--gold)}
+.aspects small{color:var(--mute);font-size:12px}
+table{width:100%;border-collapse:collapse;margin-top:52px;font-size:15px;background:var(--ink);border:1px solid var(--line)}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 10px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);background:rgba(217,180,112,.04)}
+td .tg{color:var(--gold);font-size:18px;display:inline-block;width:26px}
+.lectura-carta{display:grid;grid-template-columns:1fr 1fr;gap:24px 32px;margin-top:44px}
+.lectura-item{border:1px solid var(--line);background:var(--ink);padding:24px}
+.lectura-carta h4{font-size:28px;margin-bottom:8px;color:var(--gold)}
+.lectura-carta p{color:var(--mute);font-size:15px}
+.disclaimer{margin-top:32px;font-size:13px;color:var(--mute);max-width:56em}
 
-/* Ilustración editorial de carta astral */
-.natal-chart-art{position:relative;max-width:1120px;margin:38px auto 48px;overflow:hidden;border:1px solid rgba(217,180,112,.38);background:radial-gradient(ellipse at 72% 48%,rgba(104,75,119,.32),transparent 52%),linear-gradient(125deg,rgba(20,13,29,.98),rgba(39,28,50,.96));box-shadow:0 22px 70px rgba(0,0,0,.22)}
-.natal-chart-art:after{content:"";position:absolute;inset:12px;border:1px solid rgba(217,180,112,.16);pointer-events:none}
-.natal-chart-art svg{display:block;width:100%;height:auto;max-height:480px}
-.natal-chart-art .chart-caption{position:absolute;left:5%;top:50%;transform:translateY(-50%);width:28%;z-index:1;color:var(--bone);pointer-events:none}
-.natal-chart-art .chart-caption small{display:block;color:var(--gold);font:500 9px var(--sans);letter-spacing:.32em;margin-bottom:16px}
-.natal-chart-art .chart-caption strong{display:block;font:500 clamp(27px,4vw,52px)/.98 var(--serif);letter-spacing:.015em}
-.natal-chart-art .chart-caption span{display:block;margin-top:16px;color:var(--mute);font:300 10px/1.8 var(--sans);letter-spacing:.16em;text-transform:uppercase}
-@media(max-width:650px){.natal-chart-art{margin:28px auto 36px}.natal-chart-art svg{min-height:270px}.natal-chart-art .chart-caption{left:5%;top:12%;transform:none;width:42%}.natal-chart-art .chart-caption small{font-size:7px;margin-bottom:8px}.natal-chart-art .chart-caption strong{font-size:27px}.natal-chart-art .chart-caption span{font-size:8px;margin-top:8px}.natal-chart-art:after{inset:7px}}
+/* Naipe unificado de Arcanos (usado en Tiradas, Catálogo y Modal) */
+.arcana-face{
+  position:relative;
+  width:100%;
+  height:100%;
+  background:linear-gradient(180deg,#f7f1e6 0%,#ede2ce 100%);
+  color:var(--ink);
+  border:1px solid var(--gold);
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  overflow:hidden;
+}
+.arcana-face::before{
+  content:"";
+  position:absolute;
+  inset:6px;
+  border:1px solid rgba(138,79,58,.42);
+  pointer-events:none;
+}
+.arcana-top,.arcana-bot{
+  position:relative;
+  z-index:1;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font:600 10px var(--sans);
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:#6b5a6e;
+}
+.arcana-art{
+  position:relative;
+  z-index:1;
+  flex:1;
+  margin:8px 0;
+  border:1px solid rgba(138,79,58,.32);
+  background:radial-gradient(circle at 50% 35%,rgba(217,180,112,.25),rgba(42,31,53,.92) 72%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:10px 6px;
+  color:var(--gold);
+}
+.arcana-art .sym{font-size:48px;line-height:1}
+.arcana-art .sigil{font:500 9px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:rgba(243,236,224,.78)}
+.arcana-face.rev .arcana-art{transform:rotate(180deg)}
+.arcana-title{
+  position:relative;
+  z-index:1;
+  text-align:center;
+  font:600 20px/1.05 var(--serif);
+  color:var(--ink);
+}
 
-/* Tarot · tarjetas de acceso a las tiradas */
-/* Tarot · tarjetas de acceso a las tiradas */
-.tt-card-art{display:block;width:100%;max-width:240px;height:170px;overflow:visible;filter:drop-shadow(0 5px 9px rgba(0,0,0,.35))}
-.tt-card-art rect[stroke="#f28a24"]{filter:drop-shadow(0 0 2px rgba(242,138,36,.35))}
-.tt-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:1200px;margin:34px auto 48px}
-.tt-card{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;padding:28px 22px 26px;border:1px solid rgba(217,180,112,.35);background:linear-gradient(160deg,#2a1f35,#17111f);color:#f3ece0;transition:transform .25s,border-color .25s,box-shadow .25s}
-.tt-card:hover{transform:translateY(-5px);border-color:#d9b470;box-shadow:0 16px 38px rgba(0,0,0,.2)}
-.tt-card-art{display:block;width:100%;max-width:240px;height:170px;overflow:visible;filter:drop-shadow(0 5px 9px rgba(0,0,0,.35))}
-.tt-card h3{margin:18px 0 8px;font:500 29px/1.05 var(--serif);color:#f3ece0}
-.tt-card p{flex:1;margin:0 0 18px;font-size:13px;line-height:1.7;color:#cfc4d6}
-.tt-meta{margin:0 0 20px;color:#d9b470;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
-.tt-btn{display:inline-block;padding:13px 22px;border:1px solid #d9b470;background:transparent;color:#d9b470;text-decoration:none;font:500 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;transition:background .2s,color .2s}
-.tt-btn:hover,.tt-btn:focus-visible{background:#d9b470;color:#17111f}
-@media(max-width:980px){.tt-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px;gap:18px}}
-@media(max-width:600px){.tt-grid{grid-template-columns:1fr;max-width:480px;gap:16px}.tt-card{padding:24px 20px}.tt-card-art{height:150px;max-width:220px}}
-
+/* Tarot */
+.spreads{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px}
+.spread{text-align:left;background:transparent;border:1px solid var(--line);color:var(--mute);padding:26px;cursor:pointer;font:300 14px/1.5 var(--sans);display:flex;flex-direction:column;gap:8px;transition:border-color .2s,background .2s}
+.spread:hover{border-color:rgba(217,180,112,.6)}
+.spread strong{font:500 28px/1.05 var(--serif);color:var(--bone)}
+.spread.is-on{border-color:var(--gold);background:rgba(217,180,112,.08)}
+.table-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:48px}
+.table-actions .btn[hidden]{display:none}
 .tirada{display:flex;flex-wrap:wrap;gap:28px 22px;justify-content:center;min-height:320px}
-.slot{width:180px;text-align:center}
+.slot{width:190px;text-align:center}
 .slot-label{font:500 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
-.tcard{perspective:1100px;width:180px;height:300px;cursor:pointer;background:none;border:0;padding:0;display:block;margin:0 auto}
+.tcard{perspective:1100px;width:190px;height:316px;cursor:pointer;background:none;border:0;padding:0;display:block;margin:0 auto}
 .tcard-in{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
 .tcard.is-open .tcard-in{transform:rotateY(180deg)}
-.face,.back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px 14px}
-.back{background:radial-gradient(circle at 50% 50%,rgba(217,180,112,.22) 0 14%,transparent 15%),repeating-linear-gradient(45deg,rgba(217,180,112,.09) 0 2px,transparent 2px 12px),#33233f;justify-content:center}
+.face,.back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.back{
+  border:1px solid var(--gold);
+  background:
+    radial-gradient(circle at 50% 50%,rgba(217,180,112,.22) 0 15%,transparent 16%),
+    repeating-linear-gradient(45deg,rgba(217,180,112,.09) 0 2px,transparent 2px 12px),
+    #33233f;
+  display:flex;align-items:center;justify-content:center;
+}
+.back::before{content:"";position:absolute;inset:8px;border:1px solid rgba(217,180,112,.38)}
 .back span{font-size:34px;color:var(--gold)}
-.face{background:var(--bone);color:var(--ink);transform:rotateY(180deg)}
-.face .rom{font:600 15px var(--serif);letter-spacing:.14em}
-.face .sym{font-size:58px;color:#8a4f3a;line-height:1}
-.face .nm{font:600 23px/1.05 var(--serif)}
-.face .st{font:500 9px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#6b5a6e}
-.face.rev .sym{transform:rotate(180deg)}
+.face{transform:rotateY(180deg)}
 .slot-text{margin-top:18px;font-size:14px;color:var(--mute);min-height:6.5em;text-align:left;line-height:1.55}
 .slot-text strong{display:block;font:500 24px/1.1 var(--serif);color:var(--bone);margin-bottom:4px}
 
-/* Tirada interactiva de arcanos mayores */
-.arcana-draw{max-width:1100px;margin:38px auto 70px;padding:30px;border:1px solid var(--line);background:rgba(16,10,24,.45)}
-.arcana-controls{display:flex;justify-content:center;align-items:end;gap:14px;flex-wrap:wrap}
-.arcana-controls label{display:grid;gap:8px;text-align:left;color:var(--mute);font-size:11px;letter-spacing:.08em}
-.arcana-controls select{min-width:260px;padding:14px;background:var(--ink2);border:1px solid var(--gold);color:var(--bone);font:inherit}
-.arcana-hint{color:var(--mute);font-size:13px;margin:25px 0 20px}
-.arcana-deck{display:grid;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:12px}
-.arcana-back{min-height:142px;height:158px;padding:0;border:0;background:transparent;color:var(--gold);cursor:pointer;position:relative;perspective:900px;transition:transform .25s;overflow:visible}
-.arcana-back:hover:not(:disabled){transform:translateY(-5px)}
-.arcana-card-inner{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.arcana-back.is-flipped .arcana-card-inner{transform:rotateY(180deg)}
-.arcana-card-back,.arcana-card-front{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1px solid rgba(217,180,112,.75);backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.arcana-card-back{background:radial-gradient(circle at center,rgba(217,180,112,.18),transparent 48%),repeating-linear-gradient(45deg,rgba(217,180,112,.07) 0 2px,transparent 2px 9px),#30213b}
-.arcana-card-back:before,.arcana-card-front:before{content:"";position:absolute;inset:7px;border:1px solid rgba(217,180,112,.4);pointer-events:none}
-.arcana-card-back{font-size:32px}
-.arcana-card-front{transform:rotateY(180deg);padding:0;background:#1d1424;overflow:hidden}.arcana-card-art{position:relative;display:flex;width:100%;height:100%;min-height:0;flex-direction:column;align-items:center;justify-content:space-between;overflow:hidden;padding:12px 7px 9px;background:radial-gradient(ellipse at 50% 42%,rgba(126,83,117,.32),transparent 54%),linear-gradient(155deg,#21172c,#100e1b 72%);color:#e6c98f;text-align:center}
-.arcana-card-art:before{content:"";position:absolute;inset:6px;border:1px solid rgba(217,180,112,.42);pointer-events:none}
-.arcana-art-roman{position:relative;z-index:1;font:500 12px/1 Georgia,serif;letter-spacing:.1em}
-.arcana-art-orbit{position:relative;display:grid;place-items:center;width:70%;max-width:86px;aspect-ratio:1}
-.arcana-art-orbit svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgba(217,180,112,.7);stroke-width:1.2}
-.arcana-art-orbit .art-core{fill:#d9b470;stroke:none}
-.arcana-art-glyph{position:relative;color:#f0d49a;font:400 35px/1 Georgia,serif;text-shadow:0 0 12px rgba(217,180,112,.35)}
-.arcana-art-name{position:relative;z-index:1;max-width:100%;color:#f3ece0;font:500 11px/1.05 Georgia,serif}
+/* Arcanos: mismo lenguaje de naipe */
+.arcana-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:18px}
+.arc{background:none;border:0;padding:0;cursor:pointer;text-align:left;display:block;width:100%;height:296px;transition:transform .2s}
+.arc:hover{transform:translateY(-4px)}
+.arc:hover .arcana-face{border-color:#f0cf8e;box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.arc .arcana-art .sym{font-size:42px}
+.arc .arcana-title{font-size:19px}
 
-
-.arcana-back.is-reversed .arcana-card-front{transform:rotateY(180deg) rotate(180deg)}
-.arcana-back:disabled{cursor:default}
-.arcana-back.selected{filter:drop-shadow(0 5px 12px rgba(217,180,112,.25))}
-.arcana-back.selected:after{content:"✓";position:absolute;right:5px;top:3px;z-index:3;color:var(--gold);font-size:13px;text-shadow:0 1px 4px #1d1424}
-.arcana-deck.shuffling .arcana-back{animation:arcanaShuffle .65s ease both}
-@media(max-width:520px){.arcana-deck{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.arcana-back{height:132px;min-height:132px}.arcana-card-symbol{font-size:34px}.arcana-card-name{font-size:14px}}
-.arcana-deck.shuffling .arcana-back{animation:arcanaShuffle .65s ease both}
-@keyframes arcanaShuffle{0%{transform:translateY(0) rotate(0)}30%{transform:translateY(-15px) rotate(-4deg)}65%{transform:translateY(7px) rotate(3deg)}100%{transform:translateY(0) rotate(0)}}
-.arcana-finish{display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap;margin-top:28px;color:var(--gold);font-size:12px}
-.arcana-finish button:disabled{opacity:.4;cursor:not-allowed}.arcana-library{padding-top:36px;border-top:1px solid var(--line)}
-.arcana-library h3{font:500 36px var(--serif);margin:0 0 8px}
-@media(max-width:600px){.arcana-draw{padding:18px 12px}.arcana-controls{align-items:stretch}.arcana-controls label,.arcana-controls select,.arcana-controls .btn{width:100%;min-width:0}.arcana-deck{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.arcana-back{min-height:112px}}
-/* Arcanos */
-.arcana-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
-.arc{background:var(--ink);border:1px solid var(--line);padding:18px 16px;text-align:left;color:var(--bone);cursor:pointer;min-height:182px;display:flex;flex-direction:column;justify-content:space-between;font:inherit;transition:border-color .2s}
-.arc:hover{border-color:var(--gold)}
-.arc .rom{font:500 11px var(--sans);letter-spacing:.2em;color:var(--mute)}
-.arc .gl{font-size:30px;color:var(--gold);line-height:1}
-.arc .nm{font:500 23px/1.05 var(--serif)}
-.modal{position:fixed;inset:0;background:rgba(10,6,14,.8);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal{position:fixed;inset:0;background:rgba(10,6,14,.82);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
 .modal[hidden]{display:none}
-.modal-card{background:var(--ink2);border:1px solid var(--gold);max-width:780px;width:100%;max-height:90vh;overflow:auto;padding:52px 48px;position:relative}
-.modal-close{position:absolute;top:10px;right:16px;background:none;border:0;color:var(--bone);font-size:34px;cursor:pointer;line-height:1}
+.modal-card{background:var(--ink2);border:1px solid var(--gold);max-width:860px;width:100%;max-height:90vh;overflow:auto;padding:44px;position:relative}
+.modal-close{position:absolute;top:12px;right:16px;background:none;border:0;color:var(--bone);font-size:34px;cursor:pointer;line-height:1}
+.modal-layout{display:grid;grid-template-columns:230px 1fr;gap:34px;align-items:start}
+.modal-card-preview{height:382px}
 .m-rom{font:500 12px var(--sans);letter-spacing:.3em;color:var(--gold)}
-.modal h3{font-size:clamp(44px,6vw,64px);margin:10px 0 0}
-.m-glyph{font-size:28px;color:var(--gold);margin-top:6px}
-.modal-cols{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:30px}
-.modal-cols h4{font:500 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
-.modal-cols .kw{font:500 26px/1.1 var(--serif);margin-bottom:8px}
+.modal h3{font-size:clamp(40px,5vw,60px);margin:8px 0 6px}
+.m-sub{color:var(--mute);font-size:14px}
+.modal-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:26px}
+.modal-cols h4{font:500 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.modal-cols .kw{font:500 25px/1.1 var(--serif);margin-bottom:8px;color:var(--bone)}
 .modal-cols p{color:var(--mute);font-size:15px}
 
 /* Signos */
-.signs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
-.sign{min-width:0;background:var(--ink);border:1px solid var(--line);padding:10px 8px;color:var(--bone);cursor:pointer;text-align:center;transition:border-color .2s,background .2s,transform .2s}
-.sign:hover,.sign:focus-visible{border-color:var(--gold);background:var(--ink2);transform:translateY(-2px);outline:none}
-.sign .gl{display:block;font-size:26px;color:var(--gold);line-height:1.1}
-.sign h3{font:500 19px/1.1 var(--serif);margin:4px 0 0;color:var(--bone)}
-.sign .meta,.sign .kw,.sign p{display:none}
-.sign-horoscope{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
-.sign-horoscope h4{font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
-.sign-horoscope p{color:var(--mute);font-size:15px;line-height:1.8;white-space:pre-line}
-.sign-credit-line{margin:10px 0 0;color:var(--mute);font:400 10px var(--sans);letter-spacing:.1em;text-align:right}.sign-credit-line a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
-.sign-credit{display:inline-block;margin-top:14px;color:var(--gold);font:500 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px}
-.sign-editorial-intro{color:var(--bone);font:italic 400 22px/1.55 var(--serif);margin:0 0 18px}.sign-editorial-note{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}.sign-editorial-note h4{font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}.sign-editorial-note p{color:var(--mute);font-size:14px;line-height:1.8}.sign-editorial-note .sign-question{margin-top:12px}.sign-editorial-note .sign-question strong{color:var(--bone)}.sign-credit{font-size:9px;letter-spacing:.04em;text-transform:none;opacity:.75}
-.sign-loading{color:var(--mute);font-size:14px;margin-top:22px}
-@media(max-width:760px){.signs{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.sign{padding:9px 5px}.sign .gl{font-size:25px}.sign h3{font-size:18px}}
-@media(max-width:420px){.signs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.sign{padding:8px 4px}.sign .gl{font-size:23px}.sign h3{font-size:17px}}
+.signs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.sign{background:var(--ink);border:1px solid var(--line);padding:28px 26px}
+.sign .gl{font-size:46px;color:var(--gold);line-height:1}
+.sign h3{font-size:38px;margin:14px 0 6px}
+.sign .meta{font:500 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:16px;line-height:1.6}
+.sign .kw{display:block;font:italic 500 21px/1.25 var(--serif);margin-bottom:10px}
+.sign p{color:var(--mute);font-size:15px}
 
+/* Luna */
+.moon-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start}
+.moon-card{display:flex;gap:34px;align-items:center;background:var(--ink);padding:38px;border:1px solid var(--line)}
+.moon-card svg{width:170px;height:170px;flex:none}
+.moon-phase{font:500 46px/1 var(--serif);margin-bottom:12px}
+.moon-card p{color:var(--mute);margin-bottom:6px;font-size:15px}
+.moon-events{list-style:none;padding:0;margin:0}
+.moon-events li{display:flex;justify-content:space-between;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
+.moon-events .ev-name{font:500 26px var(--serif)}
+.moon-events .ev-date{color:var(--gold);font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase}
 
 /* Bienestar */
 .rituals{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
@@ -223,9 +266,12 @@ h2{font-size:clamp(44px,5.6vw,80px);margin-bottom:20px}
   .form .btn{grid-column:1/-1;width:100%}
   .res-top{grid-template-columns:1fr}
   .spreads{grid-template-columns:1fr}
+  .moon-wrap{grid-template-columns:1fr}
   .rituals{grid-template-columns:1fr 1fr}
   .breath{grid-template-columns:1fr;gap:40px}
   .foot{grid-template-columns:1fr}
+  .modal-layout{grid-template-columns:1fr}
+  .modal-card-preview{max-width:230px;margin:0 auto}
 }
 @media (max-width:820px){
   .top{flex-wrap:wrap;padding:14px 5vw}
@@ -239,12 +285,13 @@ h2{font-size:clamp(44px,5.6vw,80px);margin-bottom:20px}
   .lectura-carta{grid-template-columns:1fr}
   .rituals{grid-template-columns:1fr}
   .modal-cols{grid-template-columns:1fr;gap:26px}
-  .modal-card{padding:40px 26px}
-  .tcard{width:150px;height:250px}
-  .slot{width:150px}
+  .modal-card{padding:36px 22px}
+  .moon-card{flex-direction:column;text-align:center}
+  .tcard{width:160px;height:266px}
+  .slot{width:160px}
   .tirada{gap:24px 14px}
   table{font-size:14px}
-  th,td{padding:12px 6px}
+  th,td{padding:12px 10px}
   .tg{width:22px}
 }
 
@@ -265,38 +312,9 @@ h2{font-size:clamp(44px,5.6vw,80px);margin-bottom:20px}
 .w-house{font-size:13px;fill:var(--mute);font-family:var(--sans)}
 .w-axis{font:600 15px var(--sans);fill:var(--gold);letter-spacing:.06em}
 .w-pl,.w-sign,.gl,.glyph,.sym,.m-glyph,.tg{font-family:'Apple Symbols','Segoe UI Symbol','Noto Sans Symbols 2','DejaVu Sans',var(--sans),sans-serif}
-body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.18;background:radial-gradient(circle at 14% 18%,rgba(217,180,112,.55) 0 1px,transparent 2px),radial-gradient(circle at 82% 28%,rgba(131,181,195,.55) 0 1px,transparent 2px),radial-gradient(circle at 68% 78%,rgba(217,180,112,.45) 0 1px,transparent 2px);background-size:190px 170px,260px 230px,330px 290px}
-/* Shared celestial chart motif — inspired by the supplied natal-chart artwork. */
-body{position:relative;isolation:isolate}body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(90deg,rgba(29,20,36,.88),rgba(29,20,36,.56) 50%,rgba(29,20,36,.88)),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20720%20720%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22g%22%3E%3Cstop%20stop-color%3D%22%23d9b470%22%20stop-opacity%3D%22.09%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231d1424%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%22360%22%20cy%3D%22360%22%20r%3D%22350%22%20fill%3D%22url(%23g)%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23d9b470%22%3E%3Ccircle%20cx%3D%22360%22%20cy%3D%22360%22%20r%3D%22320%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22360%22%20cy%3D%22360%22%20r%3D%22290%22%2F%3E%3Ccircle%20cx%3D%22360%22%20cy%3D%22360%22%20r%3D%22230%22%2F%3E%3Ccircle%20cx%3D%22360%22%20cy%3D%22360%22%20r%3D%22170%22%20opacity%3D%22.6%22%2F%3E%3C%2Fg%3E%3Cg%20stroke%3D%22%2383b5c3%22%20stroke-width%3D%221.5%22%20opacity%3D%22.7%22%3E%3Cpath%20d%3D%22M360%2040V680M40%20360H680M134%20134L586%20586M586%20134L134%20586M200%2063L520%20657M520%2063L200%20657M63%20200L657%20520M657%20200L63%20520%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23d9b470%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2239%22%20text-anchor%3D%22middle%22%3E%3Ctext%20x%3D%22360%22%20y%3D%2290%22%3E%E2%99%88%3C%2Ftext%3E%3Ctext%20x%3D%22495%22%20y%3D%22125%22%3E%E2%99%89%3C%2Ftext%3E%3Ctext%20x%3D%22590%22%20y%3D%22225%22%3E%E2%99%8A%3C%2Ftext%3E%3Ctext%20x%3D%22630%22%20y%3D%22375%22%3E%E2%99%8B%3C%2Ftext%3E%3Ctext%20x%3D%22570%22%20y%3D%22525%22%3E%E2%99%8C%3C%2Ftext%3E%3Ctext%20x%3D%22430%22%20y%3D%22635%22%3E%E2%99%8D%3C%2Ftext%3E%3Ctext%20x%3D%22275%22%20y%3D%22635%22%3E%E2%99%8E%3C%2Ftext%3E%3Ctext%20x%3D%22130%22%20y%3D%22525%22%3E%E2%99%8F%3C%2Ftext%3E%3Ctext%20x%3D%2290%22%20y%3D%22375%22%3E%E2%99%90%3C%2Ftext%3E%3Ctext%20x%3D%22130%22%20y%3D%22225%22%3E%E2%99%91%3C%2Ftext%3E%3Ctext%20x%3D%22225%22%20y%3D%22125%22%3E%E2%99%92%3C%2Ftext%3E%3Ctext%20x%3D%22360%22%20y%3D%22360%22%20font-size%3D%2218%22%3E%E2%9C%A6%3C%2Ftext%3E%3C%2Fg%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23d58e91%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22M205%20245L505%20470L255%20520L470%20205Z%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%2383b5c3%22%3E%3Ccircle%20cx%3D%22205%22%20cy%3D%22245%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%22505%22%20cy%3D%22470%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%22255%22%20cy%3D%22520%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%22470%22%20cy%3D%22205%22%20r%3D%225%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%2383b5c3%22%20opacity%3D%22.8%22%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22620%22%20cy%3D%22100%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22620%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%22610%22%20r%3D%223%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-position:center,center 48%;background-repeat:no-repeat;background-size:cover,min(82vw,900px) auto;opacity:.42}body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.18;background-image:radial-gradient(circle at 12% 22%,#d9b470 0 1px,transparent 2px),radial-gradient(circle at 78% 31%,#83b5c3 0 1px,transparent 2px),radial-gradient(circle at 63% 78%,#d9b470 0 1px,transparent 2px);background-size:230px 210px,310px 270px,370px 330px}
-
-/* Separación compacta entre Astrología y Bienestar: 8 cm aprox. */
-#signos{padding-bottom:40px}
-#bienestar{padding-top:40px}
-
-/* Audio ambiental Alma Cósmica */
-.alma-sound-toggle{position:fixed;right:22px;bottom:22px;z-index:90;display:flex;align-items:center;gap:9px;padding:11px 15px;border:1px solid var(--gold,#d9b470);background:rgba(29,20,36,.94);color:var(--bone,#f3ece0);font:500 10px/1.2 Montserrat, sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.28);backdrop-filter:blur(10px)}
-.alma-sound-toggle:hover{border-color:#f0d49a}.alma-sound-toggle[aria-pressed="true"]{color:var(--gold,#d9b470)}
-@media(max-width:600px){.alma-sound-toggle{right:12px;bottom:12px;padding:10px 12px;font-size:9px}}
-.alma-sound-toggle{position:fixed;right:22px;bottom:22px;z-index:1000;padding:12px 16px;border:1px solid rgba(217,180,112,.65);border-radius:999px;background:rgba(29,20,36,.96);color:#f3ece0;font:500 10px/1.2 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.35);backdrop-filter:blur(10px)}.alma-sound-toggle:hover{border-color:#f0d49a}.alma-sound-toggle[aria-pressed="true"]{color:#d9b470}@media(max-width:600px){.alma-sound-toggle{right:12px;bottom:12px;padding:11px 13px;font-size:9px}}</style>
-<style id="celestial-blue-tarot">
-#tarot .tt-card{background:linear-gradient(155deg,#183654 0%,#0c1d33 62%,#071426 100%);border-color:rgba(217,180,112,.52);box-shadow:inset 0 0 0 1px rgba(131,181,195,.07),0 16px 38px rgba(0,0,0,.22)}
-#tarot .tt-card:hover{border-color:#d9b470;box-shadow:0 18px 42px rgba(0,0,0,.34),0 0 22px rgba(131,181,195,.1)}
-#tarot .tt-card h3{color:#e8edf1}
-#tarot .tt-card p{color:#b6c7d5}
-#tarot .tt-meta{color:#e2c17d}
-#tarot .tt-btn{border-color:#d9b470;color:#e2c17d}
-#tarot .tt-btn:hover,#tarot .tt-btn:focus-visible{background:#d9b470;color:#08172a}
-.arcana-card-back{background:radial-gradient(ellipse at 50% 45%,rgba(131,181,195,.2),transparent 52%),linear-gradient(145deg,#183654,#09172b 68%,#071426)!important;color:#d9b470!important;border-color:rgba(217,180,112,.85)!important}
-.arcana-card-back:after{border-color:rgba(217,180,112,.55)!important;outline:1px solid rgba(131,181,195,.18);outline-offset:4px}
-.arcana-card-front{background:#0b1c32!important;border-color:#d9b470!important}
-.arcana-card-art{background:radial-gradient(ellipse at 50% 42%,rgba(54,111,145,.38),transparent 56%),linear-gradient(155deg,#183654,#09172b 72%)!important;color:#e8c982!important}
-.arcana-card-art:before{border-color:rgba(217,180,112,.55)!important}
-.arcana-art-orbit svg{stroke:rgba(131,181,195,.82)!important}
-.arcana-art-glyph{color:#e2c17d!important;text-shadow:0 0 14px rgba(131,181,195,.38)!important}
-.arcana-art-name{color:#e8edf1!important}
 </style>
 </head>
-<body><button class="alma-sound-toggle" id="almaSoundToggle" type="button" aria-pressed="false" aria-label="Activar música ambiental">♫ <span>Activar sonido</span></button>
+<body>
 
 <header class="top">
   <a class="brand" href="#inicio">ALMA CÓSMICA</a>
@@ -305,6 +323,7 @@ body{position:relative;isolation:isolate}body:before{content:"";position:fixed;i
     <a href="#tarot">Tarot</a>
     <a href="#arcanos">Arcanos</a>
     <a href="#signos">Signos</a>
+    <a href="#luna">Luna</a>
     <a href="#bienestar">Bienestar</a>
   </nav>
 </header>
@@ -315,9 +334,12 @@ body{position:relative;isolation:isolate}body:before{content:"";position:fixed;i
   <div class="hero-text">
     <p class="eyebrow">TAROT · ASTROLOGÍA · BIENESTAR</p>
     <h1>ALMA<br>CÓSMICA</h1>
-    <p class="lead">Un lugar para leer el cielo y las cartas como espejos. Explorá el tarot, conocé los ciclos astrológicos y encontrá rituales que acompañen tu ritmo.</p>
-
-</div>
+    <p class="lead">Un lugar para leer el cielo y las cartas como espejos. Calculá tu carta natal, tirá tarot con intención y encontrá rituales que acompañen tu ritmo.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#carta">Calcular mi carta</a>
+      <a class="btn" href="#tarot">Tirar cartas</a>
+    </div>
+  </div>
   <div class="hero-sky">
     <svg id="skyWheel" viewBox="0 0 660 660" role="img" aria-label="Rueda con el cielo de hoy"></svg>
     <p class="caption" id="skyCaption"></p>
@@ -337,7 +359,7 @@ body{position:relative;isolation:isolate}body:before{content:"";position:fixed;i
     <article class="pillar">
       <div class="glyph">☉</div>
       <h3>Astrología</h3>
-      <p>Lecturas personalizadas de tu mapa natal, con Sol, Luna, Ascendente, planetas, casas y aspectos, disponibles al contratar el servicio.</p>
+      <p>Carta natal con Sol, Luna, Ascendente, planetas, casas y aspectos, calculada con tu fecha, hora y ciudad de nacimiento.</p>
     </article>
     <article class="pillar">
       <div class="glyph">☽</div>
@@ -350,148 +372,64 @@ body{position:relative;isolation:isolate}body:before{content:"";position:fixed;i
 <section class="section band" id="carta">
   <p class="kicker">Astrología</p>
   <h2>Tu carta astral</h2>
-  <p class="intro">Una lectura personalizada de tu mapa de nacimiento, con tus posiciones planetarias, Ascendente, casas y aspectos.</p>
-  <figure class="natal-chart-art" aria-label="Ilustración de una carta astral con rueda zodiacal, casas, planetas y aspectos celestes">
-    <div class="chart-caption"><small>MAPA CELESTE · ASTROLOGÍA</small><strong>Tu cielo,<br>tu historia.</strong><span>Planetas · signos · casas · aspectos</span></div>
-    <svg viewBox="0 0 1120 480" role="img" aria-labelledby="natalChartTitle natalChartDesc" xmlns="http://www.w3.org/2000/svg">
-      <title id="natalChartTitle">Carta astral ilustrada</title><desc id="natalChartDesc">Rueda zodiacal ornamental con doce signos, divisiones de casas, símbolos planetarios y líneas de aspectos sobre un cielo nocturno.</desc>
-      <defs><radialGradient id="natalGlow"><stop stop-color="#d9b470" stop-opacity=".16"/><stop offset="1" stop-color="#d9b470" stop-opacity="0"/></radialGradient><linearGradient id="natalGold"><stop stop-color="#b98e5b"/><stop offset=".5" stop-color="#f0d49a"/><stop offset="1" stop-color="#b98e5b"/></linearGradient></defs>
-      <g fill="#e8d5b0" opacity=".62"><circle cx="520" cy="42" r="1.3"/><circle cx="664" cy="69" r="1"/><circle cx="914" cy="76" r="1.5"/><circle cx="1025" cy="166" r="1"/><circle cx="790" cy="400" r="1.2"/><circle cx="980" cy="362" r="1.1"/><circle cx="650" cy="430" r="1"/><circle cx="585" cy="118" r=".9"/><circle cx="1080" cy="290" r="1.4"/><circle cx="730" cy="32" r=".8"/></g>
-      <circle cx="820" cy="240" r="224" fill="url(#natalGlow)"/>
-      <g transform="translate(820 240)" fill="none" stroke="url(#natalGold)">
-        <circle r="211" stroke-width="1.4"/><circle r="197" stroke-opacity=".72"/><circle r="166" stroke-opacity=".8"/><circle r="126" stroke-opacity=".65"/><circle r="76" stroke-opacity=".45"/>
-        <circle r="184" stroke="#d7c1a0" stroke-opacity=".22" stroke-dasharray="2 7"/>
-        <path d="M0-211V-166M0 211V166M-211 0H-166M211 0H166M-149.2-149.2l31.8 31.8M149.2 149.2l-31.8-31.8M149.2-149.2l-31.8 31.8M-149.2 149.2l31.8-31.8" stroke-width="1.2"/>
-        <g stroke="#d7c1a0" stroke-opacity=".48"><path d="M0-197V-126M98.5-170.6L63-109.3M170.6-98.5L109.3-63M197 0H126M170.6 98.5L109.3 63M98.5 170.6L63 109.3M0 197V126M-98.5 170.6L-63 109.3M-170.6 98.5L-109.3 63M-197 0H-126M-170.6-98.5L-109.3-63M-98.5-170.6L-63-109.3"/></g>
-        <g stroke="#9fc2c8" stroke-width="1.1" opacity=".72"><path d="M-126-0L108 63L-63 109L126 0L-108-63L63-109Z"/><path d="M-108 63L63-109L0 126L108-63L-63 109L0-126Z" opacity=".68"/></g>
-        <g stroke="#d9b470" stroke-width="1.3"><path d="M0-211V-166M211 0H166M0 211V166M-211 0H-166"/></g>
-      </g>
-      <g transform="translate(820 240)" fill="#e3c58e" font-family="Georgia,serif" font-size="24" text-anchor="middle">
-        <text x="0" y="-180">♈</text><text x="90" y="-156">♉</text><text x="156" y="-90">♊</text><text x="180" y="8">♋</text><text x="156" y="101">♌</text><text x="90" y="166">♍</text><text x="0" y="188">♎</text><text x="-90" y="166">♏</text><text x="-156" y="101">♐</text><text x="-180" y="8">♑</text><text x="-156" y="-90">♒</text><text x="-90" y="-156">♓</text>
-      </g>
-      <g transform="translate(820 240)" fill="#f3ece0" font-family="Georgia,serif" font-size="21" text-anchor="middle"><text x="-45" y="-42">☉</text><text x="43" y="-45">☽</text><text x="0" y="7" font-size="27">✧</text><text x="-43" y="53">♀</text><text x="47" y="54">♃</text><text x="0" y="-83">♄</text></g>
-      <g transform="translate(820 240)" fill="none" stroke="#d9b470" stroke-opacity=".7"><circle r="59"/><circle r="10" fill="#d9b470" fill-opacity=".28"/></g>
-      <g fill="#d9b470" font-family="Montserrat,Arial,sans-serif" font-size="9" letter-spacing="2"><text x="820" y="18" text-anchor="middle">RUEDA ZODIACAL</text><text x="820" y="468" text-anchor="middle">UN MAPA ÚNICO DEL CIELO</text></g>
-      <g transform="translate(520 384)" fill="none" stroke="#d9b470" stroke-width="1"><circle cx="0" cy="0" r="19"/><path d="M0-19A19 19 0 0 0 0 19Z" fill="#d9b470" fill-opacity=".7"/><circle cx="70" cy="0" r="19"/><path d="M70-19A19 19 0 0 1 70 19A19 19 0 0 1 70-19Z" fill="#d9b470" fill-opacity=".55"/><circle cx="140" cy="0" r="19"/><path d="M140-19A19 19 0 0 1 140 19A19 19 0 0 0 140-19Z" fill="#d9b470" fill-opacity=".7"/></g>
-      <g fill="#b9abc2" font-family="Montserrat,Arial,sans-serif" font-size="8" letter-spacing="1.5"><text x="520" y="423">LUNA NUEVA</text><text x="590" y="423">CUARTO</text><text x="660" y="423">LUNA LLENA</text></g>
-      <path d="M470 110h76m-76 7h40M470 132h58" stroke="#d9b470" stroke-opacity=".35" fill="none"/><path d="M490 165l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#d9b470" opacity=".55"/>
-    </svg>
-  </figure>
-  <div class="natal-options">
-    <a class="natal-option" href="servicio.html?id=carta-natal-completa" aria-label="Ver explicación y precio de Carta natal completa">
-      <div class="glyph">☉</div>
-      <h3>Carta natal completa</h3>
-      <p>Un recorrido profundo por tu mapa de nacimiento: Sol, Luna, Ascendente, planetas, casas y aspectos. Descubrí qué simbolizan tus energías, talentos, emociones, vínculos y desafíos, y cómo se integran en tu personalidad.</p>
-      <span class="natal-link">Ver explicación y precio ↗</span>
-    </a>
-    <a class="natal-option" href="servicio.html?id=carta-natal-pdf" aria-label="Ver explicación y precio de Carta natal con informe PDF">
-      <div class="glyph">✧</div>
-      <h3>Carta natal con informe PDF</h3>
-      <p>Tu lectura natal presentada en un documento digital para conservar, releer y consultar cuando quieras. Una guía organizada de tus posiciones planetarias y sus significados, con una interpretación pensada para volver a tu propio mapa.</p>
-      <span class="natal-link">Ver explicación y precio ↗</span>
-    </a>
-    <a class="natal-option" href="servicio.html?id=carta-natal-infantil" aria-label="Ver explicación y precio de Carta natal infantil">
-      <div class="glyph">☽</div>
-      <h3>Carta natal infantil</h3>
-      <p>Una mirada astrológica del mapa de nacimiento de niños y niñas, enfocada en reconocer simbólicamente sus cualidades, sensibilidad, intereses y potencial. Una herramienta para que madres, padres y acompañantes comprendan mejor su mundo y respeten su singularidad.</p>
-      <span class="natal-link">Ver explicación y precio ↗</span>
-    </a>
-  </div>
+  <p class="intro">Ingresá tu fecha de nacimiento. Con la hora y la ciudad también calculamos tu Ascendente y tus casas.</p>
+  <form class="form" id="formCarta" novalidate>
+    <label>Nombre (opcional)<input name="nombre" type="text" placeholder="Tu nombre" maxlength="40" autocomplete="given-name"></label>
+    <label>Fecha de nacimiento<input name="fecha" type="date" required></label>
+    <label>Hora<input name="hora" type="time" value="12:00"></label>
+    <label>Ciudad<select name="ciudad" id="ciudad"></select></label>
+    <button class="btn btn-primary" type="submit">Calcular mi carta</button>
+    <p class="form-msg" id="formMsg" role="alert"></p>
+    <p class="note">Si no sabés la hora exacta, dejá 12:00: el Ascendente y las casas serán orientativos.</p>
+  </form>
+  <div class="resultado" id="resultado" hidden></div>
 </section>
 
 <section class="section" id="tarot">
-  <p class="kicker">Tarot · Tu momento</p>
+  <p class="kicker">Tarot</p>
   <h2>Tiradas de tarot</h2>
-  <p class="intro">Elegí la lectura que mejor acompaña tu pregunta. Vas a descubrir primero un mensaje breve y, si querés profundizar, podrás acceder a la tirada completa.</p>
-  <div class="tt-grid">
-    <article class="tt-card">
-      <svg class="tt-card-art" viewBox="0 0 220 170" aria-hidden="true" focusable="false">
-<defs><linearGradient id="foilMag" x2="1" y2="1"><stop stop-color="#fff0b5"/><stop offset=".35" stop-color="#d9a94e"/><stop offset=".68" stop-color="#8f5a20"/><stop offset="1" stop-color="#f6d98a"/></linearGradient><linearGradient id="nightMag" x2="0" y2="1"><stop stop-color="#1d3150"/><stop offset="1" stop-color="#090f22"/></linearGradient></defs>
-<rect x="69" y="3" width="82" height="164" rx="4" fill="url(#nightMag)" stroke="#f28a24" stroke-width="1.8"/>
-<rect x="74" y="8" width="72" height="154" rx="2" fill="none" stroke="url(#foilMag)" stroke-width="1"/>
-<path d="M78 27Q78 12 93 12H127Q142 12 142 27V143Q142 158 127 158H93Q78 158 78 143Z" fill="none" stroke="#d9b470" stroke-opacity=".55"/>
-<g fill="none" stroke="url(#foilMag)" stroke-width="1"><path d="M77 31Q90 31 90 18M143 31Q130 31 130 18M77 139Q90 139 90 152M143 139Q130 139 130 152"/><path d="M82 22l5 5-5 5-5-5zM138 22l5 5-5 5-5-5zM82 143l5 5-5 5-5-5zM138 143l5 5-5 5-5-5z"/></g>
-<g fill="url(#foilMag)" stroke="#f4d58a" stroke-width=".45"><text x="110" y="23" font-size="9" text-anchor="middle" font-family="serif">I</text><text x="110" y="153" font-size="8" text-anchor="middle" font-family="serif" letter-spacing="2">EL MAGO</text><path d="M110 39l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><circle cx="91" cy="52" r="1.5"/><circle cx="129" cy="52" r="1.5"/><circle cx="91" cy="113" r="1.5"/><circle cx="129" cy="113" r="1.5"/></g>
-<g fill="none" stroke="url(#foilMag)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="110" cy="87" r="23"/><path d="M110 62l6 12 13 2-10 9 3 13-12-7-12 7 3-13-10-9 13-2z"/><path d="M100 82q10-12 20 0l-2 18h-16zM96 105q14-9 28 0l5 11H91zM110 70V57m-9 6 9-8 9 8"/><path d="M94 45l-5-6m42 6 5-6M95 128l-6 6m40-6 6 6"/></g>
-<g fill="url(#foilMag)"><circle cx="110" cy="87" r="3"/><path d="M87 76l3 3-3 3-3-3zM133 76l3 3-3 3-3-3zM110 117l3 3-3 3-3-3z"/></g>
-</svg>
-      <h3>Carta del día</h3>
-      <p>Una carta para observar la energía que te acompaña hoy y encontrar una clave para tu jornada.</p>
-      <div class="tt-meta">1 carta · $25.000</div>
-      <a class="tt-btn" href="tarot.html?spread=dia">Obtener lectura</a>
-    </article>
-    <article class="tt-card">
-      <svg class="tt-card-art" viewBox="0 0 220 170" aria-hidden="true" focusable="false">
-<defs><linearGradient id="foilTri" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset=".5" stop-color="#d6a44a"/><stop offset="1" stop-color="#86531d"/></linearGradient><linearGradient id="cardTri" x2="0" y2="1"><stop stop-color="#1b2944"/><stop offset="1" stop-color="#0b1021"/></linearGradient></defs>
-<g transform="translate(13 26) rotate(-13 36 66)"><rect width="70" height="124" rx="4" fill="url(#cardTri)" stroke="#f28a24" stroke-width="1.5"/><rect x="5" y="5" width="60" height="114" fill="none" stroke="url(#foilTri)"/><path d="M10 17h50M10 107h50" stroke="#d9b470"/><text x="35" y="17" text-anchor="middle" font-size="7" fill="#f3d58b">XVIII</text><circle cx="35" cy="59" r="20" fill="none" stroke="url(#foilTri)" stroke-width="1.5"/><path d="M35 37l5 16 15 6-15 6-5 16-5-16-15-6 15-6zM18 88l8-13 8 13M36 88l8-13 8 13" fill="none" stroke="#e5bd67"/><text x="35" y="114" text-anchor="middle" font-size="7" fill="#f3d58b">LA LUNA</text></g>
-<g transform="translate(75 10)"><rect width="70" height="140" rx="4" fill="url(#cardTri)" stroke="#f28a24" stroke-width="1.7"/><rect x="5" y="5" width="60" height="130" fill="none" stroke="url(#foilTri)"/><path d="M9 18h52M9 122h52" stroke="#d9b470"/><text x="35" y="17" text-anchor="middle" font-size="7" fill="#f3d58b">X</text><circle cx="35" cy="68" r="23" fill="none" stroke="url(#foilTri)" stroke-width="1.5"/><circle cx="35" cy="68" r="14" fill="none" stroke="#e6bd68"/><path d="M35 37v62M4 68h62M13 46l44 44M57 46 13 90" stroke="#d9b470" stroke-width=".8"/><circle cx="35" cy="68" r="8" fill="url(#foilTri)"/><path d="M35 39l4 7-4 7-4-7zM35 83l4 7-4 7-4-7z" fill="#f1d48a"/><text x="35" y="130" text-anchor="middle" font-size="7" fill="#f3d58b">LA RUEDA</text></g>
-<g transform="translate(137 26) rotate(13 36 66)"><rect width="70" height="124" rx="4" fill="url(#cardTri)" stroke="#f28a24" stroke-width="1.5"/><rect x="5" y="5" width="60" height="114" fill="none" stroke="url(#foilTri)"/><path d="M10 17h50M10 107h50" stroke="#d9b470"/><text x="35" y="17" text-anchor="middle" font-size="7" fill="#f3d58b">XVII</text><path d="M35 35l5 16 16 5-16 5-5 16-5-16-16-5 16-5z" fill="none" stroke="url(#foilTri)" stroke-width="1.5"/><g fill="#f0d28a"><circle cx="17" cy="83" r="2"/><circle cx="53" cy="83" r="2"/><circle cx="35" cy="94" r="2"/><circle cx="20" cy="39" r="1.5"/><circle cx="50" cy="39" r="1.5"/></g><path d="M15 98l20-12 20 12" fill="none" stroke="#d9b470"/><text x="35" y="114" text-anchor="middle" font-size="7" fill="#f3d58b">LA ESTRELLA</text></g>
-</svg>
-      <h3>Pasado · presente · futuro</h3>
-      <p>Tres cartas para mirar de dónde venís, qué está activo en este momento y qué posibilidades se abren.</p>
-      <div class="tt-meta">3 cartas · $55.000</div>
-      <a class="tt-btn" href="tarot.html?spread=pasado">Obtener lectura</a>
-    </article>
-    <article class="tt-card">
-      <svg class="tt-card-art" viewBox="0 0 220 170" aria-hidden="true" focusable="false">
-<defs><linearGradient id="foilCross" x2="1" y2="1"><stop stop-color="#fff0b5"/><stop offset=".5" stop-color="#d6a34a"/><stop offset="1" stop-color="#8a551d"/></linearGradient><linearGradient id="navCross" x2="0" y2="1"><stop stop-color="#1b2a47"/><stop offset="1" stop-color="#0b1020"/></linearGradient></defs>
-<g fill="url(#navCross)" stroke="#f28a24" stroke-width="1.3">
-<rect x="85" y="0" width="50" height="72" rx="3"/><rect x="12" y="48" width="50" height="72" rx="3"/><rect x="158" y="48" width="50" height="72" rx="3"/><rect x="85" y="98" width="50" height="72" rx="3"/><rect x="85" y="48" width="50" height="72" rx="3"/>
-</g>
-<g fill="none" stroke="url(#foilCross)" stroke-width=".9"><rect x="89" y="4" width="42" height="64"/><rect x="16" y="52" width="42" height="64"/><rect x="162" y="52" width="42" height="64"/><rect x="89" y="102" width="42" height="64"/><rect x="89" y="52" width="42" height="64"/></g>
-<g fill="#f3d58b" font-family="serif" font-size="8" text-anchor="middle"><text x="110" y="14">V</text><text x="37" y="62">II</text><text x="183" y="62">VI</text><text x="110" y="112">IV</text><text x="110" y="62">I</text></g>
-<g fill="none" stroke="#e6bd68" stroke-width="1"><circle cx="110" cy="39" r="14"/><path d="M110 22l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/><path d="M25 87q12-22 24 0q-12 22-24 0zM171 87l12-18 12 18-12 18zM96 139l14-16 14 16-14 16zM97 84l13-13 13 13-13 13z"/></g>
-<g fill="#f3d58b"><circle cx="110" cy="39" r="3"/><circle cx="37" cy="87" r="2"/><circle cx="183" cy="87" r="2"/><circle cx="110" cy="139" r="2"/></g>
-</svg>
-      <h3>Cruz de cinco</h3>
-      <p>Una lectura amplia sobre tu situación, el desafío, el consejo, las influencias y el resultado posible.</p>
-      <div class="tt-meta">5 cartas · $65.000</div>
-      <a class="tt-btn" href="tarot.html?spread=cruz">Obtener lectura</a>
-    </article>
-    <article class="tt-card">
-      <svg class="tt-card-art" viewBox="0 0 220 170" aria-hidden="true" focusable="false">
-<defs><linearGradient id="foilFan" x2="1" y2="1"><stop stop-color="#fff0b8"/><stop offset=".45" stop-color="#d9a84c"/><stop offset="1" stop-color="#85501b"/></linearGradient><linearGradient id="navFan" x2="0" y2="1"><stop stop-color="#1b2c49"/><stop offset="1" stop-color="#090f20"/></linearGradient></defs>
-<g fill="url(#navFan)" stroke="#f28a24" stroke-width="1.3">
-<g transform="rotate(-18 35 90)"><rect x="4" y="28" width="43" height="119" rx="3"/><rect x="8" y="32" width="35" height="111" fill="none" stroke="url(#foilFan)" stroke-width=".8"/><circle cx="25" cy="86" r="13" fill="none" stroke="#d9b470"/><path d="M25 66l5 13 13 7-13 7-5 13-5-13-13-7 13-7z" fill="none" stroke="#d9b470"/></g>
-<g transform="rotate(-9 76 83)"><rect x="52" y="15" width="45" height="132" rx="3"/><rect x="56" y="19" width="37" height="124" fill="none" stroke="url(#foilFan)" stroke-width=".8"/><circle cx="74" cy="83" r="15" fill="none" stroke="#d9b470"/><path d="M74 60v46M58 83h32M62 71l24 24M86 71 62 95" fill="none" stroke="#d9b470"/></g>
-<g><rect x="88" y="7" width="46" height="140" rx="3"/><rect x="92" y="11" width="38" height="132" fill="none" stroke="url(#foilFan)" stroke-width=".8"/><circle cx="111" cy="80" r="20" fill="none" stroke="#d9b470"/><circle cx="111" cy="80" r="11" fill="none" stroke="#d9b470"/><path d="M111 54v52M85 80h52M93 62l36 36M129 62 93 98" fill="none" stroke="#d9b470"/><circle cx="111" cy="80" r="5" fill="#e9c36d"/></g>
-<g transform="rotate(9 144 83)"><rect x="123" y="15" width="45" height="132" rx="3"/><rect x="127" y="19" width="37" height="124" fill="none" stroke="url(#foilFan)" stroke-width=".8"/><path d="M145 58l17 26-17 26-17-26z" fill="none" stroke="#d9b470"/><circle cx="145" cy="84" r="5" fill="#e9c36d"/></g>
-<g transform="rotate(18 185 90)"><rect x="173" y="28" width="43" height="119" rx="3"/><rect x="177" y="32" width="35" height="111" fill="none" stroke="url(#foilFan)" stroke-width=".8"/><path d="M194 62l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="none" stroke="#d9b470"/><circle cx="194" cy="87" r="4" fill="#e9c36d"/></g>
-</g>
-<g fill="#f3d58b" font-family="serif" font-size="7" text-anchor="middle"><text x="25" y="42">IV</text><text x="74" y="29">XIX</text><text x="111" y="22">X</text><text x="145" y="29">VII</text><text x="194" y="42">0</text></g>
-<g fill="#f2d18a"><circle cx="16" cy="112" r="2"/><circle cx="34" cy="120" r="2"/><circle cx="64" cy="113" r="2"/><circle cx="84" cy="121" r="2"/><circle cx="111" cy="115" r="2"/><circle cx="138" cy="120" r="2"/><circle cx="159" cy="113" r="2"/><circle cx="186" cy="119" r="2"/><circle cx="204" cy="111" r="2"/></g>
-</svg>
-      <h3>Proyectos y dinero</h3>
-      <p>Cinco cartas para explorar tu proyecto, tus recursos, los obstáculos, el próximo paso y el rumbo que puede tomar.</p>
-      <div class="tt-meta">5 cartas · Lectura temática</div>
-      <a class="tt-btn" href="tarot.html?spread=dinero">Explorar mi proyecto</a>
-    </article>
+  <p class="intro">Elegí una tirada, pensá en tu pregunta y tocá cada carta para revelarla. Algunas aparecen invertidas: también tienen mensaje.</p>
+  <div class="spreads" role="group" aria-label="Tipo de tirada">
+    <button class="spread is-on" data-spread="dia" type="button"><strong>Carta del día</strong><span>Una carta para tu energía de hoy.</span></button>
+    <button class="spread" data-spread="pasado" type="button"><strong>Pasado · presente · futuro</strong><span>Tres cartas para leer un proceso.</span></button>
+    <button class="spread" data-spread="cruz" type="button"><strong>Cruz de cinco</strong><span>Situación, desafío, consejo, influencia y resultado.</span></button>
   </div>
+  <div class="table-actions">
+    <button class="btn btn-primary" id="barajar" type="button">Barajar y tirar</button>
+    <button class="btn" id="revelarTodas" type="button" hidden>Revelar todas</button>
+  </div>
+  <div class="tirada" id="tirada" aria-live="polite"></div>
 </section>
 
 <section class="section band" id="arcanos">
   <p class="kicker">Arcanos mayores</p>
   <h2>Los 22 arcanos</h2>
-  <p class="intro">Conocé el mensaje de los arcanos mayores y realizá tu propia tirada. Elegí cuántas cartas querés consultar, mezclá el mazo y seleccioná tus cartas boca abajo.</p>
-  <div class="arcana-draw">
-    <div class="arcana-controls">
-      <label for="arcanaCount">¿Cuántas cartas querés elegir?
-        <select id="arcanaCount"><option value="1">1 carta · Mensaje del momento</option><option value="3" selected>3 cartas · Pasado, presente y futuro</option><option value="5">5 cartas · Lectura profunda</option></select>
-      </label>
-      <button class="btn btn-primary" id="shuffleArcana" type="button">Mezclar el mazo</button>
-    </div>
-    <p class="arcana-hint" id="arcanaHint" aria-live="polite">Mezclá el mazo para descubrir las cartas. Después elegí las que te llamen la atención.</p>
-    <div class="arcana-deck" id="arcanaDeck" aria-label="Mazo de arcanos mayores"></div>
-    <div class="arcana-finish"><span id="arcanaSelected">0 cartas elegidas</span><button class="btn btn-primary" id="readArcana" type="button" disabled>Leer el tarot</button></div>
-  </div>
+  <p class="intro">Tocá una carta para ver su significado en posición derecha e invertida.</p>
+  <div class="arcana-grid" id="grid"></div>
 </section>
 
 <section class="section" id="signos">
   <p class="kicker">Astrología</p>
   <h2>Los 12 signos</h2>
-  <p class="intro">Elegí tu signo para descubrir sus características y el horóscopo de hoy.</p>
-  <div class="signs" id="signosGrid" aria-label="Elegí tu signo zodiacal"></div>
-  <p class="sign-credit-line">Horóscopo diario por <a href="https://sigastra.com/es/partners/api" target="_blank" rel="noopener noreferrer">Sigastra</a></p>
+  <p class="intro">Cada signo tiene un elemento, una cualidad y un planeta regente que lo colorea.</p>
+  <div class="signs" id="signosGrid"></div>
+</section>
+
+<section class="section band" id="luna">
+  <p class="kicker">Bienestar · ciclo lunar</p>
+  <h2>La Luna de hoy</h2>
+  <p class="intro">Las fases marcan ritmos: la luna nueva para sembrar, la llena para cerrar y soltar.</p>
+  <div class="moon-wrap">
+    <div class="moon-card">
+      <div id="moonSvg"></div>
+      <div>
+        <p class="moon-phase" id="moonName"></p>
+        <p id="moonIllum"></p>
+        <p id="moonSign"></p>
+      </div>
+    </div>
+    <ul class="moon-events" id="moonEvents"></ul>
+  </div>
 </section>
 
 <section class="section" id="bienestar">
@@ -534,7 +472,6 @@ body{position:relative;isolation:isolate}body:before{content:"";position:fixed;i
 </div>
 
 <script>
-/* ===== Datos: signos, planetas, casas, aspectos, ciudades, arcanos, rituales ===== */
 const SIGNS = [
   { n: "Aries", g: "♈", el: "Fuego", mod: "Cardinal", ruler: "Marte", kw: "valiente, directo e impulsivo", txt: "Enciende el camino con coraje: te gusta empezar, competir y abrir puertas antes que nadie." },
   { n: "Tauro", g: "♉", el: "Tierra", mod: "Fijo", ruler: "Venus", kw: "estable, sensual y tenaz", txt: "Busca seguridad y placer en lo concreto. Cuando algo te importa, lo cuidás para siempre." },
@@ -561,18 +498,10 @@ const PLANETS = [
 ];
 
 const HOUSES = [
-  "Identidad y presencia",
-  "Recursos y valores",
-  "Comunicación y entorno cercano",
-  "Hogar, familia y raíces",
-  "Creatividad, romance y placer",
-  "Salud, trabajo diario y rutinas",
-  "Vínculos y pareja",
-  "Transformación e intimidad",
-  "Viajes, estudio y sentido",
-  "Carrera y reconocimiento",
-  "Amistades y proyectos",
-  "Inconsciente, retiro y sanación"
+  "Identidad y presencia", "Recursos y valores", "Comunicación y entorno cercano",
+  "Hogar, familia y raíces", "Creatividad, romance y placer", "Salud, trabajo diario y rutinas",
+  "Vínculos y pareja", "Transformación e intimidad", "Viajes, estudio y sentido",
+  "Carrera y reconocimiento", "Amistades y proyectos", "Inconsciente, retiro y sanación"
 ];
 
 const ASPECTS = [
@@ -602,30 +531,29 @@ const CITIES = [
   { n: "Madrid", lat: 40.4168, lon: -3.7038, tz: 1 }
 ];
 
-/* Los 22 arcanos mayores: [palabra clave, significado] en derecha (up) e invertida (rev) */
 const ARCANA = [
-  { r: "0", n: "El Loco", g: "♅", up: ["Nuevos comienzos", "Un salto de fe hacia algo nuevo. Confiá en el camino aunque todavía no lo veas completo."], rev: ["Imprudencia, miedo a empezar", "Postergás un paso necesario o saltás sin mirar dónde pisás."] },
-  { r: "I", n: "El Mago", g: "☿", up: ["Poder personal, acción", "Tenés las herramientas que necesitás. Usalas con intención y foco."], rev: ["Dispersión, manipulación", "Talento sin dirección o ideas que nunca llegan a concretarse."] },
-  { r: "II", n: "La Sacerdotisa", g: "☽", up: ["Intuición, misterio", "La respuesta está dentro tuyo. Escuchá lo que no se dice en voz alta."], rev: ["Secretos, desconexión", "Ignorás tu intuición o te cerrás a lo que estás sintiendo."] },
-  { r: "III", n: "La Emperatriz", g: "♀", up: ["Abundancia, creatividad", "Momento fértil para crear, nutrir y disfrutar de lo que ya tenés."], rev: ["Bloqueo creativo, dependencia", "Descuidás tu bienestar o das más de lo que podés sostener."] },
-  { r: "IV", n: "El Emperador", g: "♈", up: ["Estructura, autoridad", "Ordená tu vida con firmeza, límites claros y responsabilidad."], rev: ["Rigidez, control excesivo", "Te aferrás a tener el control o te cuesta confiar en otros."] },
-  { r: "V", n: "El Hierofante", g: "♉", up: ["Tradición, guía", "Buscá maestros o sistemas que den sentido. Los valores compartidos sostienen."], rev: ["Rebeldía, romper el molde", "Necesitás tu propia verdad más que las reglas que heredaste."] },
-  { r: "VI", n: "Los Enamorados", g: "♊", up: ["Vínculos, elección", "Una decisión del corazón alineada con tus valores. Elegí con honestidad."], rev: ["Desarmonía, dudas", "Conflicto entre lo que deseás y lo que creés. Revisá qué te alinea de verdad."] },
-  { r: "VII", n: "El Carro", g: "♋", up: ["Voluntad, avance", "Dirección clara y determinación. Es momento de avanzar con decisión."], rev: ["Falta de rumbo", "Tirás para lados opuestos. Elegí un solo camino y sostenelo."] },
-  { r: "VIII", n: "La Fuerza", g: "♌", up: ["Coraje, dominio interior", "La fuerza suave que domestica el miedo con paciencia y calma."], rev: ["Inseguridad, impulsos", "Dudás de tu fuerza. Volvé a la paciencia y al cuerpo."] },
-  { r: "IX", n: "El Ermitaño", g: "♍", up: ["Introspección, búsqueda", "Un tiempo de pausa para encontrar tu propia luz en la oscuridad."], rev: ["Aislamiento, retraimiento", "Te encerrás demasiado. Pedí compañía antes de que pese."] },
-  { r: "X", n: "La Rueda de la Fortuna", g: "♃", up: ["Ciclos, cambio", "El viento cambia a tu favor. Aprovechá la oportunidad que aparece."], rev: ["Mala racha, resistencia", "Un ciclo difícil. Soltá lo que ya no gira con vos."] },
-  { r: "XI", n: "La Justicia", g: "♎", up: ["Equilibrio, verdad", "Decisiones justas y responsabilidad por tus actos. Mirá con honestidad."], rev: ["Injusticia, evasión", "Evitás asumir consecuencias. Revisá qué parte te toca."] },
-  { r: "XII", n: "El Colgado", g: "♆", up: ["Pausa, nueva mirada", "Mirá la situación desde otro ángulo, sin apuro, y entregate al proceso."], rev: ["Estancamiento, resistencia", "Sufrís sin necesidad. Soltá la urgencia de controlarlo todo."] },
-  { r: "XIII", n: "La Muerte", g: "♏", up: ["Transformación, cierre", "Algo termina para dejar lugar a algo nuevo. El cambio ya empezó."], rev: ["Aferrarse, miedo al cambio", "Resistís un cierre necesario. Dejarlo ir también es una forma de cuidarte."] },
-  { r: "XIV", n: "La Templanza", g: "♐", up: ["Armonía, moderación", "Equilibrio entre extremos y fluidez en el proceso. Todo a su tiempo."], rev: ["Desequilibrio, excesos", "Volvé al centro. Moderá lo que hacés en exceso."] },
-  { r: "XV", n: "El Diablo", g: "♑", up: ["Apego, tentación", "Mirá de cerca lo que te ata o genera dependencia. Reconocerlo es el primer paso."], rev: ["Liberación, romper cadenas", "Empezás a soltar lo que te limitaba. La libertad se siente liviana."] },
-  { r: "XVI", n: "La Torre", g: "♂", up: ["Ruptura, revelación", "Un cambio brusco que destapa lo que estaba falso. Duele, pero libera."], rev: ["Crisis postergada", "El cambio se resiste. Reconstruí sobre bases firmes, paso a paso."] },
-  { r: "XVII", n: "La Estrella", g: "♒", up: ["Esperanza, sanación", "Calma y fe después de la tormenta. Todo empieza a reordenarse."], rev: ["Desánimo, falta de fe", "Recuperá la confianza con pequeños gestos de esperanza."] },
-  { r: "XVIII", n: "La Luna", g: "♓", up: ["Ilusión, miedo", "Las cosas no son lo que parecen. Avanzá con cuidado y sin apuro."], rev: ["Confusión que se disipa", "Empezás a ver claro lo que te inquietaba."] },
-  { r: "XIX", n: "El Sol", g: "☉", up: ["Alegría, vitalidad", "Claridad, calidez y celebración de lo logrado. Permitite disfrutar."], rev: ["Optimismo apagado", "Un brillo contenido. Volvé a lo que te da alegría sin culpa."] },
-  { r: "XX", n: "El Juicio", g: "♇", up: ["Renacimiento, llamado", "Un llamado a despertar y cerrar un capítulo con honestidad."], rev: ["Duda, autocrítica", "Te juzgás de más. Perdonate y seguí."] },
-  { r: "XXI", n: "El Mundo", g: "♄", up: ["Plenitud, cierre de ciclo", "Un ciclo completo y la sensación de integración. Celebralo."], rev: ["Cierre incompleto", "Te falta un último paso para completar el ciclo."] }
+  { r: "0", n: "El Loco", g: "♅", sigil: "Arcano Mayor", up: ["Nuevos comienzos", "Un salto de fe hacia algo nuevo. Confiá en el camino aunque todavía no lo veas completo."], rev: ["Imprudencia, miedo a empezar", "Postergás un paso necesario o saltás sin mirar dónde pisás."] },
+  { r: "I", n: "El Mago", g: "☿", sigil: "Arcano Mayor", up: ["Poder personal, acción", "Tenés las herramientas que necesitás. Usalas con intención y foco."], rev: ["Dispersión, manipulación", "Talento sin dirección o ideas que nunca llegan a concretarse."] },
+  { r: "II", n: "La Sacerdotisa", g: "☽", sigil: "Arcano Mayor", up: ["Intuición, misterio", "La respuesta está dentro tuyo. Escuchá lo que no se dice en voz alta."], rev: ["Secretos, desconexión", "Ignorás tu intuición o te cerrás a lo que estás sintiendo."] },
+  { r: "III", n: "La Emperatriz", g: "♀", sigil: "Arcano Mayor", up: ["Abundancia, creatividad", "Momento fértil para crear, nutrir y disfrutar de lo que ya tenés."], rev: ["Bloqueo creativo, dependencia", "Descuidás tu bienestar o das más de lo que podés sostener."] },
+  { r: "IV", n: "El Emperador", g: "♈", sigil: "Arcano Mayor", up: ["Estructura, autoridad", "Ordená tu vida con firmeza, límites claros y responsabilidad."], rev: ["Rigidez, control excesivo", "Te aferrás a tener el control o te cuesta confiar en otros."] },
+  { r: "V", n: "El Hierofante", g: "♉", sigil: "Arcano Mayor", up: ["Tradición, guía", "Buscá maestros o sistemas que den sentido. Los valores compartidos sostienen."], rev: ["Rebeldía, romper el molde", "Necesitás tu propia verdad más que las reglas que heredaste."] },
+  { r: "VI", n: "Los Enamorados", g: "♊", sigil: "Arcano Mayor", up: ["Vínculos, elección", "Una decisión del corazón alineada con tus valores. Elegí con honestidad."], rev: ["Desarmonía, dudas", "Conflicto entre lo que deseás y lo que creés. Revisá qué te alinea de verdad."] },
+  { r: "VII", n: "El Carro", g: "♋", sigil: "Arcano Mayor", up: ["Voluntad, avance", "Dirección clara y determinación. Es momento de avanzar con decisión."], rev: ["Falta de rumbo", "Tirás para lados opuestos. Elegí un solo camino y sostenelo."] },
+  { r: "VIII", n: "La Fuerza", g: "♌", sigil: "Arcano Mayor", up: ["Coraje, dominio interior", "La fuerza suave que domestica el miedo con paciencia y calma."], rev: ["Inseguridad, impulsos", "Dudás de tu fuerza. Volvé a la paciencia y al cuerpo."] },
+  { r: "IX", n: "El Ermitaño", g: "♍", sigil: "Arcano Mayor", up: ["Introspección, búsqueda", "Un tiempo de pausa para encontrar tu propia luz en la oscuridad."], rev: ["Aislamiento, retraimiento", "Te encerrás demasiado. Pedí compañía antes de que pese."] },
+  { r: "X", n: "La Rueda de la Fortuna", g: "♃", sigil: "Arcano Mayor", up: ["Ciclos, cambio", "El viento cambia a tu favor. Aprovechá la oportunidad que aparece."], rev: ["Mala racha, resistencia", "Un ciclo difícil. Soltá lo que ya no gira con vos."] },
+  { r: "XI", n: "La Justicia", g: "♎", sigil: "Arcano Mayor", up: ["Equilibrio, verdad", "Decisiones justas y responsabilidad por tus actos. Mirá con honestidad."], rev: ["Injusticia, evasión", "Evitás asumir consecuencias. Revisá qué parte te toca."] },
+  { r: "XII", n: "El Colgado", g: "♆", sigil: "Arcano Mayor", up: ["Pausa, nueva mirada", "Mirá la situación desde otro ángulo, sin apuro, y entregate al proceso."], rev: ["Estancamiento, resistencia", "Sufrís sin necesidad. Soltá la urgencia de controlarlo todo."] },
+  { r: "XIII", n: "La Muerte", g: "♏", sigil: "Arcano Mayor", up: ["Transformación, cierre", "Algo termina para dejar lugar a algo nuevo. El cambio ya empezó."], rev: ["Aferrarse, miedo al cambio", "Resistís un cierre necesario. Dejarlo ir también es una forma de cuidarte."] },
+  { r: "XIV", n: "La Templanza", g: "♐", sigil: "Arcano Mayor", up: ["Armonía, moderación", "Equilibrio entre extremos y fluidez en el proceso. Todo a su tiempo."], rev: ["Desequilibrio, excesos", "Volvé al centro. Moderá lo que hacés en exceso."] },
+  { r: "XV", n: "El Diablo", g: "♑", sigil: "Arcano Mayor", up: ["Apego, tentación", "Mirá de cerca lo que te ata o genera dependencia. Reconocerlo es el primer paso."], rev: ["Liberación, romper cadenas", "Empezás a soltar lo que te limitaba. La libertad se siente liviana."] },
+  { r: "XVI", n: "La Torre", g: "♂", sigil: "Arcano Mayor", up: ["Ruptura, revelación", "Un cambio brusco que destapa lo que estaba falso. Duele, pero libera."], rev: ["Crisis postergada", "El cambio se resiste. Reconstruí sobre bases firmes, paso a paso."] },
+  { r: "XVII", n: "La Estrella", g: "♒", sigil: "Arcano Mayor", up: ["Esperanza, sanación", "Calma y fe después de la tormenta. Todo empieza a reordenarse."], rev: ["Desánimo, falta de fe", "Recuperá la confianza con pequeños gestos de esperanza."] },
+  { r: "XVIII", n: "La Luna", g: "♓", sigil: "Arcano Mayor", up: ["Ilusión, miedo", "Las cosas no son lo que parecen. Avanzá con cuidado y sin apuro."], rev: ["Confusión que se disipa", "Empezás a ver claro lo que te inquietaba."] },
+  { r: "XIX", n: "El Sol", g: "☉", sigil: "Arcano Mayor", up: ["Alegría, vitalidad", "Claridad, calidez y celebración de lo logrado. Permitite disfrutar."], rev: ["Optimismo apagado", "Un brillo contenido. Volvé a lo que te da alegría sin culpa."] },
+  { r: "XX", n: "El Juicio", g: "♇", sigil: "Arcano Mayor", up: ["Renacimiento, llamado", "Un llamado a despertar y cerrar un capítulo con honestidad."], rev: ["Duda, autocrítica", "Te juzgás de más. Perdonate y seguí."] },
+  { r: "XXI", n: "El Mundo", g: "♄", sigil: "Arcano Mayor", up: ["Plenitud, cierre de ciclo", "Un ciclo completo y la sensación de integración. Celebralo."], rev: ["Cierre incompleto", "Te falta un último paso para completar el ciclo."] }
 ];
 
 const RITUALES = [
@@ -644,8 +572,6 @@ const PREGUNTAS = [
 
 const MOON_NAMES = ["Luna nueva", "Luna creciente", "Cuarto creciente", "Gibosa creciente", "Luna llena", "Gibosa menguante", "Cuarto menguante", "Luna menguante"];
 
-/* ===== Cálculo astronómico de orientación (órbitas medias, precisión de unos pocos grados).
-   Planetas: Schlyter (versión simplificada). Casas: iguales desde el Ascendente. ===== */
 const RAD = Math.PI / 180;
 const DEG = 180 / Math.PI;
 const norm = x => ((x % 360) + 360) % 360;
@@ -720,7 +646,6 @@ function aspectsOf(bodies) {
   return out.sort((p, q) => p.orb - q.orb);
 }
 
-/* Carta natal para un instante (ms UTC) y un lugar (lat, lon este positivo) */
 function natal(ms, lat, lon) {
   const d = dayNumber(ms);
   const sun = sunGeo(d);
@@ -735,7 +660,6 @@ function natal(ms, lat, lon) {
   return { ms, d, asc, mc, bodies, aspects: aspectsOf(bodies), phase: phaseD(d) };
 }
 
-/* Próximas fases principales desde un instante */
 function nextPhases(ms0, days) {
   const names = ["Luna nueva", "Cuarto creciente", "Luna llena", "Cuarto menguante"];
   const out = [];
@@ -747,61 +671,35 @@ function nextPhases(ms0, days) {
   return out;
 }
 
-
-/* Sonidos reales de arroyo y aves; reproducción a pedido del usuario. */
-const almaSound = (() => {
- const button=document.getElementById("almaSoundToggle");
- const natureAudio=new Audio("https://aves.bio/audio/soundscapes/south-island-stream.mp3");
- natureAudio.loop=true;
- natureAudio.preload="none";
- natureAudio.volume=.38;
- let enabled=false;
- function paint(){
-  if(!button)return;
-  button.setAttribute("aria-pressed",String(enabled));
-  button.setAttribute("aria-label",enabled?"Silenciar sonidos de naturaleza":"Activar sonidos de naturaleza");
-  const span=button.querySelector("span");
-  if(span)span.textContent=enabled?"♫ Sonidos de naturaleza activados":"♫ Escuchar naturaleza";
- }
- async function start(){
-  try{
-   await natureAudio.play();
-   enabled=true;
-   paint();
-  }catch(error){
-   enabled=false;
-   paint();
-   if(button){
-    const span=button.querySelector("span");
-    if(span)span.textContent="No se pudo cargar el sonido";
-   }
-  }
- }
- function stop(){
-  natureAudio.pause();
-  enabled=false;
-  paint();
- }
- if(button)button.addEventListener("click",()=>{if(enabled)stop();else start();});
- paint();
- return{effect:()=>{}};
-})();;;
-
-/* ===== Interfaz ===== */
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const RAD_ = Math.PI / 180;
-const ROMAN = ["0", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI"];
-// Ilustraciones originales Rider-Waite-Smith de Pamela Colman Smith.
-const ARCANA_ART = ["https://upload.wikimedia.org/wikipedia/commons/c/c0/The_Fool_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/5/57/The_Magician_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/0/0d/The_High_Priestess_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/f/fb/The_Empress_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/f/f8/The_Emperor_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/f/fe/The_Hierophant_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/1/1b/The_Lovers_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/8/88/The_Chariot_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/7/74/Strength_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/1/1a/The_Hermit_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/0/03/Wheel_of_Fortune_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/8/85/Justice_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/8/8e/The_Hanged_Man_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/d/d3/Death_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/6/66/Temperance_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/b/b5/The_Devil_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/8/8c/The_Tower_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/0/09/The_Star_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/1/18/The_Moon_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/0/0a/The_Sun_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/2/2e/Judgement_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/9/95/The_World_%28Rider-Waite_Smith_tarot_deck%29.png"];
-
 const signAt = lon => SIGNS[Math.floor(norm(lon) / 30)];
 const degIn = lon => { const v = norm(lon) % 30, d = Math.floor(v), m = Math.floor((v - d) * 60); return `${d}° ${String(m).padStart(2, "0")}′`; };
 const houseOf = (lon, asc) => Math.floor(norm(lon - asc) / 30) + 1;
 const fmtDate = (ms, opts) => new Date(ms).toLocaleDateString("es-AR", { timeZone: "America/Argentina/Buenos_Aires", ...opts });
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-/* ---------- Rueda astrológica (SVG) ---------- */
+function dominantElement(c) {
+  const counts = { Fuego: 0, Tierra: 0, Aire: 0, Agua: 0 };
+  c.bodies.forEach(b => counts[signAt(b.lon).el]++);
+  return Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0];
+}
+
+function arcanaCardHTML(card, { rev = false, status = "", extraClass = "" } = {}) {
+  const st = status || (rev ? "Invertida" : "Derecha");
+  return `
+    <div class="arcana-face${rev ? " rev" : ""} ${extraClass}">
+      <div class="arcana-top"><span>${esc(card.r)}</span><span>${esc(st)}</span></div>
+      <div class="arcana-art">
+        <span class="sym">${card.g}\uFE0E</span>
+        <span class="sigil">${esc(card.sigil)}</span>
+      </div>
+      <div class="arcana-bot"><span>Arcano</span><span>${esc(card.r)}</span></div>
+      <div class="arcana-title">${esc(card.n)}</div>
+    </div>`;
+}
+
 function wheelSVG(c) {
   const C = 330;
   const P = (lon, r) => { const t = (lon - c.asc + 180) * RAD_; return [(C + r * Math.cos(t)).toFixed(1), (C - r * Math.sin(t)).toFixed(1)]; };
@@ -836,7 +734,6 @@ function wheelSVG(c) {
   return `<svg viewBox="0 0 660 660" role="img" aria-label="Rueda astrológica">${s}</svg>`;
 }
 
-/* ---------- Cielo de hoy (hero) ---------- */
 function renderSky() {
   const now = Date.now();
   const c = natal(now, -34.6037, -58.3816);
@@ -845,7 +742,6 @@ function renderSky() {
   return c;
 }
 
-/* ---------- Fase lunar ---------- */
 function moonSVG(D) {
   const r = 80, c = 90;
   const w = D > 180 ? 360 - D : D;
@@ -870,17 +766,87 @@ function renderMoon(sky) {
   $("#moonEvents").innerHTML = ev.map(e => `<li><span class="ev-name">${esc(e.name)}</span><span class="ev-date">${fmtDate(e.ms, { day: "numeric", month: "long" })}</span></li>`).join("");
 }
 
-/* ---------- Tarot: tiradas ---------- */
+function setupForm() {
+  $("#ciudad").innerHTML = CITIES.map((c, i) => `<option value="${i}"${i === 0 ? " selected" : ""}>${esc(c.n)}</option>`).join("");
+  $("#formCarta").addEventListener("submit", e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const fecha = f.get("fecha");
+    const msg = $("#formMsg");
+    if (!fecha) { msg.textContent = "Ingresá tu fecha de nacimiento para calcular la carta."; return; }
+    msg.textContent = "";
+    const [y, m, d] = fecha.split("-").map(Number);
+    const [hh, mi] = String(f.get("hora") || "12:00").split(":").map(Number);
+    const city = CITIES[Number(f.get("ciudad"))];
+    const ms = Date.UTC(y, m - 1, d, hh, mi) - city.tz * 3600000;
+    const c = natal(ms, city.lat, city.lon);
+    renderNatal(c, String(f.get("nombre") || "").trim(), ms, city.n);
+  });
+}
+
+function renderNatal(c, nombre, ms, cityName) {
+  const sunS = signAt(c.bodies[0].lon), moonS = signAt(c.bodies[1].lon), ascS = signAt(c.asc);
+  const elem = dominantElement(c);
+  const fechaTxt = fmtDate(ms, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  const bodyName = i => c.bodies[i].g + " " + c.bodies[i].n;
+
+  const rows = c.bodies.map(b => {
+    const s = signAt(b.lon), h = houseOf(b.lon, c.asc);
+    return `<tr><td><span class="tg">${b.g}\uFE0E</span>${b.n}</td><td>${s.g} ${s.n} ${degIn(b.lon)}</td><td>${h} · ${HOUSES[h - 1]}</td></tr>`;
+  }).join("") + `<tr><td><span class="tg">AC</span>Ascendente</td><td>${ascS.g} ${ascS.n} ${degIn(c.asc)}</td><td>1 · ${HOUSES[0]}</td></tr>`;
+
+  const asp = c.aspects.slice(0, 14).map(a => `<li class="${a.k}">${esc(bodyName(a.a))} · ${esc(a.name.toLowerCase())} · ${esc(bodyName(a.b))} <small>orbe ${a.orb.toFixed(1)}°</small></li>`).join("")
+    || `<li class="neu">Sin aspectos estrechos entre los planetas</li>`;
+
+  const lect = [
+    { t: `Sol en ${sunS.n}`, p: `${PLANETS[0].frase}${sunS.kw}. ${sunS.txt}` },
+    { t: `Luna en ${moonS.n}`, p: `${PLANETS[1].frase}${moonS.kw}. ${moonS.txt}` },
+    { t: `Ascendente en ${ascS.n}`, p: `Tu primera impresión es ${ascS.kw}. ${ascS.txt}` },
+    ...c.bodies.slice(2).map(b => { const s = signAt(b.lon); return { t: `${b.n} en ${s.n}`, p: `${b.frase}${s.kw}.` }; })
+  ].map(x => `<article class="lectura-item"><h4>${esc(x.t)}</h4><p>${esc(x.p)}</p></article>`).join("");
+
+  const cards = [
+    { l: "Sol", s: sunS, g: sunS.g },
+    { l: "Luna", s: moonS, g: moonS.g },
+    { l: "Ascendente", s: ascS, g: ascS.g }
+  ].map(x => `<div class="big-card"><div class="gl">${x.g}\uFE0E</div><h4>${x.s.n}</h4><small>${x.l} · ${x.s.el} · ${x.s.mod}</small></div>`).join("");
+
+  $("#resultado").innerHTML = `
+    <div class="res-head">
+      <div>
+        <p class="kicker">Tu carta natal</p>
+        <h3>${nombre ? "Carta de " + esc(nombre) : "Tu carta astral"}</h3>
+        <p>Nacimiento: ${esc(fechaTxt)} · ${esc(cityName)}</p>
+      </div>
+      <div class="res-badges">
+        <span class="res-badge">Elemento dominante: ${esc(elem)}</span>
+        <span class="res-badge">${c.aspects.length} aspectos</span>
+      </div>
+    </div>
+    <div class="res-top">
+      <div class="wheel-frame">${wheelSVG(c)}</div>
+      <div>
+        <div class="res-cards">${cards}</div>
+        <p class="aspects-title">Aspectos principales</p>
+        <ul class="aspects">${asp}</ul>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>Cuerpo</th><th>Posición</th><th>Casa</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <div class="lectura-carta">${lect}</div>
+    <p class="disclaimer">Cálculo aproximado con órbitas medias y casas iguales. Usalo como una invitación a reflexionar, no como una verdad cerrada.</p>`;
+  $("#resultado").hidden = false;
+  $("#resultado").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 const SPREADS = {
   dia: { labels: ["Energía de hoy"] },
   pasado: { labels: ["Pasado", "Presente", "Futuro"] },
   cruz: { labels: ["Situación", "Desafío", "Consejo", "Influencia", "Resultado"] }
 };
 let spread = "dia";
-
-function faceHTML(card, rev) {
-  return `<div class="face${rev ? " rev" : ""}"><span class="rom">${ROMAN[ARCANA.indexOf(card)]}</span><span class="sym">${card.g}\uFE0E</span><span class="nm">${esc(card.n)}</span><span class="st">${rev ? "Invertida" : "Derecha"}</span></div>`;
-}
 
 function tirar() {
   const deck = shuffle(ARCANA.slice());
@@ -890,7 +856,10 @@ function tirar() {
     <div class="slot">
       <div class="slot-label">${esc(d.label)}</div>
       <button class="tcard" type="button" data-i="${i}" aria-label="Revelar ${esc(d.label)}">
-        <div class="tcard-in"><div class="back"><span>✦</span></div>${faceHTML(d.card, d.rev)}</div>
+        <div class="tcard-in">
+          <div class="back"><span>✦</span></div>
+          <div class="face">${arcanaCardHTML(d.card, { rev: d.rev })}</div>
+        </div>
       </button>
       <div class="slot-text" id="t${i}">Tocá la carta para revelarla.</div>
     </div>`).join("");
@@ -900,7 +869,6 @@ function tirar() {
 
 function reveal(btn) {
   if (btn.classList.contains("is-open")) return;
-  almaSound.effect("reveal");
   btn.classList.add("is-open");
   const i = Number(btn.dataset.i);
   const d = JSON.parse($("#tirada").dataset.deck)[i];
@@ -909,128 +877,42 @@ function reveal(btn) {
   $("#t" + i).innerHTML = `<strong>${esc(card.n)}${d.rev ? " · invertida" : ""}</strong>${esc(kw)}. ${esc(txt)}`;
 }
 
-/* Tirada interactiva de arcanos mayores */
-let arcanaOrder=[],arcanaPicked=[],arcanaReady=false;
-function initArcanaDraw(){
- const count=$("#arcanaCount"),deck=$("#arcanaDeck"),hint=$("#arcanaHint");
- const update=()=>{$("#arcanaSelected").textContent=arcanaPicked.length+" de "+count.value+" cartas elegidas";$("#readArcana").disabled=!arcanaReady||arcanaPicked.length!==Number(count.value)};
- function renderDeck(){
-  deck.innerHTML=arcanaOrder.map((id,i)=>'<button class="arcana-back" type="button" data-card="'+id+'" aria-label="Elegir carta '+(i+1)+'"><span class="arcana-card-inner"><span class="arcana-card-back">✦</span><span class="arcana-card-front"><span class="arcana-card-art" aria-hidden="true"><span class="arcana-art-roman">'+ROMAN[id]+'</span><span class="arcana-art-orbit"><svg viewBox="0 0 100 100" focusable="false"><circle cx="50" cy="50" r="43"/><circle cx="50" cy="50" r="32"/><path d="M50 5 57 39 95 50 57 61 50 95 43 61 5 50 43 39Z"/><path d="M50 22 56 44 78 50 56 56 50 78 44 56 22 50 44 44Z"/><circle class="art-core" cx="50" cy="50" r="3"/></svg><span class="arcana-art-glyph">'+esc(ARCANA[id].g)+'</span></span><span class="arcana-art-name">'+esc(ARCANA[id].n)+'</span></span></span></span></button>').join("");
-  deck.querySelectorAll(".arcana-back").forEach(btn=>btn.addEventListener("click",()=>{
-   const id=Number(btn.dataset.card),max=Number(count.value);
-   if(arcanaPicked.some(card=>card.id===id)||arcanaPicked.length>=max)return;
-   const rev=Math.random()<.28;
-   arcanaPicked.push({id,rev});
-   almaSound.effect("reveal");
-   btn.classList.add("selected","is-flipped");
-   if(rev)btn.classList.add("is-reversed");
-   btn.disabled=true;
-   btn.setAttribute("aria-label",ARCANA[id].n+(rev?", invertida":", derecha"));
-   hint.textContent=arcanaPicked.length===max?"Ya elegiste tus cartas. Todas quedaron reveladas. Ahora podés leer tu tirada.":"La carta se reveló. Elegí "+(max-arcanaPicked.length)+" carta(s) más.";
-   update();
-  }));
- }
- function shuffle(){almaSound.effect("shuffle");arcanaReady=false;arcanaPicked=[];arcanaOrder=Array.from({length:22},(_,i)=>i).sort(()=>Math.random()-.5);deck.classList.remove("shuffling");void deck.offsetWidth;deck.classList.add("shuffling");renderDeck();hint.textContent="El mazo se está mezclando…";$("#readArcana").disabled=true;update();setTimeout(()=>{arcanaReady=true;hint.textContent="Elegí "+count.value+" carta(s) boca abajo. Cada una se dará vuelta al seleccionarla.";deck.classList.remove("shuffling");update()},750)}
- count.addEventListener("change",()=>{if(arcanaReady)shuffle();else update()});$("#shuffleArcana").addEventListener("click",shuffle);
- $("#readArcana").addEventListener("click",()=>{if(arcanaPicked.length!==Number(count.value))return;const chosen=arcanaPicked.map(card=>card.id+":"+(card.rev?"1":"0")).join(",");location.href="lectura-arcanos.html?cards="+encodeURIComponent(chosen)});
- shuffle();
-}
-
-/* ---------- Signos ---------- */
-function renderSigns() {
-  $("#signosGrid").innerHTML = SIGNS.map((s, i) => `
-    <button class="sign" type="button" data-sign="${i}" aria-label="Ver ${s.n} y su horóscopo de hoy">
-      <span class="gl">${s.g}\uFE0E</span>
-      <h3>${s.n}</h3>
+function renderArcana() {
+  $("#grid").innerHTML = ARCANA.map((c, i) => `
+    <button class="arc" type="button" data-i="${i}" aria-label="Ver ${esc(c.n)}">
+      ${arcanaCardHTML(c, { status: "Arcano" })}
     </button>`).join("");
-  $("#signosGrid").addEventListener("click", e => {
-    const button = e.target.closest("[data-sign]");
-    if (button) openSign(Number(button.dataset.sign));
-  });
 }
 
-async function openSign(index) {
-  almaSound.effect("reveal");
-  const s = SIGNS[index];
-  const slug = ["aries","taurus","gemini","cancer","leo","virgo","libra","scorpio","sagittarius","capricorn","aquarius","pisces"][index];
-  const editorial = {
-    Fuego: {
-      opening: "El día te invita a transformar el impulso en una decisión consciente. Tu energía puede abrir caminos cuando encuentra una dirección clara.",
-      closing: "Nuestra clave: avanzá con valentía, pero dejá espacio para escuchar antes de actuar.",
-      question: "¿En qué vale la pena poner hoy toda tu energía?"
-    },
-    Tierra: {
-      opening: "La jornada propone volver a lo concreto y reconocer qué necesita tiempo, cuidado y constancia para crecer.",
-      closing: "Nuestra clave: no confundas avanzar despacio con quedarte quieto; cada paso firme también es movimiento.",
-      question: "¿Qué pequeño paso puede acercarte hoy a algo importante?"
-    },
-    Aire: {
-      opening: "Hoy las ideas, las conversaciones y las nuevas perspectivas pueden mostrarte una salida que antes no veías.",
-      closing: "Nuestra clave: escuchá con curiosidad y elegí qué pensamientos merecen convertirse en acción.",
-      question: "¿Qué conversación o idea merece tu atención hoy?"
-    },
-    Agua: {
-      opening: "La sensibilidad puede funcionar como una brújula: prestá atención a lo que sentís, sin dejar que cada emoción decida por vos.",
-      closing: "Nuestra clave: cuidá tu mundo interior y expresá con claridad aquello que necesitás.",
-      question: "¿Qué emoción te está pidiendo que la escuches?"
-    }
-  }[s.el] || {
-    opening: "La energía de hoy puede ayudarte a mirar tu momento desde una perspectiva nueva.",
-    closing: "Nuestra clave: quedate con aquello que te aporte claridad y llevalo a una acción posible.",
-    question: "¿Qué merece hoy un poco más de atención?"
-  };
-
+function openArcana(i) {
+  const c = ARCANA[i];
   $("#modalBody").innerHTML = `
-    <div class="m-rom">ASTROLOGÍA · ${esc(s.el)} · ${esc(s.mod)}</div>
-    <h3 id="modalTitle">${esc(s.n)}</h3>
-    <div class="m-glyph">${s.g}\\uFE0E</div>
-    <p class="kw">${esc(s.kw)}</p>
-    <p>${esc(s.txt)}</p>
-    <div class="sign-horoscope">
-      <h4>Horóscopo de hoy · ALMA CÓSMICA</h4>
-      <p class="sign-editorial-intro">${esc(editorial.opening)}</p>
-      <p class="sign-loading" id="signDailyText">Preparando tu lectura de hoy…</p>
-      <div class="sign-editorial-note" id="signEditorialNote" hidden>
-        <h4>Nuestra mirada</h4>
-        <p>${esc(editorial.closing)}</p>
-        <p class="sign-question"><strong>Para reflexionar:</strong> ${esc(editorial.question)}</p>
+    <div class="modal-layout">
+      <div class="modal-card-preview">${arcanaCardHTML(c, { status: "Mayor" })}</div>
+      <div>
+        <div class="m-rom">ARCANO ${esc(c.r)}</div>
+        <h3 id="modalTitle">${esc(c.n)}</h3>
+        <p class="m-sub">Símbolo de referencia: ${c.g}\uFE0E · Lectura en derecha e invertida</p>
+        <div class="modal-cols">
+          <div><h4>Derecha</h4><p class="kw">${esc(c.up[0])}</p><p>${esc(c.up[1])}</p></div>
+          <div><h4>Invertida</h4><p class="kw">${esc(c.rev[0])}</p><p>${esc(c.rev[1])}</p></div>
+        </div>
       </div>
-      <a class="sign-credit" id="signDailyCredit" href="https://sigastra.com/es/partners/api" target="_blank" rel="noopener noreferrer">Fuente de inspiración: Sigastra</a>
     </div>`;
   $("#modal").hidden = false;
-
-  const textNode = $("#signDailyText");
-  const credit = $("#signDailyCredit");
-  const note = $("#signEditorialNote");
-  const requestId = (window.__almaSignRequest = (window.__almaSignRequest || 0) + 1);
-  try {
-    const response = await fetch(`https://sigastra.com/api/v1/daily?lang=es&sign=${slug}`);
-    if (!response.ok) throw new Error("No se pudo consultar el horóscopo.");
-    const data = await response.json();
-    if (requestId !== window.__almaSignRequest) return;
-    const item = data.items?.[0] || data;
-    const horoscope = item.text || item.horoscope || item.description || item.preview;
-    if (!horoscope) throw new Error("El servicio no devolvió una lectura.");
-    textNode.textContent = horoscope;
-    textNode.classList.remove("sign-loading");
-    note.hidden = false;
-    const href = data.attribution?.localizedHref;
-    if (href && /^https:\/\/(www\\.)?sigastra\\.com\\//i.test(href)) credit.href = href;
-    const date = item.date || data.date;
-    if (date) {
-      const dateLabel = document.createElement("small");
-      dateLabel.className = "sign-loading";
-      dateLabel.textContent = new Date(date + "T12:00:00").toLocaleDateString("es-AR",{day:"numeric",month:"long",year:"numeric"});
-      textNode.before(dateLabel);
-    }
-  } catch (error) {
-    if (requestId !== window.__almaSignRequest) return;
-    textNode.textContent = "En este momento no pudimos cargar el horóscopo. Probá nuevamente en unos instantes.";
-    credit.textContent = "Consultar la fuente del horóscopo";
-  }
 }
 
-/* ---------- Bienestar ---------- */
+function renderSigns() {
+  $("#signosGrid").innerHTML = SIGNS.map(s => `
+    <article class="sign">
+      <div class="gl">${s.g}\uFE0E</div>
+      <h3>${s.n}</h3>
+      <div class="meta">${s.el} · ${s.mod}<br>Regido por ${s.ruler}</div>
+      <span class="kw">${esc(s.kw)}</span>
+      <p>${esc(s.txt)}</p>
+    </article>`).join("");
+}
+
 function renderWellness() {
   $("#rituales").innerHTML = RITUALES.map(r => `
     <article class="ritual ${r.cls}">
@@ -1069,96 +951,40 @@ function breathToggle() {
   }
 }
 
-/* ---------- Eventos ---------- */
 function init() {
   const sky = renderSky();
+  renderMoon(sky);
+  setupForm();
+  renderArcana();
   renderSigns();
   renderWellness();
 
-  initArcanaDraw();
+  document.querySelectorAll(".spread").forEach(b => b.addEventListener("click", () => {
+    spread = b.dataset.spread;
+    document.querySelectorAll(".spread").forEach(x => x.classList.toggle("is-on", x === b));
+    tirar();
+  }));
+  $("#barajar").addEventListener("click", tirar);
+  $("#revelarTodas").addEventListener("click", () => {
+    document.querySelectorAll("#tirada .tcard").forEach((b, i) => setTimeout(() => reveal(b), i * 350));
+  });
+  $("#tirada").addEventListener("click", e => {
+    const b = e.target.closest(".tcard");
+    if (b) reveal(b);
+  });
+  $("#grid").addEventListener("click", e => {
+    const b = e.target.closest(".arc");
+    if (b) openArcana(Number(b.dataset.i));
+  });
   const close = () => { $("#modal").hidden = true; };
   $("#modalClose").addEventListener("click", close);
   $("#modal").addEventListener("click", e => { if (e.target.id === "modal") close(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
   $("#breathBtn").addEventListener("click", breathToggle);
+  tirar();
 }
 
 init();
-</script>
-<!-- DISEÑO ALMA CÓSMICA: pegar justo antes de </body>, al final de almacosmica.html -->
-<style>
-:root{--ink:#0b0f2e;--ink2:#141a45;--ink3:#1c2456;--bone:#f8e7c4;--mute:#d3c8b6;--gold:#f0c46c;--line:rgba(240,196,108,.5)}
-body{background:radial-gradient(ellipse at 10% 80%,rgba(130,85,150,.5),transparent 45%),radial-gradient(ellipse at 90% 20%,rgba(60,80,170,.45),transparent 45%),#0b0f2e}
-body:before{opacity:1;background:radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 70% 60%,#f0c46c,transparent);background-size:210px 190px,290px 310px}
-h1,h2,h3{color:var(--gold)}
-h2{font-style:italic}
-.top{justify-content:center;flex-wrap:wrap;padding:14px 3vw 12px;background:rgba(10,13,42,.95);border-bottom:2px solid var(--gold)}
-.am-marca{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.am-logo{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--gold)}
-.am-logo b{display:block;font:600 clamp(30px,4vw,48px)/1 var(--serif)}
-.am-logo i,.am-frase{font:italic 500 18px/1.35 var(--serif);color:var(--bone)}
-.am-frase{text-align:center}
-.nav{width:100%;justify-content:center;gap:10px;overflow-x:auto}
-.nav a{flex:0 0 auto;padding:9px 24px;border:1px solid var(--line);border-radius:999px;font:600 14px var(--serif);text-transform:none;letter-spacing:.03em;color:var(--bone)}
-.nav a:hover,.nav a.on{border-color:#ff9d2e;box-shadow:0 0 14px #f28a24,inset 0 0 10px rgba(242,138,36,.4)}
-.section.band{background:rgba(16,20,56,.8)}
-#tarot{padding-top:44px}
-#tarot h2{text-align:center;font-size:clamp(30px,3.6vw,48px)}
-.am-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:20px}
-.am-op,.am-panel{background:rgba(14,18,54,.92);border:2px solid var(--gold);border-radius:14px;color:var(--bone)}
-.am-op{padding:14px 8px;cursor:pointer;font:500 20px var(--serif);display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:10px}
-.am-op.on,.am-op:hover{box-shadow:0 0 20px #f28a24}
-.am-abanico{display:flex;justify-content:center;align-items:center;min-height:150px}
-.am-abanico img{width:58px;margin:0 -12px;border-radius:4px}
-.am-panel{margin-top:30px;padding:28px 18px;text-align:center}
-.am-panel h3{font:italic 500 36px var(--serif)}
-.am-cartas{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;margin:22px 0}
-.am-carta{width:170px;font:14px/1.5 var(--sans)}
-.am-carta img{width:100%;aspect-ratio:.58;border-radius:8px;border:3px solid #f1dfb4;background:#1c2456}
-.am-carta img.inv{transform:rotate(180deg)}
-.am-carta b{display:block;font:500 21px var(--serif);color:var(--gold);margin:8px 0 4px}
-.am-pago{display:inline-block;padding:15px 28px;border:1px solid #ffd58a;border-radius:10px;background:linear-gradient(#ffb448,#ec8a1c);color:#1b1030;font-weight:600;text-decoration:none}
-@media(max-width:900px){.am-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.am-op:first-child{grid-column:1/-1}.am-frase{display:none}}
-</style>
-<script>
-(function(){
-  var WHATSAPP=''; // tu número, solo cifras (549...). Vacío: el botón lleva a servicios.html
-  var files='00_Fool,01_Magician,02_High_Priestess,03_Empress,04_Emperor,05_Hierophant,06_Lovers,07_Chariot,08_Strength,09_Hermit,10_Wheel_of_Fortune,11_Justice,12_Hanged_Man,13_Death,14_Temperance,15_Devil,16_Tower,17_Star,18_Moon,19_Sun,20_Judgement,21_World'.split(',');
-  function img(i,cls){return '<img class="'+(cls||'')+'" src="https://commons.wikimedia.org/wiki/Special:FilePath/RWS_Tarot_'+files[i]+'.jpg?width=300" alt="'+ARCANA[i].n+'" loading="lazy">';}
-
-  var top=document.querySelector('.top');
-  top.querySelector('.brand').outerHTML='<div class="am-marca"><a class="am-logo" href="#inicio"><svg width="70" height="52" viewBox="0 0 100 74" fill="none" stroke="#f0c46c" stroke-width="2.5" aria-hidden="true"><path d="M50 6C66 24 66 48 50 64C34 48 34 24 50 6ZM50 64C32 62 18 48 18 24C36 28 48 44 50 64ZM50 64C68 62 82 48 82 24C64 28 52 44 50 64ZM50 66C30 74 10 64 4 46C24 42 42 50 50 66ZM50 66C70 74 90 64 96 46C76 42 58 50 50 66Z"/></svg><span><b>ALMA CÓSMICA</b><i>Tarot · Luz · Guía Interior</i></span></a><p class="am-frase">Conectá con tu energía,<br>recibí orientación y encontrá tu camino.</p></div>';
-  top.querySelector('.nav').innerHTML=[['inicio','⌂ Inicio'],['tarot','✴ Tarot'],['carta','☉ Carta astral'],['arcanos','❀ Arcanos'],['signos','♈︎ Signos'],['bienestar','☽ Meditación'],['contacto','ℹ Contacto']].map(function(a){return '<a href="#'+a[0]+'">'+a[1]+'</a>';}).join('');
-  document.querySelector('.foot').id='contacto';
-
-  var T=[
-    ['Carta del día',['Energía de hoy'],[19],'$25.000'],
-    ['Pasado · Presente · Futuro',['Pasado','Presente','Futuro'],[18,10,17],'$55.000'],
-    ['Cruz de cinco',['Situación','Desafío','Consejo','Influencia','Resultado'],[12,6,19,13,15],'$65.000'],
-    ['Proyectos y dinero',['Tu proyecto','Tus recursos','El obstáculo','Próximo paso','El rumbo'],[4,19,10,8,0],'$60.000'],
-    ['Tarot del amor',['Vos','La otra persona','El vínculo','Consejo'],[6,14,19,21],'$60.000']
-  ];
-  var s=document.getElementById('tarot');
-  s.innerHTML='<h2>Elegí la lectura que mejor acompaña tu pregunta</h2><div class="am-grid">'+T.map(function(t,k){
-    return '<button type="button" class="am-op" data-k="'+k+'"><span class="am-abanico">'+t[2].map(function(i){return img(i);}).join('')+'</span>'+t[0]+'</button>';
-  }).join('')+'</div><div class="am-panel" hidden aria-live="polite"></div>';
-  var hero=document.getElementById('inicio');
-  hero.parentNode.insertBefore(s,hero);
-  hero.id='cielo';s.parentNode.insertAdjacentHTML('afterbegin','<div id="inicio"></div>');
-
-  var panel=s.querySelector('.am-panel');
-  s.addEventListener('click',function(e){
-    var b=e.target.closest('.am-op');if(!b)return;
-    var t=T[b.dataset.k],mazo=ARCANA.map(function(_,i){return i;});
-    s.querySelectorAll('.am-op').forEach(function(x){x.classList.toggle('on',x===b);});
-    var href=WHATSAPP?'https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('Hola, quiero la tirada completa: '+t[0]):'servicios.html';
-    panel.innerHTML='<h3>'+t[0]+'</h3><div class="am-cartas">'+t[1].map(function(pos){
-      var i=mazo.splice(Math.floor(Math.random()*mazo.length),1)[0],rev=Math.random()<.3,c=ARCANA[i],m=rev?c.rev:c.up;
-      return '<div class="am-carta">'+img(i,rev?'inv':'')+'<b>'+pos+'</b>'+c.n+(rev?' (invertida)':'')+'. '+m[1]+'</div>';
-    }).join('')+'</div><a class="am-pago" href="'+href+'">Pedir tirada completa · '+t[3]+'</a>';
-    panel.hidden=false;panel.scrollIntoView({behavior:'smooth',block:'nearest'});
-  });
-})();
 </script>
 </body>
 </html>
