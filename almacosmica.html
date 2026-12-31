@@ -1575,23 +1575,9 @@ h2{font-style:italic}
     }).join('')+'</div><button class="am-pago" type="button" data-service="'+t[4]+'">Pedir tirada completa · '+t[3]+'</button><p class="am-pago-status" role="status" aria-live="polite" hidden></p>';
     panel.hidden=false;panel.scrollIntoView({behavior:'smooth',block:'nearest'});
   });
-  panel.addEventListener('click',async function(e){
+  panel.addEventListener('click',function(e){
     var pay=e.target.closest('.am-pago');if(!pay)return;
-    var status=panel.querySelector('.am-pago-status');
-    pay.disabled=true;status.hidden=false;status.className='am-pago-status';status.textContent='Preparando el pago seguro con Ualá Bis…';
-    try{
-      var response=await fetch('https://kakenaucwygnoiyxnezx.supabase.co/functions/v1/crear-checkout-uala-stage',{
-        method:'POST',
-        headers:{'Content-Type':'application/json','apikey':'sb_publishable_AdPTg6hHdZ_niV8l21oLYw_lxFesvpN'},
-        body:JSON.stringify({slug:pay.dataset.service})
-      });
-      var data=await response.json().catch(function(){return {};});
-      if(!response.ok||!data.checkout_url||!data.checkout_url.startsWith('https://'))throw new Error(data.error||'No pudimos preparar el pago. No se realizó ningún cobro.');
-      window.location.assign(data.checkout_url);
-    }catch(error){
-      status.className='am-pago-status error';status.textContent=error.message||'No pudimos conectar con Ualá. No se realizó ningún cobro.';
-      pay.disabled=false;
-    }
+    window.location.assign('servicio.html?id='+encodeURIComponent(pay.dataset.service));
   });
 })();
 </script>
