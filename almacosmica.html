@@ -1232,7 +1232,7 @@ h2{font-style:italic}
     var b=e.target.closest('.am-op');if(!b)return;
     var t=T[b.dataset.k],mazo=ARCANA.map(function(_,i){return i;});
     s.querySelectorAll('.am-op').forEach(function(x){x.classList.toggle('on',x===b);});
-    var href=WHATSAPP?'https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('Hola, quiero la tirada completa: '+t[0]):'servicios.html';
+    var href=WHATSAPP?'https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('Hola, quiero la tirada completa: '+t[0]):'almacosmica.html#tarot';
     panel.innerHTML='<h3>'+t[0]+'</h3><div class="am-cartas">'+t[1].map(function(pos){
       var i=mazo.splice(Math.floor(Math.random()*mazo.length),1)[0],rev=Math.random()<.3,c=ARCANA[i],m=rev?c.rev:c.up;
       return '<div class="am-carta">'+img(i,rev?'inv':'')+'<b>'+pos+'</b>'+c.n+(rev?' (invertida)':'')+'. '+m[1]+'</div>';
