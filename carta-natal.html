@@ -28,6 +28,93 @@ main{max-width:none;padding:0}
 .wheel svg{max-height:170mm}
 }
 </style>
+<style id="celestial-blue-natal">
+/* ALMA CÓSMICA · identidad celestial azul y oro */
+:root{
+ --ink:#080f27;--ink2:#101b3b;--ink3:#19284e;
+ --bone:#f8e9c9;--mute:#c5c9d5;--gold:#e5bd70;--rose:#d9a18c;
+ --line:rgba(229,189,112,.28);
+}
+html{background:#080f27}
+body{
+ background:
+  radial-gradient(ellipse at 12% 18%,rgba(91,74,145,.28),transparent 38%),
+  radial-gradient(ellipse at 88% 8%,rgba(45,86,151,.32),transparent 42%),
+  radial-gradient(1px 1px at 18% 24%,rgba(255,244,214,.75),transparent 2px),
+  radial-gradient(1px 1px at 76% 38%,rgba(229,189,112,.7),transparent 2px),
+  radial-gradient(1px 1px at 42% 78%,rgba(255,255,255,.55),transparent 2px),
+  #080f27;
+ background-size:auto,auto,190px 210px,260px 230px,310px 280px,auto;
+ color:var(--bone);
+}
+.top{
+ background:rgba(7,13,34,.94);
+ border-bottom:1px solid rgba(229,189,112,.5);
+ box-shadow:0 8px 30px rgba(0,0,0,.22);
+}
+.brand{font-size:13px;letter-spacing:.2em}
+.back{color:#d5c7a9}
+.cover{
+ border:1px solid rgba(229,189,112,.55);
+ background:
+  radial-gradient(ellipse at 50% 0,rgba(67,91,150,.34),transparent 62%),
+  linear-gradient(145deg,rgba(20,34,73,.96),rgba(8,15,39,.97));
+ box-shadow:inset 0 0 42px rgba(229,189,112,.045),0 16px 45px rgba(0,0,0,.18);
+}
+.cover:before,.cover:after{color:rgba(229,189,112,.24)}
+.cover .eyebrow,.eyebrow,.kicker{color:var(--gold)}
+.cover h1{color:var(--gold);text-shadow:0 2px 24px rgba(229,189,112,.12)}
+.cover .name{color:#f5d99c}
+.section{
+ background:linear-gradient(145deg,rgba(18,31,66,.94),rgba(10,19,45,.94));
+ border:1px solid rgba(229,189,112,.26);
+ box-shadow:0 12px 34px rgba(0,0,0,.14);
+}
+.section h2{color:var(--gold)}
+.section h3{color:#f0d39a}
+.section p{color:#c5c9d5}
+.triad article,.planet,.house,.stat{
+ background:linear-gradient(145deg,rgba(26,43,83,.82),rgba(12,23,52,.9));
+ border:1px solid rgba(229,189,112,.22);
+}
+.triad .symbol,.stat b,.house b,.planet-glyph{color:var(--gold)}
+.triad h3,.planet h3,.house strong{color:#f5e8cb}
+.triad small,.planet small,.house p,.stat span{color:#b9c2d4}
+.legend div{border-color:rgba(229,189,112,.2);color:#c5c9d5}
+.legend strong,td strong{color:#f5e8cb}
+.bar{background:rgba(229,189,112,.12)}
+.bar i{background:linear-gradient(90deg,#7896c8,#e5bd70)}
+.tag{border-color:rgba(229,189,112,.45);color:#f0d39a;background:rgba(229,189,112,.06)}
+th{color:var(--gold)}
+th,td{border-color:rgba(229,189,112,.18)}
+td{color:#c5c9d5}
+.aspect{border-color:rgba(229,189,112,.2)}
+.aspect strong{color:#f5e8cb}
+.final-note{
+ border-left-color:var(--gold);
+ background:rgba(229,189,112,.08);
+ color:#d0c8b8;
+}
+.btn{
+ border-color:#e5bd70;
+ background:linear-gradient(135deg,#f0d28f,#c99b51);
+ color:#101a36;
+ box-shadow:0 5px 18px rgba(0,0,0,.18);
+}
+.btn.secondary{background:rgba(16,27,59,.65);color:#f0d28f}
+.loading,.error{
+ background:linear-gradient(145deg,rgba(20,34,73,.96),rgba(8,15,39,.97));
+ border:1px solid rgba(229,189,112,.35);
+}
+.foot{border-color:rgba(229,189,112,.24);color:#b9c2d4}
+@media(hover:hover){
+ .planet,.house,.triad article{transition:border-color .2s ease,transform .2s ease}
+ .planet:hover,.house:hover,.triad article:hover{border-color:rgba(229,189,112,.5);transform:translateY(-2px)}
+}
+@media print{
+ body{background:#fff!important;color:#23182b!important}
+}
+</style>
 </head>
 <body>
 <header class="top"><a class="brand" href="almacosmica.html">ALMA CÓSMICA</a><a class="back" href="almacosmica.html">Volver al inicio</a></header>
