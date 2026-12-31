@@ -104,7 +104,38 @@ body.tarot-preview-global #previewStage.single-card .preview-keyword{font-size:1
 body.tarot-preview-global #previewStage.single-card .preview-message{font-size:12px;-webkit-line-clamp:5;}
 @media(max-width:760px){body.tarot-preview-global #previewStage{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}body.tarot-preview-global #previewStage.single-card{grid-template-columns:minmax(0,1fr);max-width:340px;}body.tarot-preview-global #previewPanel{padding:18px 14px 20px;}body.tarot-preview-global .preview-card{max-width:190px;padding:13px 9px;}body.tarot-preview-global .preview-position{font-size:8px;}body.tarot-preview-global .preview-name{font-size:19px;}body.tarot-preview-global .preview-message{font-size:9px;-webkit-line-clamp:3;}body.tarot-preview-global .wrap{padding-top:24px;}}
 @media(max-width:380px){body.tarot-preview-global #previewStage{gap:8px;}body.tarot-preview-global .preview-card{padding:11px 7px;}body.tarot-preview-global .preview-name{font-size:17px;}}
-</style></head><body><button class="alma-sound-toggle" id="almaSoundToggle" type="button" aria-pressed="false" aria-label="Activar música ambiental">♫ <span>♫ Activar música</span></button><header class="top"><a class="brand" href="almacosmica.html">ALMA CÓSMICA</a><a class="back-link" href="almacosmica.html#tarot">← Volver a las tiradas</a></header><main class="wrap"><p class="kicker">Un momento para vos</p><h1 id="pageTitle">Tu lectura de tarot</h1><p class="lead" id="pageLead">Respirá, conectá con tu pregunta y descubrí qué mensaje simbólico puede acompañarte.</p><div class="spread-name" id="spreadName"></div>
+</style><style id="celestial-blue-theme">
+:root{--ink:#071426;--ink2:#10243c;--bone:#e8edf1;--mute:#a9bacb;--gold:#d9b470;--rose:#c58d79;--line:rgba(131,181,195,.22)}
+body{background:radial-gradient(ellipse at 50% -12%,rgba(43,91,128,.42),transparent 56%),radial-gradient(ellipse at 50% 100%,rgba(13,53,79,.35),transparent 58%),#071426;color:#e8edf1}
+body:after{opacity:.3;background-image:radial-gradient(circle at 14% 18%,rgba(217,180,112,.8) 0 1px,transparent 2px),radial-gradient(circle at 82% 28%,rgba(131,181,195,.8) 0 1px,transparent 2px),radial-gradient(circle at 68% 78%,rgba(217,180,112,.7) 0 1px,transparent 2px);background-size:190px 170px,260px 230px,330px 290px}
+body:before{background-image:linear-gradient(90deg,rgba(7,20,38,.9),rgba(7,20,38,.58) 50%,rgba(7,20,38,.9)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 720'%3E%3Cg fill='none' stroke='%23d9b470' stroke-opacity='.22'%3E%3Ccircle cx='360' cy='360' r='320'/%3E%3Ccircle cx='360' cy='360' r='285' stroke-dasharray='2 8'/%3E%3Ccircle cx='360' cy='360' r='220'/%3E%3Cpath d='M360 30V690M30 360H690M127 127L593 593M593 127L127 593M190 52L530 668M530 52L190 668' stroke='%2383b5c3' stroke-opacity='.35'/%3E%3C/g%3E%3Cg fill='%23d9b470' fill-opacity='.55' font-family='Georgia' font-size='28' text-anchor='middle'%3E%3Ctext x='360' y='75'%3E%E2%99%88%3C/text%3E%3Ctext x='645' y='370'%3E%E2%99%8B%3C/text%3E%3Ctext x='360' y='670'%3E%E2%99%90%3C/text%3E%3Ctext x='75' y='370'%3E%E2%99%8A%3C/text%3E%3C/g%3E%3C/svg%3E")}
+.top{border-color:var(--line)}
+.panel{background:linear-gradient(145deg,rgba(16,36,60,.94),rgba(7,20,38,.94));border-color:rgba(217,180,112,.38);box-shadow:0 22px 65px rgba(0,0,0,.32)}
+.back{background:radial-gradient(ellipse at 50% 45%,rgba(131,181,195,.18),transparent 52%),linear-gradient(145deg,#183654,#09172b 68%,#071426);border-color:#d9b470}
+.back:after{inset:9px;border:1px solid rgba(217,180,112,.58);outline:1px solid rgba(131,181,195,.18);outline-offset:4px;background:linear-gradient(45deg,transparent 49.7%,rgba(131,181,195,.12) 50%,transparent 50.3%),linear-gradient(-45deg,transparent 49.7%,rgba(131,181,195,.12) 50%,transparent 50.3%)}
+.back .card-sigil{color:#d9b470;filter:drop-shadow(0 0 9px rgba(131,181,195,.3))}
+.front{background:radial-gradient(ellipse at 50% 35%,#183958,#0a192d 75%);color:#e8edf1;border-color:#d9b470}
+.front .glyph{color:#d9b470;text-shadow:0 0 16px rgba(131,181,195,.5)}
+.front .orientation{color:#9fb9c9}
+.preview-card-art{background:radial-gradient(ellipse at 50% 42%,rgba(54,111,145,.38),transparent 56%),linear-gradient(155deg,#183654,#09172b 72%)!important;color:#e8c982!important;border-color:rgba(217,180,112,.8)!important;box-shadow:0 18px 48px rgba(0,0,0,.38),inset 0 0 0 5px rgba(131,181,195,.07)}
+.preview-card-art:before{border-color:rgba(217,180,112,.48)!important}
+.preview-art-orbit svg{stroke:rgba(131,181,195,.82)!important}
+.preview-art-glyph{color:#e2c17d!important;text-shadow:0 0 14px rgba(131,181,195,.38)!important}
+.preview-art-caption,.preview-art-roman{color:#e8c982!important}
+.daily-preview #previewPanel{background:rgba(7,20,38,.92);border-color:rgba(217,180,112,.42)}
+.daily-card{background:radial-gradient(ellipse at 50% 0%,rgba(54,111,145,.42),transparent 52%),linear-gradient(155deg,#183654 0%,#0b1c32 58%,#071426 100%);border-color:rgba(217,180,112,.82);box-shadow:0 24px 65px rgba(0,0,0,.5),inset 0 0 0 6px rgba(131,181,195,.06)}
+.daily-card:before{border-color:rgba(217,180,112,.42)}
+.daily-card:after{color:rgba(131,181,195,.16)}
+.daily-card-message{color:#d2dce5}
+.detail-card{border-color:rgba(131,181,195,.32);background:linear-gradient(145deg,rgba(20,49,75,.92),rgba(7,20,38,.96))}
+.detail-card:before{border-color:rgba(217,180,112,.2);box-shadow:0 0 0 18px rgba(131,181,195,.035),0 0 0 38px rgba(217,180,112,.025)}
+.detail-card li{border-color:rgba(131,181,195,.16)}
+.detail-callout{border-left-color:#83b5c3;background:rgba(131,181,195,.08);color:#c9d8e2}
+.form input{background:#071426;border-color:rgba(131,181,195,.3)}
+.btn{border-color:#d9b470}.btn-primary,.daily-card .btn{background:#d9b470;color:#08172a}
+.fine,.lead,.reading,.slot-reading{color:#a9bacb}
+</style>
+</head><body><button class="alma-sound-toggle" id="almaSoundToggle" type="button" aria-pressed="false" aria-label="Activar música ambiental">♫ <span>♫ Activar música</span></button><header class="top"><a class="brand" href="almacosmica.html">ALMA CÓSMICA</a><a class="back-link" href="almacosmica.html#tarot">← Volver a las tiradas</a></header><main class="wrap"><p class="kicker">Un momento para vos</p><h1 id="pageTitle">Tu lectura de tarot</h1><p class="lead" id="pageLead">Respirá, conectá con tu pregunta y descubrí qué mensaje simbólico puede acompañarte.</p><div class="spread-name" id="spreadName"></div>
 <section class="panel" id="previewPanel"><p class="kicker">Tu lectura breve</p><div class="card-stage" id="previewStage"></div><div class="reading" id="previewReading"></div><div class="actions"><button class="btn btn-primary" id="payBtn" type="button">Ir al pago</button></div><p class="status" id="checkoutStatus" hidden></p></section>
 <section class="detail-section" id="spreadDetails">
 <div class="detail-heading"><p class="kicker">Conocé tu lectura</p><h2>¿De qué se trata esta tirada?</h2><p id="detailIntro"></p></div>
