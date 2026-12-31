@@ -167,6 +167,7 @@ h2{font-size:clamp(44px,5.6vw,80px);margin-bottom:20px}
 .sign-horoscope p{color:var(--mute);font-size:15px;line-height:1.8;white-space:pre-line}
 .sign-credit-line{margin:18px 0 0;color:var(--mute);font:400 10px var(--sans);letter-spacing:.1em;text-align:right}.sign-credit-line a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 .sign-credit{display:inline-block;margin-top:14px;color:var(--gold);font:500 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px}
+.sign-editorial-intro{color:var(--bone);font:italic 400 22px/1.55 var(--serif);margin:0 0 18px}.sign-editorial-note{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}.sign-editorial-note h4{font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}.sign-editorial-note p{color:var(--mute);font-size:14px;line-height:1.8}.sign-editorial-note .sign-question{margin-top:12px}.sign-editorial-note .sign-question strong{color:var(--bone)}.sign-credit{font-size:9px;letter-spacing:.04em;text-transform:none;opacity:.75}
 .sign-loading{color:var(--mute);font-size:14px;margin-top:22px}
 @media(max-width:760px){.signs{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.sign{padding:15px 6px}.sign .gl{font-size:29px}.sign h3{font-size:19px}}
 @media(max-width:420px){.signs{grid-template-columns:repeat(3,minmax(0,1fr))}.sign{padding:14px 5px}.sign h3{font-size:18px}}
@@ -831,33 +832,69 @@ function renderSigns() {
 async function openSign(index) {
   const s = SIGNS[index];
   const slug = ["aries","taurus","gemini","cancer","leo","virgo","libra","scorpio","sagittarius","capricorn","aquarius","pisces"][index];
+  const editorial = {
+    Fuego: {
+      opening: "El día te invita a transformar el impulso en una decisión consciente. Tu energía puede abrir caminos cuando encuentra una dirección clara.",
+      closing: "Nuestra clave: avanzá con valentía, pero dejá espacio para escuchar antes de actuar.",
+      question: "¿En qué vale la pena poner hoy toda tu energía?"
+    },
+    Tierra: {
+      opening: "La jornada propone volver a lo concreto y reconocer qué necesita tiempo, cuidado y constancia para crecer.",
+      closing: "Nuestra clave: no confundas avanzar despacio con quedarte quieto; cada paso firme también es movimiento.",
+      question: "¿Qué pequeño paso puede acercarte hoy a algo importante?"
+    },
+    Aire: {
+      opening: "Hoy las ideas, las conversaciones y las nuevas perspectivas pueden mostrarte una salida que antes no veías.",
+      closing: "Nuestra clave: escuchá con curiosidad y elegí qué pensamientos merecen convertirse en acción.",
+      question: "¿Qué conversación o idea merece tu atención hoy?"
+    },
+    Agua: {
+      opening: "La sensibilidad puede funcionar como una brújula: prestá atención a lo que sentís, sin dejar que cada emoción decida por vos.",
+      closing: "Nuestra clave: cuidá tu mundo interior y expresá con claridad aquello que necesitás.",
+      question: "¿Qué emoción te está pidiendo que la escuches?"
+    }
+  }[s.el] || {
+    opening: "La energía de hoy puede ayudarte a mirar tu momento desde una perspectiva nueva.",
+    closing: "Nuestra clave: quedate con aquello que te aporte claridad y llevalo a una acción posible.",
+    question: "¿Qué merece hoy un poco más de atención?"
+  };
+
   $("#modalBody").innerHTML = `
     <div class="m-rom">ASTROLOGÍA · ${esc(s.el)} · ${esc(s.mod)}</div>
     <h3 id="modalTitle">${esc(s.n)}</h3>
-    <div class="m-glyph">${s.g}\uFE0E</div>
+    <div class="m-glyph">${s.g}\\uFE0E</div>
     <p class="kw">${esc(s.kw)}</p>
     <p>${esc(s.txt)}</p>
     <div class="sign-horoscope">
-      <h4>Horóscopo de hoy</h4>
-      <p class="sign-loading" id="signDailyText">Consultando el horóscopo del día…</p>
-      <a class="sign-credit" id="signDailyCredit" href="https://sigastra.com/es/partners/api" target="_blank" rel="noopener noreferrer">Horóscopo por Sigastra</a>
+      <h4>Horóscopo de hoy · ALMA CÓSMICA</h4>
+      <p class="sign-editorial-intro">${esc(editorial.opening)}</p>
+      <p class="sign-loading" id="signDailyText">Preparando tu lectura de hoy…</p>
+      <div class="sign-editorial-note" id="signEditorialNote" hidden>
+        <h4>Nuestra mirada</h4>
+        <p>${esc(editorial.closing)}</p>
+        <p class="sign-question"><strong>Para reflexionar:</strong> ${esc(editorial.question)}</p>
+      </div>
+      <a class="sign-credit" id="signDailyCredit" href="https://sigastra.com/es/partners/api" target="_blank" rel="noopener noreferrer">Fuente de inspiración: Sigastra</a>
     </div>`;
   $("#modal").hidden = false;
 
   const textNode = $("#signDailyText");
   const credit = $("#signDailyCredit");
+  const note = $("#signEditorialNote");
+  const requestId = (window.__almaSignRequest = (window.__almaSignRequest || 0) + 1);
   try {
     const response = await fetch(`https://sigastra.com/api/v1/daily?lang=es&sign=${slug}`);
     if (!response.ok) throw new Error("No se pudo consultar el horóscopo.");
     const data = await response.json();
+    if (requestId !== window.__almaSignRequest) return;
     const item = data.items?.[0] || data;
     const horoscope = item.text || item.horoscope || item.description || item.preview;
     if (!horoscope) throw new Error("El servicio no devolvió una lectura.");
     textNode.textContent = horoscope;
     textNode.classList.remove("sign-loading");
+    note.hidden = false;
     const href = data.attribution?.localizedHref;
-    if (href && /^https:\/\/(www\.)?sigastra\.com\//i.test(href)) credit.href = href;
-    if (data.attribution?.text) credit.textContent = data.attribution.text;
+    if (href && /^https:\/\/(www\\.)?sigastra\\.com\\//i.test(href)) credit.href = href;
     const date = item.date || data.date;
     if (date) {
       const dateLabel = document.createElement("small");
@@ -866,8 +903,9 @@ async function openSign(index) {
       textNode.before(dateLabel);
     }
   } catch (error) {
+    if (requestId !== window.__almaSignRequest) return;
     textNode.textContent = "En este momento no pudimos cargar el horóscopo. Probá nuevamente en unos instantes.";
-    credit.textContent = "Consultar horóscopo en Sigastra";
+    credit.textContent = "Consultar la fuente del horóscopo";
   }
 }
 
