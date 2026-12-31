@@ -60,7 +60,9 @@ h2{font-size:clamp(44px,5.6vw,80px);margin-bottom:20px}
 .pillar h3{font-size:38px;margin-bottom:14px}
 .pillar p{color:var(--mute)}
   .natal-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px;text-align:left}
-  .natal-option{padding:30px 26px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(42,31,53,.88),rgba(29,20,36,.94));position:relative}
+  .natal-option{display:block;padding:30px 26px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(42,31,53,.88),rgba(29,20,36,.94));position:relative;text-decoration:none;transition:border-color .2s,transform .2s}
+  .natal-option:hover{border-color:var(--gold);transform:translateY(-3px)}
+  .natal-option .natal-link{display:inline-block;margin-top:20px;color:var(--gold);font:500 10px var(--sans);letter-spacing:.12em;text-transform:uppercase}
   .natal-option .glyph{font-size:30px;color:var(--gold);margin:0 0 18px;line-height:1}
   .natal-option h3{font:500 29px/1.08 var(--serif);margin:0 0 14px;color:var(--bone)}
   .natal-option p{margin:0;color:var(--mute);font-size:13px;line-height:1.8}
@@ -339,23 +341,25 @@ body{position:relative;isolation:isolate}body:before{content:"";position:fixed;i
     </svg>
   </figure>
   <div class="natal-options">
-    <article class="natal-option">
+    <a class="natal-option" href="servicio.html?id=carta-natal-completa" aria-label="Ver explicación y precio de Carta natal completa">
       <div class="glyph">☉</div>
       <h3>Carta natal completa</h3>
       <p>Un recorrido profundo por tu mapa de nacimiento: Sol, Luna, Ascendente, planetas, casas y aspectos. Descubrí qué simbolizan tus energías, talentos, emociones, vínculos y desafíos, y cómo se integran en tu personalidad.</p>
-    </article>
-    <article class="natal-option">
+      <span class="natal-link">Ver explicación y precio ↗</span>
+    </a>
+    <a class="natal-option" href="servicio.html?id=carta-natal-pdf" aria-label="Ver explicación y precio de Carta natal con informe PDF">
       <div class="glyph">✧</div>
       <h3>Carta natal con informe PDF</h3>
       <p>Tu lectura natal presentada en un documento digital para conservar, releer y consultar cuando quieras. Una guía organizada de tus posiciones planetarias y sus significados, con una interpretación pensada para volver a tu propio mapa.</p>
-    </article>
-    <article class="natal-option">
+      <span class="natal-link">Ver explicación y precio ↗</span>
+    </a>
+    <a class="natal-option" href="servicio.html?id=carta-natal-infantil" aria-label="Ver explicación y precio de Carta natal infantil">
       <div class="glyph">☽</div>
       <h3>Carta natal infantil</h3>
       <p>Una mirada astrológica del mapa de nacimiento de niños y niñas, enfocada en reconocer simbólicamente sus cualidades, sensibilidad, intereses y potencial. Una herramienta para que madres, padres y acompañantes comprendan mejor su mundo y respeten su singularidad.</p>
-    </article>
+      <span class="natal-link">Ver explicación y precio ↗</span>
+    </a>
   </div>
-  <p class="natal-cta"><a class="btn btn-primary" href="servicios.html#astrologia">Quiero hacer mi carta natal</a></p>
 </section>
 
 <section class="section" id="tarot">
