@@ -277,7 +277,7 @@ body{position:relative;isolation:isolate}body:before{content:"";position:fixed;i
 .alma-sound-toggle{position:fixed;right:22px;bottom:22px;z-index:90;display:flex;align-items:center;gap:9px;padding:11px 15px;border:1px solid var(--gold,#d9b470);background:rgba(29,20,36,.94);color:var(--bone,#f3ece0);font:500 10px/1.2 Montserrat, sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.28);backdrop-filter:blur(10px)}
 .alma-sound-toggle:hover{border-color:#f0d49a}.alma-sound-toggle[aria-pressed="true"]{color:var(--gold,#d9b470)}
 @media(max-width:600px){.alma-sound-toggle{right:12px;bottom:12px;padding:10px 12px;font-size:9px}}
-.alma-sound-toggle{position:fixed;right:22px;bottom:22px;z-index:1000;padding:12px 16px;border:1px solid rgba(217,180,112,.65);border-radius:999px;background:rgba(29,20,36,.96);color:#f3ece0;font:500 10px/1.2 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.35);backdrop-filter:blur(10px)}.alma-sound-toggle:hover{border-color:#f0d49a}.alma-sound-toggle[aria-pressed="true"]{color:#d9b470}@media(max-width:600px){.alma-sound-toggle{right:12px;bottom:12px;padding:11px 13px;font-size:9px}}</style>
+.alma-sound-toggle{position:fixed;right:22px;bottom:22px;z-index:1000;padding:12px 16px;border:1px solid rgba(217,180,112,.65);border-radius:999px;background:rgba(29,20,36,.96);color:#f3ece0;font:500 10px/1.2 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.35);backdrop-filter:blur(10px)}.alma-sound-toggle:hover{border-color:#f0d49a}.alma-sound-toggle[aria-pressed="true"]{color:#d9b470}@media(max-width:600px){.alma-sound-toggle{right:12px;bottom:12px;padding:11px 13px;font-size:9px}}\n/* Cartas propias del mazo Alma Cósmica */\n.back{background:url("/assets/tarot/dorso.webp") center/cover no-repeat!important}\n.back span{display:none}\n.face{padding:0!important;overflow:hidden}\n.face-card-art{display:block;width:100%;height:100%;object-fit:cover}\n.face.rev .face-card-art{transform:rotate(180deg)}\n.arcana-card-back{background:url("/assets/tarot/dorso.webp") center/cover no-repeat!important;font-size:0!important}\n.arcana-card-art{display:block!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;padding:0!important;border:0!important}\n</style>
 <style id="celestial-blue-tarot">
 #tarot .tt-card{background:linear-gradient(155deg,#183654 0%,#0c1d33 62%,#071426 100%);border-color:rgba(217,180,112,.52);box-shadow:inset 0 0 0 1px rgba(131,181,195,.07),0 16px 38px rgba(0,0,0,.22)}
 #tarot .tt-card:hover{border-color:#d9b470;box-shadow:0 18px 42px rgba(0,0,0,.34),0 0 22px rgba(131,181,195,.1)}
@@ -793,7 +793,30 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;"
 const RAD_ = Math.PI / 180;
 const ROMAN = ["0", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI"];
 // Ilustraciones originales Rider-Waite-Smith de Pamela Colman Smith.
-const ARCANA_ART = ["https://upload.wikimedia.org/wikipedia/commons/c/c0/The_Fool_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/5/57/The_Magician_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/0/0d/The_High_Priestess_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/f/fb/The_Empress_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/f/f8/The_Emperor_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/f/fe/The_Hierophant_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/1/1b/The_Lovers_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/8/88/The_Chariot_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/7/74/Strength_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/1/1a/The_Hermit_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/0/03/Wheel_of_Fortune_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/8/85/Justice_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/8/8e/The_Hanged_Man_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/d/d3/Death_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/6/66/Temperance_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/b/b5/The_Devil_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/8/8c/The_Tower_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/0/09/The_Star_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/1/18/The_Moon_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/0/0a/The_Sun_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/2/2e/Judgement_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/9/95/The_World_%28Rider-Waite_Smith_tarot_deck%29.png"];
+const ARCANA_ART = [
+  "/assets/tarot/00-loco.webp",
+  "/assets/tarot/01-mago.webp",
+  "/assets/tarot/02-sacerdotisa.webp",
+  "/assets/tarot/03-emperatriz.webp",
+  "/assets/tarot/04-emperador.webp",
+  "/assets/tarot/05-hierofante.webp",
+  "/assets/tarot/06-enamorados.webp",
+  "/assets/tarot/07-carro.webp",
+  "/assets/tarot/08-fuerza.webp",
+  "/assets/tarot/09-ermitano.webp",
+  "/assets/tarot/10-rueda-fortuna.webp",
+  "/assets/tarot/11-justicia.webp",
+  "/assets/tarot/12-colgado.webp",
+  "/assets/tarot/13-muerte.webp",
+  "/assets/tarot/14-templanza.webp",
+  "/assets/tarot/15-diablo.webp",
+  "/assets/tarot/16-torre.webp",
+  "/assets/tarot/17-estrella.webp",
+  "/assets/tarot/18-luna.webp",
+  "/assets/tarot/19-sol.webp",
+  "/assets/tarot/20-juicio.webp",
+  "/assets/tarot/21-mundo.webp"
+];
 
 const signAt = lon => SIGNS[Math.floor(norm(lon) / 30)];
 const degIn = lon => { const v = norm(lon) % 30, d = Math.floor(v), m = Math.floor((v - d) * 60); return `${d}° ${String(m).padStart(2, "0")}′`; };
@@ -879,7 +902,8 @@ const SPREADS = {
 let spread = "dia";
 
 function faceHTML(card, rev) {
-  return `<div class="face${rev ? " rev" : ""}"><span class="rom">${ROMAN[ARCANA.indexOf(card)]}</span><span class="sym">${card.g}\uFE0E</span><span class="nm">${esc(card.n)}</span><span class="st">${rev ? "Invertida" : "Derecha"}</span></div>`;
+  const id = ARCANA.indexOf(card);
+  return `<div class="face${rev ? " rev" : ""}"><img class="face-card-art" src="${ARCANA_ART[id]}" alt="${esc(card.n)}${rev ? " invertida" : ""}" loading="lazy"></div>`;
 }
 
 function tirar() {
@@ -915,7 +939,7 @@ function initArcanaDraw(){
  const count=$("#arcanaCount"),deck=$("#arcanaDeck"),hint=$("#arcanaHint");
  const update=()=>{$("#arcanaSelected").textContent=arcanaPicked.length+" de "+count.value+" cartas elegidas";$("#readArcana").disabled=!arcanaReady||arcanaPicked.length!==Number(count.value)};
  function renderDeck(){
-  deck.innerHTML=arcanaOrder.map((id,i)=>'<button class="arcana-back" type="button" data-card="'+id+'" aria-label="Elegir carta '+(i+1)+'"><span class="arcana-card-inner"><span class="arcana-card-back">✦</span><span class="arcana-card-front"><span class="arcana-card-art" aria-hidden="true"><span class="arcana-art-roman">'+ROMAN[id]+'</span><span class="arcana-art-orbit"><svg viewBox="0 0 100 100" focusable="false"><circle cx="50" cy="50" r="43"/><circle cx="50" cy="50" r="32"/><path d="M50 5 57 39 95 50 57 61 50 95 43 61 5 50 43 39Z"/><path d="M50 22 56 44 78 50 56 56 50 78 44 56 22 50 44 44Z"/><circle class="art-core" cx="50" cy="50" r="3"/></svg><span class="arcana-art-glyph">'+esc(ARCANA[id].g)+'</span></span><span class="arcana-art-name">'+esc(ARCANA[id].n)+'</span></span></span></span></button>').join("");
+  deck.innerHTML=arcanaOrder.map((id,i)=>'<button class="arcana-back" type="button" data-card="'+id+'" aria-label="Elegir carta '+(i+1)+'"><span class="arcana-card-inner"><span class="arcana-card-back" aria-hidden="true"></span><span class="arcana-card-front"><img class="arcana-card-art" src="'+ARCANA_ART[id]+'" alt="" loading="lazy"></span></span></button>'));
   deck.querySelectorAll(".arcana-back").forEach(btn=>btn.addEventListener("click",()=>{
    const id=Number(btn.dataset.card),max=Number(count.value);
    if(arcanaPicked.some(card=>card.id===id)||arcanaPicked.length>=max)return;
