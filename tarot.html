@@ -40,19 +40,76 @@ const ARCANA = [
 const C={dia:{title:"Carta del día",slug:"tarot-1-pregunta",labels:["Energía de hoy"],lead:"Una carta para observar la energía que te acompaña hoy."},pasado:{title:"Pasado · presente · futuro",slug:"tarot-pasado-presente-futuro",labels:["Pasado","Presente","Futuro"],lead:"Tres cartas para mirar de dónde venís, qué está activo hoy y qué posibilidades se abren."},cruz:{title:"Cruz de cinco",slug:"tarot-general",labels:["Situación","Desafío","Consejo","Influencia","Resultado"],lead:"Una lectura amplia para observar tu situación, los desafíos, los apoyos y los posibles resultados."}};
 const q=new URLSearchParams(location.search),spread=q.get("spread")||"dia",cfg=C[spread]||C.dia,ref=q.get("ref"),paid=q.get("pago")==="retorno"&&!!ref,failed=q.get("pago")==="fallido",prices={dia:"$25.000",pasado:"$55.000",cruz:"$65.000"};
 
-/* Música ambiental original sintetizada; requiere una interacción para iniciar. */
+/* Música ambiental cálida y relajante; se inicia al tocar el control. */
 const almaSound = (() => {
- let ctx=null,master=null,enabled=false,timer=null,index=0;
+ let ctx=null,master=null,enabled=false,timer=null,step=0;
  const button=document.getElementById("almaSoundToggle");
- const chords=[[220,261.63,329.63,392],[196,246.94,293.66,369.99],[174.61,220,261.63,349.23],[196,246.94,293.66,392]];
- function paint(){if(!button)return;button.setAttribute("aria-pressed",String(enabled));button.setAttribute("aria-label",enabled?"Silenciar música ambiental":"Activar música ambiental");const span=button.querySelector("span");if(span)span.textContent=enabled?"♫ Música activada":"♫ Activar música";}
- function tone(freq,at,duration,volume,type="sine"){const o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();o.type=type;o.frequency.setValueAtTime(freq,at);f.type="lowpass";f.frequency.value=type==="triangle"?1500:950;g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(volume,at+Math.min(.7,duration*.25));g.gain.setTargetAtTime(.0001,at+duration*.58,duration*.22);o.connect(f);f.connect(g);g.connect(master);o.start(at);o.stop(at+duration+.2);}
- function phrase(){if(!enabled||!ctx||ctx.state!=="running")return;const c=chords[Math.floor(index/4)%chords.length],now=ctx.currentTime+.04;c.slice(0,3).forEach((hz,i)=>tone(hz/2,now,3.5,[.075,.055,.04][i]));tone(c[3],now+.08,2.7,.045,"triangle");const m=[c[2]*2,c[1]*2,c[3]*1.5,c[2]*2,c[0]*2,c[1]*2];tone(m[index%m.length],now+.16,1.9,.055);index++;}
- async function start(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){if(button){const s=button.querySelector("span");if(s)s.textContent="Audio no disponible";}return;}if(!ctx){ctx=new AC();master=ctx.createGain();master.gain.value=.82;master.connect(ctx.destination);}await ctx.resume();enabled=ctx.state==="running";if(enabled){if(timer)clearInterval(timer);phrase();timer=setInterval(phrase,2600);try{localStorage.setItem("almaSoundEnabled","1");}catch(_){}}paint();}
- function stop(){enabled=false;if(timer){clearInterval(timer);timer=null;}if(ctx&&ctx.state==="running")ctx.suspend();try{localStorage.setItem("almaSoundEnabled","0");}catch(_){}paint();}
- function effect(kind="reveal"){if(!enabled||!ctx||ctx.state!=="running")return;const now=ctx.currentTime;(kind==="shuffle"?[392,523.25,659.25]:[659.25,783.99]).forEach((hz,i)=>tone(hz,now+i*.11,.42,.09));}
- if(button)button.addEventListener("click",()=>{if(enabled)stop();else start().catch(()=>{enabled=false;paint();});});paint();return{effect};
-})();
+ const progression=[
+  [130.81,164.81,196.00,246.94],
+  [110.00,130.81,164.81,196.00],
+  [130.81,164.81,174.61,220.00],
+  [98.00,146.83,196.00,246.94]
+ ];
+ function paint(){
+  if(!button)return;
+  button.setAttribute("aria-pressed",String(enabled));
+  button.setAttribute("aria-label",enabled?"Silenciar música ambiental":"Activar música ambiental");
+  const span=button.querySelector("span");
+  if(span)span.textContent=enabled?"♫ Música activada":"♫ Activar música";
+ }
+ function pad(freqs,at){
+  const voices=[];
+  freqs.forEach((freq,i)=>{
+   const osc=ctx.createOscillator(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();
+   osc.type="sine";
+   osc.frequency.setValueAtTime(freq,at);
+   filter.type="lowpass";
+   filter.frequency.setValueAtTime(1250,at);
+   gain.gain.setValueAtTime(.0001,at);
+   gain.gain.linearRampToValueAtTime(i===0?.038:.027,at+4.2);
+   gain.gain.setValueAtTime(i===0?.038:.027,at+8.5);
+   gain.gain.linearRampToValueAtTime(.0001,at+12.5);
+   osc.connect(filter);filter.connect(gain);gain.connect(master);
+   osc.start(at);osc.stop(at+12.8);
+   voices.push(osc);
+  });
+  return voices;
+ }
+ function phrase(){
+  if(!enabled||!ctx||ctx.state!=="running")return;
+  const at=ctx.currentTime+.05;
+  pad(progression[step%progression.length],at);
+  step++;
+ }
+ async function start(){
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC){if(button){const s=button.querySelector("span");if(s)s.textContent="Audio no disponible";}return;}
+  if(!ctx){
+   ctx=new AC();
+   master=ctx.createGain();
+   master.gain.value=.72;
+   master.connect(ctx.destination);
+  }
+  await ctx.resume();
+  enabled=ctx.state==="running";
+  if(enabled){
+   if(timer)clearInterval(timer);
+   step=0;
+   phrase();
+   timer=setInterval(phrase,10000);
+  }
+  paint();
+ }
+ function stop(){
+  enabled=false;
+  if(timer){clearInterval(timer);timer=null;}
+  if(ctx&&ctx.state==="running")ctx.suspend();
+  paint();
+ }
+ if(button)button.addEventListener("click",()=>{if(enabled)stop();else start().catch(()=>{enabled=false;paint();});});
+ paint();
+ return{effect:()=>{}};
+})();;
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.getElementById("spreadName").textContent=cfg.title;document.getElementById("pageTitle").textContent=paid?"Tu tirada completa":cfg.title;document.getElementById("pageLead").textContent=cfg.lead;
