@@ -12,7 +12,30 @@ body{position:relative;isolation:isolate}body:before{content:"";position:fixed;i
 @media(max-width:600px){.alma-sound-toggle{right:12px;bottom:12px;padding:10px 12px;font-size:9px}}
 </style></head><body><button class="alma-sound-toggle" id="almaSoundToggle" type="button" aria-pressed="false" aria-label="Activar música ambiental">♫ <span>Activar sonido</span></button><header class="top"><a class="brand" href="almacosmica.html">ALMA CÓSMICA</a><a class="back" href="almacosmica.html#arcanos">← Volver a los arcanos</a></header><main class="wrap"><p class="kicker">Tu consulta · Arcanos mayores</p><h1>Tu lectura completa</h1><p class="lead">Estas son las cartas que elegiste. Leé cada posición con calma y después observá cómo se conectan entre sí. La tirada es una guía simbólica para reflexionar, no una predicción cerrada.</p><div class="results" id="results"></div><section class="synthesis" id="synthesis"></section><div class="actions"><a class="btn btn-primary" href="almacosmica.html#arcanos">Hacer otra tirada</a><a class="btn" href="almacosmica.html">Volver al inicio</a></div></main><script>
 const ROMAN = ["0", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI"];
-const ARCANA_ART = ["https://upload.wikimedia.org/wikipedia/commons/c/c0/The_Fool_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/5/57/The_Magician_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/0/0d/The_High_Priestess_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/f/fb/The_Empress_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/f/f8/The_Emperor_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/f/fe/The_Hierophant_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/1/1b/The_Lovers_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/8/88/The_Chariot_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/7/74/Strength_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/1/1a/The_Hermit_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/0/03/Wheel_of_Fortune_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/8/85/Justice_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/8/8e/The_Hanged_Man_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/d/d3/Death_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/6/66/Temperance_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/b/b5/The_Devil_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/8/8c/The_Tower_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/0/09/The_Star_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/1/18/The_Moon_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/0/0a/The_Sun_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/2/2e/Judgement_%28Rider-Waite_Smith_tarot_deck%29.png","https://upload.wikimedia.org/wikipedia/commons/9/95/The_World_%28Rider-Waite_Smith_tarot_deck%29.png"];
+const ARCANA_ART = [
+  "/assets/tarot/00-loco.webp",
+  "/assets/tarot/01-mago.webp",
+  "/assets/tarot/02-sacerdotisa.webp",
+  "/assets/tarot/03-emperatriz.webp",
+  "/assets/tarot/04-emperador.webp",
+  "/assets/tarot/05-hierofante.webp",
+  "/assets/tarot/06-enamorados.webp",
+  "/assets/tarot/07-carro.webp",
+  "/assets/tarot/08-fuerza.webp",
+  "/assets/tarot/09-ermitano.webp",
+  "/assets/tarot/10-rueda-fortuna.webp",
+  "/assets/tarot/11-justicia.webp",
+  "/assets/tarot/12-colgado.webp",
+  "/assets/tarot/13-muerte.webp",
+  "/assets/tarot/14-templanza.webp",
+  "/assets/tarot/15-diablo.webp",
+  "/assets/tarot/16-torre.webp",
+  "/assets/tarot/17-estrella.webp",
+  "/assets/tarot/18-luna.webp",
+  "/assets/tarot/19-sol.webp",
+  "/assets/tarot/20-juicio.webp",
+  "/assets/tarot/21-mundo.webp"
+];
 
 const ARCANA = [
   { r: "0", n: "El Loco", g: "♅", up: ["Nuevos comienzos", "Un salto de fe hacia algo nuevo. Confiá en el camino aunque todavía no lo veas completo."], rev: ["Imprudencia, miedo a empezar", "Postergás un paso necesario o saltás sin mirar dónde pisás."] },
