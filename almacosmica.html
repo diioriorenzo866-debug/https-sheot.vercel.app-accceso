@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Alma Cósmica · Tarot · Astrología · Bienestar</title>
-<meta name="description" content="Carta astral, tiradas de tarot, los 22 arcanos mayores, los signos del zodíaco, el ciclo lunar y rituales de bienestar.">
+<meta name="description" content="Carta astral, tiradas de tarot, los 22 arcanos mayores, los signos del zodíaco y rituales de bienestar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -164,17 +164,6 @@ h2{font-size:clamp(44px,5.6vw,80px);margin-bottom:20px}
 .sign .kw{display:block;font:italic 500 21px/1.25 var(--serif);margin-bottom:10px}
 .sign p{color:var(--mute);font-size:15px}
 
-/* Luna */
-.moon-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start}
-.moon-card{display:flex;gap:34px;align-items:center;background:var(--ink);padding:38px;border:1px solid var(--line)}
-.moon-card svg{width:170px;height:170px;flex:none}
-.moon-phase{font:500 46px/1 var(--serif);margin-bottom:12px}
-.moon-card p{color:var(--mute);margin-bottom:6px;font-size:15px}
-.moon-events{list-style:none;padding:0;margin:0}
-.moon-events li{display:flex;justify-content:space-between;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
-.moon-events .ev-name{font:500 26px var(--serif)}
-.moon-events .ev-date{color:var(--gold);font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase}
-
 /* Bienestar */
 .rituals{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .ritual{border-top:2px solid;padding-top:26px}
@@ -209,7 +198,6 @@ h2{font-size:clamp(44px,5.6vw,80px);margin-bottom:20px}
   .form .btn{grid-column:1/-1;width:100%}
   .res-top{grid-template-columns:1fr}
   .spreads{grid-template-columns:1fr}
-  .moon-wrap{grid-template-columns:1fr}
   .rituals{grid-template-columns:1fr 1fr}
   .breath{grid-template-columns:1fr;gap:40px}
   .foot{grid-template-columns:1fr}
@@ -227,7 +215,6 @@ h2{font-size:clamp(44px,5.6vw,80px);margin-bottom:20px}
   .rituals{grid-template-columns:1fr}
   .modal-cols{grid-template-columns:1fr;gap:26px}
   .modal-card{padding:40px 26px}
-  .moon-card{flex-direction:column;text-align:center}
   .tcard{width:150px;height:250px}
   .slot{width:150px}
   .tirada{gap:24px 14px}
@@ -267,7 +254,6 @@ body{position:relative;isolation:isolate}body:before{content:"";position:fixed;i
     <a href="#tarot">Tarot</a>
     <a href="#arcanos">Arcanos</a>
     <a href="#signos">Signos</a>
-    <a href="#luna">Luna</a>
     <a href="#bienestar">Bienestar</a>
   </nav>
 </header>
@@ -396,23 +382,6 @@ body{position:relative;isolation:isolate}body:before{content:"";position:fixed;i
   <h2>Los 12 signos</h2>
   <p class="intro">Cada signo tiene un elemento, una cualidad y un planeta regente que lo colorea.</p>
   <div class="signs" id="signosGrid"></div>
-</section>
-
-<section class="section band" id="luna">
-  <p class="kicker">Bienestar · ciclo lunar</p>
-  <h2>La Luna de hoy</h2>
-  <p class="intro">Las fases marcan ritmos: la luna nueva para sembrar, la llena para cerrar y soltar.</p>
-  <div class="moon-wrap">
-    <div class="moon-card">
-      <div id="moonSvg"></div>
-      <div>
-        <p class="moon-phase" id="moonName"></p>
-        <p id="moonIllum"></p>
-        <p id="moonSign"></p>
-      </div>
-    </div>
-    <ul class="moon-events" id="moonEvents"></ul>
-  </div>
 </section>
 
 <section class="section" id="bienestar">
@@ -891,7 +860,6 @@ function breathToggle() {
 /* ---------- Eventos ---------- */
 function init() {
   const sky = renderSky();
-  renderMoon(sky);
   renderArcana();
   renderSigns();
   renderWellness();
