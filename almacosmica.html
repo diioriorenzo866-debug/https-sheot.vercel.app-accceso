@@ -293,7 +293,42 @@ body{position:relative;isolation:isolate}body:before{content:"";position:fixed;i
 .arcana-back{height:auto!important;min-height:0!important;aspect-ratio:29/50!important}
 /* Las 22 cartas crecen 2 px sin modificar la grilla ni el encuadre. */
 .arcana-deck .arcana-back{width:calc(100% + 2px)!important;margin-left:-1px!important;margin-right:-1px!important}
-.back,.arcana-card-back{background-size:100% 100%!important}\n</style>
+.back,.arcana-card-back{background-size:100% 100%!important}\n
+/* Ajuste de composición del bloque Bienestar */
+#bienestar .rituals{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 34px;max-width:1180px;margin:38px auto 0}
+#bienestar .ritual{min-width:0;padding:24px 26px 26px;border:1px solid rgba(217,180,112,.32);border-top:2px solid var(--gold);background:linear-gradient(145deg,rgba(20,13,29,.72),rgba(39,28,50,.48));box-sizing:border-box}
+#bienestar .ritual h3{font-size:clamp(27px,2.6vw,36px);line-height:1.12}
+#bienestar .ritual p{font-size:15px;line-height:1.75;margin:0;max-width:42em}
+#bienestar .breath{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,68px);align-items:stretch;margin:76px auto 0;max-width:1180px}
+#bienestar .breath-main{min-width:0;display:grid;grid-template-columns:minmax(150px,.8fr) minmax(0,1.2fr);gap:24px;align-items:center}
+#bienestar .breath-stage{height:300px;min-width:0}
+#bienestar .breath-label{font-size:clamp(20px,2vw,28px);white-space:nowrap}
+#bienestar .breath-content{min-width:0}
+#bienestar .breath-content h3{font-size:clamp(30px,3vw,46px);line-height:1.08}
+#bienestar .breath-content p{font-size:14px;line-height:1.7}
+#bienestar .prompts-panel{min-width:0;padding:28px 30px;border:1px solid rgba(217,180,112,.32);background:linear-gradient(145deg,rgba(20,13,29,.72),rgba(39,28,50,.48));box-sizing:border-box}
+#bienestar .prompts-title{font-size:clamp(27px,2.5vw,36px);line-height:1.12;margin:0}
+#bienestar .prompts{margin:14px 0 0}
+#bienestar .prompts li{font-size:clamp(18px,1.7vw,23px);line-height:1.35;padding:17px 0;overflow-wrap:anywhere}
+@media(max-width:900px){
+ #bienestar .breath{grid-template-columns:1fr;gap:28px;margin-top:52px}
+ #bienestar .breath-main{grid-template-columns:minmax(140px,.7fr) minmax(0,1.3fr)}
+}
+@media(max-width:600px){
+ #bienestar .rituals{grid-template-columns:1fr;gap:16px;margin-top:26px}
+ #bienestar .ritual{padding:20px}
+ #bienestar .ritual h3{font-size:29px}
+ #bienestar .ritual p{font-size:14px}
+ #bienestar .breath{margin-top:38px}
+ #bienestar .breath-main{grid-template-columns:1fr;gap:14px}
+ #bienestar .breath-stage{height:230px}
+ #bienestar .breath-label{font-size:22px}
+ #bienestar .breath-content h3{font-size:34px}
+ #bienestar .prompts-panel{padding:22px 20px}
+ #bienestar .prompts li{font-size:19px;padding:14px 0}
+}
+
+</style>
 <style id="celestial-blue-tarot">
 #tarot .tt-card{background:linear-gradient(155deg,#183654 0%,#0c1d33 62%,#071426 100%);border-color:rgba(217,180,112,.52);box-shadow:inset 0 0 0 1px rgba(131,181,195,.07),0 16px 38px rgba(0,0,0,.22)}
 #tarot .tt-card:hover{border-color:#d9b470;box-shadow:0 18px 42px rgba(0,0,0,.34),0 0 22px rgba(131,181,195,.1)}
