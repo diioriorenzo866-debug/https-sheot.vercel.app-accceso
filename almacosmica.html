@@ -1450,12 +1450,10 @@ async function openSign(index) {
         <p>${esc(editorial.closing)}</p>
         <p class="sign-question"><strong>Para reflexionar:</strong> ${esc(editorial.question)}</p>
       </div>
-      <a class="sign-credit" id="signDailyCredit" href="https://sigastra.com/es/partners/api" target="_blank" rel="noopener noreferrer">Fuente de inspiración: Sigastra</a>
     </div>`;
   $("#modal").hidden = false;
 
   const textNode = $("#signDailyText");
-  const credit = $("#signDailyCredit");
   const note = $("#signEditorialNote");
   const requestId = (window.__almaSignRequest = (window.__almaSignRequest || 0) + 1);
   try {
@@ -1469,8 +1467,6 @@ async function openSign(index) {
     textNode.textContent = horoscope;
     textNode.classList.remove("sign-loading");
     note.hidden = false;
-    const href = data.attribution?.localizedHref;
-    if (href && /^https:\/\/(www\\.)?sigastra\\.com\\//i.test(href)) credit.href = href;
     const date = item.date || data.date;
     if (date) {
       const dateLabel = document.createElement("small");
@@ -1481,7 +1477,6 @@ async function openSign(index) {
   } catch (error) {
     if (requestId !== window.__almaSignRequest) return;
     textNode.textContent = "En este momento no pudimos cargar el horóscopo. Probá nuevamente en unos instantes.";
-    credit.textContent = "Consultar la fuente del horóscopo";
   }
 }
 
