@@ -128,17 +128,34 @@ if(!s){
     '<div class="field full"><button class="btn" id="sendIntakeBtn" type="submit">Generar mi carta natal</button></div></div>'+
     '<p class="purchase-legal">Tus datos se utilizan para generar el servicio abonado y se guardan en el sistema de ALMA CÓSMICA. No se envían a servicios externos de geolocalización.</p><p class="status" id="intakeMessage" role="status" aria-live="polite" hidden></p></form>'+
     '<a class="report-link" id="reportLink" href="#" hidden>Ver mi carta natal completa ↗</a></section>';
-  root.innerHTML='<section class="hero"><div class="hero-copy"><div class="eyebrow">'+s.categoria+'</div><h1>'+s.titulo+'</h1><p class="intro">'+s.intro+'</p>'+(isReturn?'<div class="price">'+s.precio+'<small>Valor en pesos argentinos · ARS</small></div>':'<div class="purchase-cta"><div class="price">'+s.precio+'<small>Valor en pesos argentinos · ARS</small></div><button class="btn" id="buyBtn" type="button">Quiero '+s.titulo.toLowerCase()+'</button><p class="status checkout-status" id="checkoutMessage" role="status" aria-live="polite" hidden></p></div>')+returnNotice+'</div></section>'+contentSection+(isReturn?returnSection:"");
+  root.innerHTML='<section class="hero"><div class="hero-copy"><div class="eyebrow">'+s.categoria+'</div><h1>'+s.titulo+'</h1><p class="intro">'+s.intro+'</p>'+(isStage?'<p class="status checkout-status">MODO STAGE: el checkout usa un importe de prueba de $100 ARS. No es el precio comercial y no genera un cobro real.</p>':'')+(isReturn?'<div class="price">'+s.precio+'<small>Valor en pesos argentinos · ARS</small></div>':'<div class="purchase-cta"><div class="price">'+s.precio+'<small>Valor en pesos argentinos · ARS</small></div><button class="btn" id="buyBtn" type="button">Quiero '+s.titulo.toLowerCase()+'</button><p class="status checkout-status" id="checkoutMessage" role="status" aria-live="polite" hidden></p></div>')+returnNotice+'</div></section>'+contentSection+(isReturn?returnSection:"");
 
   if(!isReturn){
     const button=document.getElementById("buyBtn");
     const message=document.getElementById("checkoutMessage");
-    button.textContent="Consultar disponibilidad";
-    button.addEventListener("click",()=>{
+    button.addEventListener("click",async()=>{
+      button.disabled=true;
+      button.textContent="Conectando con Ualá Bis STAGE…";
       message.hidden=false;
       message.className="status checkout-status";
-      message.textContent="Modo revisión activo: no se realizará ningún cobro. Estás viendo la ficha de este servicio; la contratación está pausada mientras comprobamos su disponibilidad.";
-      button.disabled=true;
+      message.textContent="Preparando un pago simulado de $100 ARS. No se realizará ningún cobro real.";
+      try{
+        const response=await fetch(`https://kakenaucwygnoiyxnezx.supabase.co/functions/v1/${checkoutFunction}`,{
+          method:"POST",
+          headers:{"Content-Type":"application/json","apikey":"sb_publishable_AdPTg6hHdZ_niV8l21oLYw_lxFesvpN"},
+          body:JSON.stringify({slug:id})
+        });
+        const data=await response.json().catch(()=>({}));
+        if(!response.ok||!data.checkout_url||!data.checkout_url.startsWith("https://")){
+          throw new Error(messages[data.error]||"No pudimos preparar el pago de prueba. No se realizó ningún cobro.");
+        }
+        window.location.assign(data.checkout_url);
+      }catch(error){
+        message.className="status checkout-status error";
+        message.textContent=error.message||"No pudimos preparar el pago de prueba.";
+        button.disabled=false;
+        button.textContent="Quiero "+s.titulo.toLowerCase();
+      }
     });
   }
 
