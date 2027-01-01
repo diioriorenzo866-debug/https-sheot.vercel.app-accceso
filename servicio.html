@@ -56,6 +56,16 @@ input, textarea, select {
 }
 
 </style>
+<style id="fairy-flight-service">
+/* ALMA CÓSMICA · hadas diminutas en la página de Carta Natal */
+#fairy-flight-service-layer{position:absolute;left:0;top:0;width:100%;overflow:hidden;pointer-events:none;z-index:8}
+.fairy-service{position:absolute;display:block;font-size:16px;line-height:1;opacity:0;filter:drop-shadow(0 0 5px rgba(229,189,112,.8));animation:fairyServiceAppear 1.8s ease forwards,fairyServiceDrift var(--fairy-duration,14s) ease-in-out infinite;animation-delay:var(--fairy-delay,0s),1.8s;will-change:transform}
+@keyframes fairyServiceAppear{to{opacity:.76}}
+@keyframes fairyServiceDrift{0%{transform:translate3d(0,0,0) rotate(-8deg)}25%{transform:translate3d(15px,-22px,0) rotate(8deg)}50%{transform:translate3d(-7px,-42px,0) rotate(-4deg)}75%{transform:translate3d(-17px,-18px,0) rotate(7deg)}100%{transform:translate3d(0,0,0) rotate(-8deg)}}
+@media(max-width:600px){.fairy-service{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.fairy-service{animation:none;opacity:.62;transform:none}}
+@media print{#fairy-flight-service-layer{display:none!important}}
+</style>
 </head>
 <body>
 <header class="top"><a class="brand" href="almacosmica.html">ALMA CÓSMICA</a><a class="back" href="almacosmica.html#carta">← Volver a todos los servicios</a></header>
@@ -267,5 +277,41 @@ if(!s){
     poll();
   }
 }
+</script>
+<script id="fairy-flight-service-script">
+(function(){
+ function placeServiceFairies(){
+  var old=document.getElementById("fairy-flight-service-layer");
+  if(old)old.remove();
+  var layer=document.createElement("div");
+  layer.id="fairy-flight-service-layer";
+  layer.setAttribute("aria-hidden","true");
+  var height=Math.max(document.body.scrollHeight,document.documentElement.scrollHeight);
+  layer.style.height=height+"px";
+  var spots=[
+   {x:5,y:.12,delay:0,duration:14},
+   {x:91,y:.27,delay:1.2,duration:16},
+   {x:8,y:.43,delay:2.1,duration:13},
+   {x:93,y:.59,delay:.7,duration:17},
+   {x:5,y:.76,delay:1.7,duration:15},
+   {x:89,y:.91,delay:2.6,duration:14}
+  ];
+  spots.forEach(function(p){
+   var fairy=document.createElement("span");
+   fairy.className="fairy-service";
+   fairy.textContent="🧚‍♀️";
+   fairy.style.left=p.x+"%";
+   fairy.style.top=Math.round(height*p.y)+"px";
+   fairy.style.setProperty("--fairy-delay",p.delay+"s");
+   fairy.style.setProperty("--fairy-duration",p.duration+"s");
+   layer.appendChild(fairy);
+  });
+  document.body.appendChild(layer);
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",placeServiceFairies,{once:true});
+ else requestAnimationFrame(placeServiceFairies);
+ window.addEventListener("load",function(){setTimeout(placeServiceFairies,250)});
+ window.addEventListener("resize",function(){setTimeout(placeServiceFairies,150)});
+})();
 </script>
 </body></html>
