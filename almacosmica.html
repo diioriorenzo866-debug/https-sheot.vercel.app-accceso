@@ -188,7 +188,7 @@ h2{font-size:clamp(44px,5.6vw,80px);margin-bottom:20px}
 .sign-horoscope p{color:var(--mute);font-size:15px;line-height:1.8;white-space:pre-line}
 .sign-credit-line{margin:10px 0 0;color:var(--mute);font:400 10px var(--sans);letter-spacing:.1em;text-align:right}.sign-credit-line a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 .sign-credit{display:inline-block;margin-top:14px;color:var(--gold);font:500 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px}
-.sign-editorial-intro{color:var(--bone);font:italic 400 22px/1.55 var(--serif);margin:0 0 18px}.sign-editorial-note{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}.sign-editorial-note h4{font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}.sign-editorial-note p{color:var(--mute);font-size:14px;line-height:1.8}.sign-editorial-note .sign-question{margin-top:12px}.sign-editorial-note .sign-question strong{color:var(--bone)}.sign-credit{font-size:9px;letter-spacing:.04em;text-transform:none;opacity:.75}
+.sign-editorial-intro{color:var(--bone);font:italic 400 22px/1.55 var(--serif);margin:0 0 18px}.sign-editorial-note{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}.sign-personality-note{background:transparent!important;box-shadow:none!important}.sign-editorial-note h4{font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}.sign-editorial-note p{color:var(--mute);font-size:14px;line-height:1.8}.sign-editorial-note .sign-question{margin-top:12px}.sign-editorial-note .sign-question strong{color:var(--bone)}.sign-credit{font-size:9px;letter-spacing:.04em;text-transform:none;opacity:.75}
 .sign-loading{color:var(--mute);font-size:14px;margin-top:22px}
 @media(max-width:760px){.signs{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.sign{padding:9px 5px}.sign .gl{font-size:25px}.sign h3{font-size:18px}}
 @media(max-width:420px){.signs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.sign{padding:8px 4px}.sign .gl{font-size:23px}.sign h3{font-size:17px}}
@@ -1437,7 +1437,7 @@ async function openSign(index) {
     <h3 id="modalTitle">${esc(s.n)}</h3>
     <div class="m-glyph">${s.g}\\uFE0E</div>
     <p class="kw">${esc(s.kw)}</p>
-    <div class="sign-editorial-note">
+    <div class="sign-editorial-note sign-personality-note">
       <h4>Personalidad y esencia</h4>
       <p>${esc(s.txt)}</p>
     </div>
