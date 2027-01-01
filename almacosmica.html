@@ -348,22 +348,22 @@ body{position:relative;isolation:isolate}body:before{content:"";position:fixed;i
 </style>
 
 <style>
-/* Barajado cinematográfico: dos grupos se elevan, se cruzan y vuelven a reunirse */
+/* Barajado manual tipo riffle: dos mitades se cortan, se intercalan y se cuadran */
 .arcana-deck.shuffling{position:relative;isolation:isolate}
 .arcana-deck.shuffling .arcana-back{
-  z-index:2;transform-origin:50% 82%;
-  animation:almaCosmicShuffle 2.15s cubic-bezier(.2,.72,.16,1) var(--shuffle-delay,0ms) both;
+  z-index:2;transform-origin:50% 88%;
+  animation:almaCosmicShuffle 1.85s cubic-bezier(.22,.72,.2,1) var(--shuffle-delay,0ms) both;
   will-change:transform,filter;
 }
 .arcana-deck.shuffling .arcana-back:nth-child(odd){z-index:3}
 @keyframes almaCosmicShuffle{
-  0%{transform:translate3d(0,0,0) rotate(0) scale(1);filter:brightness(1);box-shadow:0 0 0 transparent}
-  12%{transform:translate3d(0,-34px,0) rotate(-4deg) scale(1.08);filter:brightness(1.2);box-shadow:0 0 22px rgba(240,196,108,.28)}
-  30%{transform:translate3d(var(--shuffle-x),var(--shuffle-y),0) rotate(var(--shuffle-r)) scale(1.13);filter:brightness(1.32);box-shadow:0 0 30px rgba(240,196,108,.42)}
-  50%{transform:translate3d(calc(var(--shuffle-x) + var(--shuffle-cross-x)),calc(var(--shuffle-y) + var(--shuffle-cross-y)),0) rotate(calc(var(--shuffle-r)*-1.15)) scale(1.16);filter:brightness(1.38);box-shadow:0 0 34px rgba(131,181,195,.46)}
-  68%{transform:translate3d(calc(var(--shuffle-cross-x)*-.58),calc(var(--shuffle-cross-y)*-.5),0) rotate(calc(var(--shuffle-r)*.72)) scale(1.1);filter:brightness(1.24);box-shadow:0 0 24px rgba(240,196,108,.32)}
-  86%{transform:translate3d(calc(var(--shuffle-x)*.12),-12px,0) rotate(calc(var(--shuffle-r)*.16)) scale(1.035);filter:brightness(1.12);box-shadow:0 0 13px rgba(240,196,108,.2)}
-  100%{transform:translate3d(0,0,0) rotate(0) scale(1);filter:brightness(1);box-shadow:0 0 0 transparent}
+  0%{transform:translate3d(0,0,0) rotate(0) scale(1);filter:brightness(1)}
+  14%{transform:translate3d(0,-17px,0) rotate(var(--packet-tilt)) scale(1.035);filter:brightness(1.12)}
+  34%{transform:translate3d(var(--packet-x),var(--packet-y),0) rotate(var(--packet-tilt)) scale(1.045);filter:brightness(1.18);box-shadow:0 5px 18px rgba(0,0,0,.38)}
+  48%{transform:translate3d(calc(var(--packet-x)*.72),calc(var(--packet-y)*.62),0) rotate(calc(var(--packet-tilt)*.6)) scale(1.025);filter:brightness(1.12)}
+  67%{transform:translate3d(var(--riffle-x),var(--riffle-y),0) rotate(var(--riffle-tilt)) scale(1.015);filter:brightness(1.08);box-shadow:0 3px 12px rgba(0,0,0,.28)}
+  84%{transform:translate3d(0,-5px,0) rotate(calc(var(--riffle-tilt)*.2)) scale(1.008);filter:brightness(1.04)}
+  100%{transform:translate3d(0,0,0) rotate(0) scale(1);filter:brightness(1);box-shadow:none}
 }
 @media(prefers-reduced-motion:reduce){.arcana-deck.shuffling .arcana-back{animation:none;transform:none;filter:none}}
 /* Mazo completo: 22 cartas en dos filas en escritorio */
@@ -1367,7 +1367,7 @@ function initArcanaDraw(){
  const count=$("#arcanaCount"),deck=$("#arcanaDeck"),hint=$("#arcanaHint");
  const update=()=>{$("#arcanaSelected").textContent=arcanaPicked.length+" de "+count.value+" cartas elegidas";$("#readArcana").disabled=!arcanaReady||arcanaPicked.length!==Number(count.value)};
  function renderDeck(){
-  deck.innerHTML=arcanaOrder.map((id,i)=>{const lane=i<11?-1:1,slot=i%11,spread=(slot-5)*17,tilt=(slot-5)*5+lane*7,crossX=lane*(250+slot*5),crossY=-lane*82+(slot-5)*3;return '<button class="arcana-back" type="button" data-card="'+id+'" style="--shuffle-x:'+spread+'px;--shuffle-y:'+(lane*34)+'px;--shuffle-r:'+tilt+'deg;--shuffle-cross-x:'+crossX+'px;--shuffle-cross-y:'+crossY+'px;--shuffle-delay:'+(i*22)+'ms" aria-label="Elegir carta '+(i+1)+'"><span class="arcana-card-inner"><span class="arcana-card-back" aria-hidden="true"></span><span class="arcana-card-front"><img class="arcana-card-art" src="'+ARCANA_ART[id]+'" alt="" loading="lazy"></span></span></button>'}).join("");
+  deck.innerHTML=arcanaOrder.map((id,i)=>{const half=i<11?-1:1,slot=i%11,packetX=half*(25+slot*1.2),packetY=half*5,tilt=half*(2.4+(slot-5)*.22),riffleX=(i%2===0?1:-1)*(8+(Math.floor(i/2)%3)*2),riffleY=(i%2===0?-1:1)*(4+(Math.floor(i/2)%4)*1.5),riffleTilt=(i%2===0?1:-1)*1.8;return '<button class="arcana-back" type="button" data-card="'+id+'" style="--packet-x:'+packetX+'px;--packet-y:'+packetY+'px;--packet-tilt:'+tilt+'deg;--riffle-x:'+riffleX+'px;--riffle-y:'+riffleY+'px;--riffle-tilt:'+riffleTilt+'deg;--shuffle-delay:'+(i*28)+'ms" aria-label="Elegir carta '+(i+1)+'"><span class="arcana-card-inner"><span class="arcana-card-back" aria-hidden="true"></span><span class="arcana-card-front"><img class="arcana-card-art" src="'+ARCANA_ART[id]+'" alt="" loading="lazy"></span></span></button>'}).join("");
   deck.querySelectorAll(".arcana-back").forEach(btn=>btn.addEventListener("click",()=>{
    const id=Number(btn.dataset.card),max=Number(count.value);
    if(arcanaPicked.some(card=>card.id===id)||arcanaPicked.length>=max)return;
@@ -1382,7 +1382,7 @@ function initArcanaDraw(){
    update();
   }));
  }
- function shuffle(){almaSound.effect("shuffle");arcanaReady=false;arcanaPicked=[];arcanaOrder=Array.from({length:22},(_,i)=>i).sort(()=>Math.random()-.5);deck.classList.remove("shuffling");void deck.offsetWidth;deck.classList.add("shuffling");renderDeck();hint.textContent="El mazo se eleva, se abre en dos grupos y vuelve a reunirse…";$("#readArcana").disabled=true;update();setTimeout(()=>{arcanaReady=true;hint.textContent="Elegí "+count.value+" carta(s) boca abajo. Cada una se dará vuelta al seleccionarla.";deck.classList.remove("shuffling");update()},2750)}
+ function shuffle(){almaSound.effect("shuffle");arcanaReady=false;arcanaPicked=[];arcanaOrder=Array.from({length:22},(_,i)=>i).sort(()=>Math.random()-.5);deck.classList.remove("shuffling");void deck.offsetWidth;deck.classList.add("shuffling");renderDeck();hint.textContent="Cortando el mazo en dos mitades y entrelazando las cartas a mano…";$("#readArcana").disabled=true;update();setTimeout(()=>{arcanaReady=true;hint.textContent="Elegí "+count.value+" carta(s) boca abajo. Cada una se dará vuelta al seleccionarla.";deck.classList.remove("shuffling");update()},2500)}
  count.addEventListener("change",()=>{if(arcanaReady)shuffle();else update()});$("#shuffleArcana").addEventListener("click",shuffle);
  $("#readArcana").addEventListener("click",()=>{if(arcanaPicked.length!==Number(count.value))return;const chosen=arcanaPicked.map(card=>card.id+":"+(card.rev?"1":"0")).join(",");location.href="lectura-arcanos.html?cards="+encodeURIComponent(chosen)});
  shuffle();
