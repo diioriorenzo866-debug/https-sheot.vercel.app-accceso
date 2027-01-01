@@ -119,6 +119,27 @@ td{color:#c5c9d5}
 @media print{
  body{background:#fff!important;color:#23182b!important}
 }
+@media print{
+ @page{size:A4;margin:17mm 15mm 18mm}
+ html,body{background:#fff!important}
+ body{font-size:10pt;line-height:1.55;color:#263448!important}
+ .top,.foot,.actions,.status{display:none!important}
+ main{max-width:none!important;padding:0!important;margin:0!important}
+ .cover{min-height:245mm;display:flex;flex-direction:column;justify-content:center;break-after:page;page-break-after:always;padding:22mm 12mm!important;background:linear-gradient(145deg,#101b3b,#080f27)!important;border:1px solid #c9a36b!important;color:#f8e9c9!important}
+ .cover h1{font-size:42pt!important;line-height:1.12!important}
+ .cover .name{font-size:19pt!important}
+ .section{margin:0 0 9mm!important;padding:8mm!important;break-inside:auto;page-break-inside:auto}
+ .section h2{font-size:21pt!important;break-after:avoid}
+ .section h3{font-size:15pt!important}
+ .section p,.planet p,.house p,.aspect p{color:#40536a!important}
+ .planet,.house,.stat,.triad article,.aspect{break-inside:avoid;page-break-inside:avoid}
+ .planet-grid{grid-template-columns:repeat(2,1fr)!important;gap:5mm!important}
+ .house-grid{grid-template-columns:repeat(3,1fr)!important}
+ .wheel-wrap{grid-template-columns:1.1fr .9fr!important}
+ .wheel svg{max-height:155mm}
+ .final-note{color:#40536a!important;background:#f7f2e8!important}
+ a{color:#174f78!important;text-decoration:none}
+}
 </style>
 </head>
 <body>
@@ -363,7 +384,7 @@ function render(r){
   const sections=r.sections.map(s=>'<article class="section"><h2>'+esc(s.title)+'</h2><p class="lead">'+esc(s.text)+'</p></article>').join('');
  const timeNote=r.birth.unknown?'La hora no fue informada. Las posiciones planetarias se calcularon tomando el mediodía local como referencia. No se calculan Ascendente, Medio Cielo ni casas. La Luna puede cambiar de signo durante el día.':'Cálculo para la hora local indicada, usando la zona horaria '+esc(r.birth.timezone)+'. Las casas se organizan por signos enteros: cada casa comienza al inicio del signo del Ascendente.';
  const childNote=r.serviceSlug==="carta-natal-infantil"?'<div class="final-note">Esta lectura es una herramienta simbólica para acompañar, no para etiquetar ni limitar. No es una evaluación del desarrollo ni sustituye la observación respetuosa, el diálogo familiar o el acompañamiento profesional cuando haga falta.</div>':'';
- const pdfButton='<div class="actions report-actions"><button class="btn" id="pdfBtn" type="button">Descargar / Imprimir PDF</button></div>';
+ const pdfButton='<div class="actions report-actions"><button class="btn" id="pdfBtn" type="button">Guardar informe en PDF</button><button class="btn secondary" id="copyReportLink" type="button">Copiar enlace privado</button></div>';
  app.innerHTML='<section class="cover"><div class="eyebrow">ALMA CÓSMICA · '+(r.serviceSlug==="carta-natal-infantil"?"LECTURA ASTROLÓGICA PARA ACOMPAÑAR LA INFANCIA":"INFORME ASTROLÓGICO PERSONAL")+'</div><h1>'+(r.serviceSlug==="carta-natal-infantil"?"Carta natal infantil":"Tu carta natal")+'</h1><div class="name">'+esc(r.name)+'</div><p class="meta">'+esc(dateLabel)+' · '+esc(r.birth.time)+' · '+esc(loc)+'</p>'+pdfButton+'</section>'+
  '<section class="section"><div class="kicker">01 · Tu mapa esencial</div><h2>'+(r.serviceSlug==="carta-natal-infantil"?"Una primera mirada a su cielo":"Una primera mirada a tu cielo")+'</h2><p class="lead">'+esc(r.summary)+'</p>'+triad+'</section>'+
  '<section class="section"><div class="kicker">02 · El mapa del cielo</div><h2>La rueda natal</h2><div class="wheel-wrap"><div class="wheel">'+wheel(r)+'</div><div class="legend"><div><span>Ascendente</span><strong>'+esc(ascText)+'</strong></div><div><span>Medio Cielo</span><strong>'+(r.mc===null?"No calculado":esc(fmtLong(r.mc)))+'</strong></div><div><span>Elemento dominante</span><strong>'+esc(r.dominantElement)+'</strong></div><div><span>Modalidad dominante</span><strong>'+esc(r.dominantMode)+'</strong></div><div><span>Aspectos mayores</span><strong>'+r.aspects.length+'</strong></div></div></div></section>'+
@@ -373,8 +394,17 @@ function render(r){
  '<section class="section"><div class="kicker">06 · Relaciones planetarias</div><h2>Aspectos principales</h2><p>'+(r.serviceSlug==="carta-natal-infantil"?"Los aspectos son relaciones geométricas entre posiciones; se ofrecen como símbolos para conversar, nunca como rasgos fijos.":"Los aspectos describen ángulos entre posiciones planetarias. Se incluyen conjunción, sextil, cuadratura, trígono y oposición, con orbes moderados.")+'</p>'+aspects+'</section>'+
  sections+
  '<section class="section"><div class="kicker">Cierre · ALMA CÓSMICA</div><h2>'+(r.serviceSlug==="carta-natal-infantil"?"Acompañar su camino con respeto":"Una carta para seguir descubriéndote")+'</h2><p class="lead">'+esc(r.focusText)+'</p><div class="final-note">'+esc(timeNote)+'</div>'+childNote+'<p style="margin-top:18px;font-size:10px">La astrología se presenta aquí como lenguaje simbólico y herramienta de reflexión personal. No es una disciplina científica predictiva ni determina un destino fijo.</p></section>'+
- '<div class="actions"><a class="btn secondary" href="almacosmica.html">Volver a ALMA CÓSMICA</a></div><p class="status" id="saveStatus">Informe generado correctamente.</p>';
+ '<div class="actions"><a class="btn secondary" href="almacosmica.html">Volver a ALMA CÓSMICA</a></div><p class="status" id="saveStatus">Informe generado correctamente. Guardá el enlace privado para volver a consultar esta carta.</p>';
  document.getElementById("pdfBtn").addEventListener("click",()=>window.print());
+ const copyButton=document.getElementById("copyReportLink");
+ if(copyButton){
+  if(!reference)copyButton.hidden=true;
+  else copyButton.addEventListener("click",async()=>{
+   const status=document.getElementById("saveStatus");
+   try{await navigator.clipboard.writeText(location.href);status.textContent="Enlace privado copiado. Guardalo en un lugar seguro para volver a consultar tu carta."}
+   catch(error){status.textContent="No pudimos copiarlo automáticamente. Copiá la dirección de esta página desde el navegador para conservar el acceso."}
+  });
+ }
 }
 async function request(action,extra){
  const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","apikey":APIKEY},body:JSON.stringify(Object.assign({action:action,reference:reference},extra||{}))});
@@ -392,10 +422,11 @@ async function init(){
    const raw=sessionStorage.getItem("alma_natal_direct");
    if(!raw)throw new Error("No encontramos los datos del formulario. Volvé a completarlos desde la página de la carta natal.");
    const data=JSON.parse(raw);
-   sessionStorage.removeItem("alma_natal_direct");
    if(!data.birth_date||!data.birth_city||!data.birth_country)throw new Error("Faltan datos de nacimiento. Volvé al formulario y completalos.");
    if(!data.birth_time_unknown&&(!Number.isFinite(Number(data.birth_latitude))||!Number.isFinite(Number(data.birth_longitude))))throw new Error("Faltan las coordenadas del lugar de nacimiento.");
-   render(calc(data));
+   const report=calc(data);
+   render(report);
+   sessionStorage.removeItem("alma_natal_direct");
    const status=document.getElementById("saveStatus");
    if(status)status.textContent="Informe generado correctamente.";
   }catch(error){showError(error.message||"No pudimos generar tu carta natal.");}
