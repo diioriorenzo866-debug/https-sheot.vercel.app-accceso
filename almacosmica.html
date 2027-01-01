@@ -478,6 +478,74 @@ body:before{background-image:linear-gradient(90deg,rgba(5,22,41,.9),rgba(7,31,55
 }
 </style>
 
+
+<style id="natal-cards-final-layout">
+/* Cartas natales: composición centrada e ilustraciones protagonistas */
+#carta .natal-options{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:34px!important;
+  width:min(100%,1040px)!important;
+  max-width:1040px!important;
+  margin:54px auto 12px!important;
+  padding:0 12px!important;
+  justify-content:center!important;
+  justify-items:stretch!important;
+  align-items:stretch!important;
+  text-align:center!important;
+  box-sizing:border-box!important;
+}
+#carta .natal-option{
+  display:flex!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:490px!important;
+  margin:0!important;
+  padding:0 32px 34px!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  text-align:center!important;
+  box-sizing:border-box!important;
+}
+#carta .natal-visual{
+  display:flex!important;
+  flex:0 0 285px!important;
+  width:calc(100% + 64px)!important;
+  height:285px!important;
+  margin:0 -32px 28px!important;
+  padding:12px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+  background:
+    radial-gradient(circle at 50% 48%,rgba(217,180,112,.18),transparent 48%),
+    radial-gradient(ellipse at 50% 50%,rgba(82,119,158,.24),transparent 72%),
+    linear-gradient(145deg,#101b31,#142d49 55%,#0a1c32)!important;
+  border-bottom:1px solid rgba(217,180,112,.34)!important;
+}
+#carta .natal-visual svg{
+  display:block!important;
+  width:min(100%,390px)!important;
+  height:250px!important;
+  max-width:100%!important;
+  flex:none!important;
+  overflow:visible!important;
+  filter:drop-shadow(0 0 22px rgba(217,180,112,.2))!important;
+}
+#carta .natal-option .glyph{font-size:28px!important;margin:0 0 12px!important;color:#e4c58b!important}
+#carta .natal-option h3{font-size:clamp(27px,3vw,36px)!important;margin:0 0 16px!important;text-align:center!important}
+#carta .natal-option p{max-width:39em!important;margin:0 auto!important;text-align:center!important;font-size:14px!important;line-height:1.85!important}
+#carta .natal-option .natal-link{margin-top:auto!important;padding-top:25px!important;text-align:center!important}
+@media(max-width:760px){
+  #carta .natal-options{grid-template-columns:minmax(0,1fr)!important;max-width:520px!important;gap:24px!important;margin-top:36px!important;padding:0 4px!important}
+  #carta .natal-option{min-height:0!important;padding:0 22px 28px!important}
+  #carta .natal-visual{flex-basis:245px!important;width:calc(100% + 44px)!important;height:245px!important;margin:0 -22px 24px!important}
+  #carta .natal-visual svg{height:215px!important;width:min(100%,340px)!important}
+  #carta .natal-option h3{font-size:30px!important}
+}
+</style>
+
 </head>
 <body><button class="alma-sound-toggle" id="almaSoundToggle" type="button" aria-pressed="false" aria-label="Activar música ambiental">♫ <span>Activar sonido</span></button>
 
