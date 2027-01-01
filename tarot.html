@@ -329,6 +329,15 @@ function buildSynthesis(){
  const caution=spread==="dinero"?"<p class='fine'>Esta lectura es reflexiva; no constituye asesoramiento financiero, contable, legal ni comercial y no garantiza resultados económicos.</p>":spread==="amor"?"<p class='fine'>El tarot no confirma pensamientos ajenos ni garantiza reconciliaciones o resultados sentimentales.</p>":"<p class='fine'>El tarot ofrece una perspectiva simbólica para reflexionar; no predice hechos inevitables ni sustituye tu criterio.</p>";
  return "<h2>Integración de tu tirada</h2>"+questionBlock+"<p><strong>Cartas que aparecieron:</strong> "+names.map(esc).join(" · ")+".</p><ul>"+positionSummary+"</ul>"+bridge+"<p><strong>Clave de cierre:</strong> "+esc(firstMeaning[0])+" abre la lectura y "+esc(lastMeaning[0])+" la cierra. El mensaje final no consiste en tomar una carta de forma aislada, sino en observar qué cambia entre el punto de partida y la tendencia que aparece.</p>"+practical+caution;
 }
+function consultationTopic(){
+ const q=questionText().toLowerCase();
+ if(spread==="amor"||/amor|pareja|v[ií]nculo|relaci[oó]n|ex |expareja|sentimental/.test(q))return "amor y vínculos";
+ if(spread==="dinero"||/dinero|plata|ingreso|deuda|ahorro|inversi[oó]n|negocio|emprendimiento|trabajo|empleo|profesi[oó]n|carrera|proyecto/.test(q))return "trabajo, proyectos y recursos";
+ if(/familia|madre|padre|hij[oa]s?|herman[oa]s?|hogar/.test(q))return "familia y entorno";
+ if(/decisi[oó]n|elegir|opci[oó]n|camino|cambio/.test(q))return "decisiones y cambios";
+ if(/salud|enfermedad|dolor|tratamiento|embarazo/.test(q))return "bienestar personal";
+ return "tu situación personal";
+}
 function positionLens(label){
  const lenses={
  "Energía de hoy":"Llevá este mensaje a tu día: observá qué situación merece atención y elegí una acción posible.",
@@ -352,11 +361,56 @@ function positionLens(label){
  };
  return lenses[label]||"Relacioná esta carta con el lugar que ocupa en tu consulta y con los hechos concretos que estás viviendo.";
 }
+function consultationReading(card,label){
+ const topic=consultationTopic(),q=questionText(),name=card.n.toLowerCase();
+ const suit=name.includes(" de copas")?"copas":name.includes(" de bastos")?"bastos":name.includes(" de espadas")?"espadas":name.includes(" de oros")?"oros":"arcano";
+ const lens={
+  amor:{copas:"Poné atención en lo que sentís, la reciprocidad y la disponibilidad emocional; no supongas lo que la otra persona piensa.",bastos:"Observá deseo, iniciativa y ritmo: distinguí el entusiasmo de los actos sostenidos.",espadas:"La comunicación, los silencios y los límites son centrales; buscá claridad sin anticipar respuestas ajenas.",oros:"Mir á la estabilidad, el cuidado cotidiano y la coherencia entre palabras y acciones.",arcano:"Leé el símbolo como una invitación a revisar tus elecciones, necesidades y límites afectivos."},
+  trabajo:{copas:"Considerá motivación, satisfacción y calidad de los vínculos; el clima emocional también influye en el trabajo.",bastos:"Relacioná el mensaje con iniciativa, creatividad, movimiento y capacidad de sostener un proyecto.",espadas:"Priorizá información, planificación, conversaciones claras y decisiones bien fundamentadas.",oros:"Poné el foco en recursos, organización, aprendizaje, constancia y resultados concretos.",arcano:"Tomá el arquetipo como una clave para revisar tu estrategia, responsabilidad y margen de acción."},
+  familia:{copas:"Observá necesidades afectivas, cuidado y reciprocidad entre las personas involucradas.",bastos:"Revisá tensiones, roles, iniciativa y maneras de expresar lo que cada integrante necesita.",espadas:"Puede ser importante hablar con claridad, escuchar y establecer límites respetuosos.",oros:"Atendé a la seguridad, las responsabilidades y los apoyos concretos disponibles.",arcano:"Considerá qué patrón familiar o aprendizaje personal puede estar pidiendo una mirada nueva."},
+  decision:{copas:"Contrastá cada opción con tus valores y necesidades emocionales, sin decidir sólo por impulso.",bastos:"Evaluá qué alternativa permite actuar y avanzar con energía realista.",espadas:"Reuní datos, distinguí hechos de temores y aclar á qué costo tiene cada opción.",oros:"Compará tiempos, recursos, estabilidad y consecuencias prácticas antes de elegir.",arcano:"Usá el símbolo para reconocer qué aprendizaje y responsabilidad trae cada camino."},
+  general:{copas:"Explorá emociones, vínculos, sensibilidad y aquello que necesitás expresar.",bastos:"Observá impulso, creatividad, iniciativa y energía disponible para actuar.",espadas:"Revisá ideas, conversaciones, dudas y decisiones que necesitan claridad.",oros:"Mirá cuerpo, recursos, hábitos, seguridad y pasos que pueden sostenerse en el tiempo.",arcano:"El arcano mayor amplía la mirada y señala un aprendizaje o cambio de perspectiva."}
+ };
+ const group=topic==="amor y vínculos"?"amor":topic==="trabajo, proyectos y recursos"?"trabajo":topic==="familia y entorno"?"familia":topic==="decisiones y cambios"?"decision":"general";
+ const qLine=q?" Tomando tu pregunta («"+q+"»),":" En relación con "+topic+",";
+ const reading=lens[group][suit]||lens.general.arcano;
+ return qLine+" en la posición «"+label+"», "+reading+" Esta carta aporta una perspectiva para reflexionar y elegir, no una certeza sobre hechos futuros.";
+}
+function moneyAdviceFor(card){
+ const idx=ARCANA.indexOf(card);
+ if(idx<22)return MONEY_GUIDANCE[idx]||"revisar prioridades, recursos y próximos pasos antes de comprometer dinero";
+ const n=card.n.toLowerCase();
+ const suit=n.includes("de bastos")?"bastos":n.includes("de copas")?"copas":n.includes("de espadas")?"espadas":"oros";
+ const rank=n.replace(" de "+suit,"");
+ const rankAdvice={
+  "As":"dar forma a una oportunidad y comprobar cómo ponerla en marcha",
+  "Dos":"equilibrar alternativas, tiempos y presupuesto antes de elegir",
+  "Tres":"buscar colaboración, capacitación y acuerdos claros",
+  "Cuatro":"ordenar y proteger recursos sin caer en rigidez",
+  "Cinco":"reconocer una dificultad y pedir apoyo antes de tomar decisiones apresuradas",
+  "Seis":"revisar el equilibrio entre dar, recibir, cobrar y compartir",
+  "Siete":"evaluar avances con paciencia y medir si el esfuerzo rinde",
+  "Ocho":"mejorar habilidades, procesos y constancia",
+  "Nueve":"reconocer logros y fortalecer la autonomía económica",
+  "Diez":"pensar en sostenibilidad, estabilidad y objetivos de largo plazo",
+  "Sota":"estudiar una posibilidad y empezar con pasos pequeños",
+  "Caballero":"avanzar con método, sin confundir velocidad con progreso",
+  "Reina":"administrar recursos con criterio, cuidado y visión práctica",
+  "Rey":"asumir liderazgo responsable y decidir con información suficiente"
+ };
+ const suitAdvice={
+  bastos:"dar impulso a una idea, iniciativa o proyecto y definir una meta medible",
+  copas:"revisar motivaciones, alianzas y satisfacción sin descuidar los números",
+  espadas:"verificar datos, negociar con claridad y ordenar un plan",
+  oros:"cuidar presupuesto, recursos, formación y constancia"
+ };
+ return (rankAdvice[rank]||"revisar el siguiente paso con prudencia")+"; "+suitAdvice[suit];
+}
 function reveal(btn,i){
  if(btn.classList.contains("open"))return;
  almaSound.effect("reveal");btn.classList.add("open");
- const x=cards[i],m=x.rev?x.card.rev:x.card.up,advice=spread==="dinero"?MONEY_GUIDANCE[ARCANA.indexOf(x.card)]:"";
- document.getElementById("txt"+i).innerHTML="<strong>"+esc(x.card.n)+(x.rev?" · invertida":"")+"</strong><b>"+esc(m[0])+".</b> "+esc(m[1])+"<p class=\"position-reading\"><b>En esta posición ("+esc(x.label)+"):</b> "+esc(positionLens(x.label))+"</p>"+(advice?'<p class="money-note"><b>En lo práctico:</b> '+(x.rev?"antes de avanzar, conviene ":"puede ser momento de ")+esc(advice)+".</p>":"");
+ const x=cards[i],m=x.rev?x.card.rev:x.card.up,advice=spread==="dinero"?moneyAdviceFor(x.card):"";
+ document.getElementById("txt"+i).innerHTML="<strong>"+esc(x.card.n)+(x.rev?" · invertida":"")+"</strong><b>"+esc(m[0])+".</b> "+esc(m[1])+"<p class=\"position-reading\"><b>En esta posición ("+esc(x.label)+"):</b> "+esc(positionLens(x.label))+" "+esc(consultationReading(x.card,x.label))+"</p>"+(advice?'<p class="money-note"><b>En lo práctico:</b> '+(x.rev?"antes de avanzar, conviene ":"puede ser momento de ")+esc(advice)+".</p>":"");
  if(cards.every((_,j)=>document.querySelector('[data-i="'+j+'"]').classList.contains("open")))document.getElementById("synthesis").innerHTML=buildSynthesis();
 }
 function deal(){almaSound.effect("shuffle");const grid=document.getElementById("fullGrid");grid.classList.add("shuffle");document.getElementById("synthesis").innerHTML="";const deck=ARCANA.slice().sort(()=>Math.random()-.5);cards=cfg.labels.map((label,i)=>({label,card:deck[i],rev:Math.random()<.3}));grid.innerHTML=cards.map((x,i)=>'<div class="slot"><div class="slot-label">'+esc(x.label)+'</div><button class="card" data-i="'+i+'"><span class="card-inner"><span class="back"><span class="card-sigil" aria-hidden="true"><svg viewBox="0 0 100 100" focusable="false"><circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="27"/><path d="M50 5 56 38 95 50 56 62 50 95 44 62 5 50 44 38Z"/><path d="M50 20 58 42 80 50 58 58 50 80 42 58 20 50 42 42Z"/><path d="M50 34 55 45 66 50 55 55 50 66 45 55 34 50 45 45Z"/><path d="M50 1v12M50 87v12M1 50h12M87 50h12M15.3 15.3l8.5 8.5m52.4 52.4 8.5 8.5m0-69.4-8.5 8.5M23.8 76.2l-8.5 8.5"/><circle cx="50" cy="50" r="4" class="sigil-core"/></svg></span></span><span class="front"><img class="spread-card-art" src="'+ARCANA_ART[ARCANA.indexOf(x.card)]+'" alt="'+esc(x.card.n)+(x.rev?" · invertida":"")+'" loading="lazy"></span></span></button><div class="slot-reading" id="txt'+i+'">Tocá para revelar esta carta.</div></div>').join("");grid.querySelectorAll(".card").forEach((b,i)=>b.onclick=()=>reveal(b,i));setTimeout(()=>grid.classList.remove("shuffle"),850)}
