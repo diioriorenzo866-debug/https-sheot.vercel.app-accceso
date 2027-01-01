@@ -1457,7 +1457,7 @@ async function openSign(index) {
   const note = $("#signEditorialNote");
   const requestId = (window.__almaSignRequest = (window.__almaSignRequest || 0) + 1);
   try {
-    const response = await fetch(`https://sigastra.com/api/v1/daily?lang=es&sign=${slug}`);
+    const response = await fetch(`https://sigastra.com/api/v1/daily?lang=es&sign=${slug}`, { cache: "no-store" });
     if (!response.ok) throw new Error("No se pudo consultar el horóscopo.");
     const data = await response.json();
     if (requestId !== window.__almaSignRequest) return;
