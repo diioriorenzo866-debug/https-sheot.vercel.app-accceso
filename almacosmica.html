@@ -342,6 +342,24 @@ body{position:relative;isolation:isolate}body:before{content:"";position:fixed;i
  #bienestar .ritual p{font-size:15px;line-height:1.75}
 }
 
+
+/* Corrección de superposición en el panel de respiración */
+#bienestar .breath-main{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(18px,2.5vw,30px)}
+#bienestar .breath-stage{height:auto;min-height:300px;padding:22px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;box-sizing:border-box}
+#bienestar .breath-circle{order:1;flex:0 0 170px}
+#bienestar .breath-label{order:2;position:static;display:block;width:100%;max-width:100%;font-size:clamp(17px,1.45vw,23px);line-height:1.25;text-align:center;white-space:normal;overflow-wrap:anywhere}
+#bienestar .breath-content{position:relative;z-index:1;min-width:0}
+#bienestar .breath-content .btn{position:relative;z-index:2}
+@media(max-width:900px){
+ #bienestar .breath-main{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+}
+@media(max-width:600px){
+ #bienestar .breath-main{grid-template-columns:1fr}
+ #bienestar .breath-stage{min-height:250px;padding:12px 0;gap:16px}
+ #bienestar .breath-circle{flex-basis:150px;width:150px;height:150px}
+ #bienestar .breath-label{font-size:21px}
+}
+
 </style>
 <style id="celestial-blue-tarot">
 #tarot .tt-card{background:linear-gradient(155deg,#183654 0%,#0c1d33 62%,#071426 100%);border-color:rgba(217,180,112,.52);box-shadow:inset 0 0 0 1px rgba(131,181,195,.07),0 16px 38px rgba(0,0,0,.22)}
