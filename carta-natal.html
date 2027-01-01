@@ -447,22 +447,6 @@ function showError(message){
  app.innerHTML='<div class="error"><p class="eyebrow">ALMA CÓSMICA</p><h1 style="font:500 42px Georgia,serif">No pudimos abrir tu carta</h1><p>'+esc(message)+'</p><a class="btn secondary" href="almacosmica.html">Volver al inicio</a></div>';
 }
 async function init(){
- const direct=new URLSearchParams(location.search).get("direct")==="1";
- if(direct){
-  try{
-   const raw=sessionStorage.getItem("alma_natal_direct");
-   if(!raw)throw new Error("No encontramos los datos del formulario. Volvé a completarlos desde la página de la carta natal.");
-   const data=JSON.parse(raw);
-   if(!data.birth_date||!data.birth_city||!data.birth_country)throw new Error("Faltan datos de nacimiento. Volvé al formulario y completalos.");
-   if(!data.birth_time_unknown&&(!Number.isFinite(Number(data.birth_latitude))||!Number.isFinite(Number(data.birth_longitude))))throw new Error("Faltan las coordenadas del lugar de nacimiento.");
-   const report=calc(data);
-   render(report);
-   sessionStorage.removeItem("alma_natal_direct");
-   const status=document.getElementById("saveStatus");
-   if(status)status.textContent="Informe generado correctamente.";
-  }catch(error){showError(error.message||"No pudimos generar tu carta natal.");}
-  return;
- }
  if(!/^[0-9a-f-]{36}$/i.test(reference)){showError("El enlace no contiene una referencia válida. Volvé a la página de tu compra.");return;}
  try{
   const data=await request("report");
