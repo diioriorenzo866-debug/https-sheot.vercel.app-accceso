@@ -342,6 +342,7 @@ function wheel(r){
  const cx=300,cy=300,outer=270,inner=205,mid=238,base=r.ascendant===null?0:r.ascendant;
  function xy(l,rad){const a=(180+l-base)*Math.PI/180;return[cx+rad*Math.cos(a),cy-rad*Math.sin(a)];}
  let s='<svg viewBox="0 0 600 600" role="img" aria-label="Rueda de carta natal con signos y posiciones planetarias"><circle cx="300" cy="300" r="270" fill="#101b3b" stroke="#d9b470" stroke-width="1.5"/><circle cx="300" cy="300" r="238" fill="none" stroke="#6d7fa6" stroke-width="1"/><circle cx="300" cy="300" r="205" fill="none" stroke="#d9b470" stroke-width="1"/><circle cx="300" cy="300" r="125" fill="none" stroke="#6d7fa6" stroke-width="1" opacity=".7"/>';
+ for(let d=0;d<360;d+=5){const major=d%30===0,p=xy(d,270),q=xy(d,major?254:261);s+='<line x1="'+p[0].toFixed(1)+'" y1="'+p[1].toFixed(1)+'" x2="'+q[0].toFixed(1)+'" y2="'+q[1].toFixed(1)+'" stroke="'+(major?"#e5bd70":"#7183a8")+'" stroke-width="'+(major?1.5:.65)+'" opacity="'+(major?1:.65)+'"/>'; }
  for(let i=0;i<12;i++){
   const a=i*30, p1=xy(a,205),p2=xy(a,270),pt=xy(a+15,250);
   s+='<line x1="'+p1[0].toFixed(1)+'" y1="'+p1[1].toFixed(1)+'" x2="'+p2[0].toFixed(1)+'" y2="'+p2[1].toFixed(1)+'" stroke="#6d7fa6" stroke-width="1"/>';
