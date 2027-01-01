@@ -7,42 +7,970 @@
 <meta name="description" content="Una guía complementaria de reflexología, contacto suave, respiración y descanso.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0b0f2e;--bone:#f8e7c4;--mute:#d3c8b6;--gold:#f0c46c;--line:rgba(240,196,108,.5);--sky:#83b5c3;--serif:'IM Fell English',Georgia,serif;--sans:'Montserrat',system-ui,sans-serif}
+:root{
+  --ink:#071a2d;--ink2:#0d2941;--ink3:#163a55;--bone:#f2eee5;--mute:#a8bdca;--gold:#c9a36b;--rose:#d58e91;--line:rgba(159,195,215,.18);--sky:#83b5c3;
+  --serif:'Cormorant Garamond', Georgia, serif;
+  --sans:'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 10% 80%,rgba(130,85,150,.35),transparent 45%),radial-gradient(ellipse at 90% 20%,rgba(60,80,170,.3),transparent 45%),var(--ink);color:var(--bone);font:400 15px/1.65 var(--sans)}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:radial-gradient(ellipse at 50% -12%,#153b58 0,transparent 48%),var(--ink);color:var(--bone);font:300 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
-.top{padding:20px 5vw;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{color:var(--gold);font:600 13px var(--sans);letter-spacing:.22em;text-decoration:none}
-.back{color:var(--mute);font-size:11px;letter-spacing:.12em;text-decoration:none;text-transform:uppercase}
-.back:hover{color:var(--gold)}
-.reflex-section{padding:64px 5vw 76px;max-width:1320px;margin:auto}
-.kicker{color:var(--gold);font:500 10px var(--sans);letter-spacing:.24em;text-transform:uppercase;margin:0 0 12px}
-h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;margin:0}
-h2{font-size:clamp(38px,5vw,64px);color:var(--gold);margin-bottom:14px}
-.intro{color:var(--mute);font-size:15px;max-width:58em;margin:0 0 30px}
-.reflex-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.reflex-card{padding:22px;border:1px solid rgba(240,196,108,.42);background:linear-gradient(145deg,rgba(20,26,69,.88),rgba(11,15,46,.94));box-shadow:inset 0 0 16px rgba(131,181,195,.035)}
-.reflex-number{display:block;margin:0 0 7px;color:var(--sky);font:500 9px var(--sans);letter-spacing:.15em}
-.reflex-card h3,.reflex-guide-copy h3{font-size:27px;color:var(--gold);margin-bottom:10px}
-.reflex-card p{font-size:12px;line-height:1.55;color:var(--mute);margin:0 0 8px}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.05;margin:0}
+p{margin:0}
+.glyph,.gl,.w-pl,.w-sign,.sym{font-variant-emoji:text}
+
+/* Cabecera */
+.top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 5vw;background:var(--ink);border-bottom:1px solid var(--line)}
+.top-message{padding:12px 5vw;text-align:center;color:var(--gold);font:400 14px/1.5 var(--serif);letter-spacing:.025em;background:linear-gradient(90deg,rgba(13,41,65,.96),rgba(7,26,45,.98));border-bottom:1px solid var(--line)}
+@media(max-width:600px){.top-message{padding:10px 5vw;font-size:13px}}
+.brand{font:600 13px var(--sans);letter-spacing:.24em;text-decoration:none;color:var(--gold)}
+.nav{display:flex;gap:24px}
+.nav a{text-decoration:none;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.nav a:hover{color:var(--bone)}
+
+/* Botones */
+.btn{display:inline-block;padding:15px 26px;border:1px solid var(--gold);color:var(--bone);background:transparent;font:500 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s}
+.btn:hover{background:rgba(217,180,112,.14)}
+.btn-primary{background:var(--gold);color:var(--ink)}
+.btn-primary:hover{background:#e6c383}
+
+/* Portada */
+.hero{min-height:calc(100vh - 66px);display:grid;grid-template-columns:1.05fr 1fr;gap:5vw;align-items:center;padding:8vh 5vw}
+.eyebrow{font:500 12px var(--sans);letter-spacing:.34em;color:var(--gold);margin:0 0 30px}
+.hero h1{font-size:clamp(68px,11.5vw,184px);font-weight:500;letter-spacing:.01em;line-height:.88}
+.lead{font-size:18px;color:var(--mute);max-width:32em;margin:34px 0 42px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-sky svg{display:block;width:100%;max-width:600px;height:auto;margin:0 auto;filter:drop-shadow(0 0 24px rgba(91,157,190,.12))}
+.caption{text-align:center;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-top:14px}
+
+/* Secciones */
+.section{padding:120px 5vw}
+.band{background:linear-gradient(135deg,rgba(16,48,72,.92),rgba(8,27,45,.96));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.section#carta{position:relative;isolation:isolate;overflow:hidden}.section#carta:after{content:"";position:absolute;z-index:-1;width:min(52vw,560px);aspect-ratio:1;right:-9vw;top:8%;border:1px solid rgba(201,163,107,.24);border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 42px,rgba(131,181,195,.13) 43px 44px),conic-gradient(from 12deg,transparent 0 8%,rgba(201,163,107,.16) 8.2% 8.4%,transparent 8.6% 25%,rgba(131,181,195,.13) 25.2% 25.4%,transparent 25.6% 50%);opacity:.65;pointer-events:none}
+.section > *{max-width:1280px;margin-left:auto;margin-right:auto}
+.section > .intro{margin-left:0}
+.kicker{font:500 11px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+h2{font-size:clamp(44px,5.6vw,80px);margin-bottom:20px}
+.intro{color:var(--mute);max-width:40em;font-size:17px;margin-bottom:56px}
+
+/* Pilares */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pillar{border:1px solid var(--line);padding:44px 36px;background:linear-gradient(145deg,rgba(18,51,75,.9),rgba(8,27,45,.92));position:relative;overflow:hidden}.pillar:after{content:"";position:absolute;width:210px;height:210px;right:-125px;top:-125px;border:1px solid rgba(201,163,107,.22);border-radius:50%;box-shadow:0 0 0 18px rgba(131,181,195,.035),0 0 0 38px rgba(201,163,107,.035);pointer-events:none}
+.pillar .glyph{font-size:34px;color:var(--gold);margin-bottom:22px;line-height:1}
+.pillar h3{font-size:38px;margin-bottom:14px}
+.pillar p{color:var(--mute)}
+  .natal-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;width:min(100%,980px);margin:42px auto 0;text-align:center;align-items:stretch}
+  .natal-option{display:flex;flex-direction:column;align-items:center;padding:0 30px 30px;border:1px solid rgba(201,163,107,.34);background:linear-gradient(155deg,rgba(18,48,70,.96),rgba(7,26,45,.98));position:relative;text-decoration:none;transition:border-color .25s,transform .25s,box-shadow .25s;overflow:hidden}
+  .natal-option:hover{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 18px 48px rgba(0,0,0,.24)}
+  .natal-visual{width:calc(100% + 60px);height:220px;margin:0 -30px 26px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at center,rgba(117,88,130,.25),transparent 68%),linear-gradient(135deg,#101f36,#172c43 55%,#0b1b30);border-bottom:1px solid rgba(201,163,107,.24)}
+  .natal-visual svg{height:190px;width:min(90%,340px);filter:drop-shadow(0 0 18px rgba(201,163,107,.12))}
+  .natal-option .natal-link{display:inline-block;margin-top:auto;padding-top:22px;color:var(--gold);font:500 10px var(--sans);letter-spacing:.12em;text-transform:uppercase}
+  .natal-option .glyph{font-size:25px;color:var(--gold);margin:0 0 10px;line-height:1}
+  .natal-option h3{font:500 32px/1.08 var(--serif);margin:0 0 14px;color:var(--bone)}
+  .natal-option p{margin:0;color:var(--mute);font-size:13px;line-height:1.8;max-width:38em}
+  .natal-cta{margin:30px 0 0;text-align:center}
+  @media(max-width:760px){.natal-options{grid-template-columns:minmax(0,1fr);max-width:520px;gap:20px}.natal-option{padding:0 22px 26px}.natal-visual{width:calc(100% + 44px);height:190px;margin:0 -22px 22px}.natal-visual svg{height:165px}.natal-option h3{font-size:29px}}
+
+
+
+/* Ilustración editorial de carta astral */
+.natal-chart-art{position:relative;max-width:1120px;margin:38px auto 48px;overflow:hidden;border:1px solid rgba(217,180,112,.38);background:radial-gradient(ellipse at 72% 48%,rgba(104,75,119,.32),transparent 52%),linear-gradient(125deg,rgba(20,13,29,.98),rgba(39,28,50,.96));box-shadow:0 22px 70px rgba(0,0,0,.22)}
+.natal-chart-art:after{content:"";position:absolute;inset:12px;border:1px solid rgba(217,180,112,.16);pointer-events:none}
+.natal-chart-art svg{display:block;width:100%;height:auto;max-height:480px}
+.natal-chart-art .chart-caption{position:absolute;left:5%;top:50%;transform:translateY(-50%);width:28%;z-index:1;color:var(--bone);pointer-events:none}
+.natal-chart-art .chart-caption small{display:block;color:var(--gold);font:500 9px var(--sans);letter-spacing:.32em;margin-bottom:16px}
+.natal-chart-art .chart-caption strong{display:block;font:500 clamp(27px,4vw,52px)/.98 var(--serif);letter-spacing:.015em}
+.natal-chart-art .chart-caption span{display:block;margin-top:16px;color:var(--mute);font:300 10px/1.8 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+@media(max-width:650px){.natal-chart-art{margin:28px auto 36px}.natal-chart-art svg{min-height:270px}.natal-chart-art .chart-caption{left:5%;top:12%;transform:none;width:42%}.natal-chart-art .chart-caption small{font-size:7px;margin-bottom:8px}.natal-chart-art .chart-caption strong{font-size:27px}.natal-chart-art .chart-caption span{font-size:8px;margin-top:8px}.natal-chart-art:after{inset:7px}}
+
+/* Tarot · tarjetas de acceso a las tiradas */
+/* Tarot · tarjetas de acceso a las tiradas */
+.tt-card-art{display:block;width:100%;max-width:240px;height:170px;overflow:visible;filter:drop-shadow(0 5px 9px rgba(0,0,0,.35))}
+.tt-card-art rect[stroke="#f28a24"]{filter:drop-shadow(0 0 2px rgba(242,138,36,.35))}
+.tt-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:1200px;margin:34px auto 48px}
+.tt-card{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;padding:28px 22px 26px;border:1px solid rgba(217,180,112,.35);background:linear-gradient(160deg,#2a1f35,#17111f);color:#f3ece0;transition:transform .25s,border-color .25s,box-shadow .25s}
+.tt-card:hover{transform:translateY(-5px);border-color:#d9b470;box-shadow:0 16px 38px rgba(0,0,0,.2)}
+.tt-card-art{display:block;width:100%;max-width:240px;height:170px;overflow:visible;filter:drop-shadow(0 5px 9px rgba(0,0,0,.35))}
+.tt-card h3{margin:18px 0 8px;font:500 29px/1.05 var(--serif);color:#f3ece0}
+.tt-card p{flex:1;margin:0 0 18px;font-size:13px;line-height:1.7;color:#cfc4d6}
+.tt-meta{margin:0 0 20px;color:#d9b470;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.tt-btn{display:inline-block;padding:13px 22px;border:1px solid #d9b470;background:transparent;color:#d9b470;text-decoration:none;font:500 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;transition:background .2s,color .2s}
+.tt-btn:hover,.tt-btn:focus-visible{background:#d9b470;color:#17111f}
+@media(max-width:980px){.tt-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px;gap:18px}}
+@media(max-width:600px){.tt-grid{grid-template-columns:1fr;max-width:480px;gap:16px}.tt-card{padding:24px 20px}.tt-card-art{height:150px;max-width:220px}}
+
+.tirada{display:flex;flex-wrap:wrap;gap:28px 22px;justify-content:center;min-height:320px}
+.slot{width:180px;text-align:center}
+.slot-label{font:500 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.tcard{perspective:1100px;width:180px;height:300px;cursor:pointer;background:none;border:0;padding:0;display:block;margin:0 auto}
+.tcard-in{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.tcard.is-open .tcard-in{transform:rotateY(180deg)}
+.face,.back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px 14px}
+.back{background:radial-gradient(circle at 50% 50%,rgba(217,180,112,.22) 0 14%,transparent 15%),repeating-linear-gradient(45deg,rgba(217,180,112,.09) 0 2px,transparent 2px 12px),#33233f;justify-content:center}
+.back span{font-size:34px;color:var(--gold)}
+.face{background:var(--bone);color:var(--ink);transform:rotateY(180deg)}
+.face .rom{font:600 15px var(--serif);letter-spacing:.14em}
+.face .sym{font-size:58px;color:#8a4f3a;line-height:1}
+.face .nm{font:600 23px/1.05 var(--serif)}
+.face .st{font:500 9px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#6b5a6e}
+.face.rev .sym{transform:rotate(180deg)}
+.slot-text{margin-top:18px;font-size:14px;color:var(--mute);min-height:6.5em;text-align:left;line-height:1.55}
+.slot-text strong{display:block;font:500 24px/1.1 var(--serif);color:var(--bone);margin-bottom:4px}
+
+/* Tirada interactiva de arcanos mayores */
+.arcana-draw{max-width:1100px;margin:38px auto 70px;padding:30px;border:1px solid var(--line);background:rgba(16,10,24,.45)}
+.arcana-controls{display:flex;justify-content:center;align-items:end;gap:14px;flex-wrap:wrap}
+.arcana-controls label{display:grid;gap:8px;text-align:left;color:var(--mute);font-size:11px;letter-spacing:.08em}
+.arcana-controls select{min-width:260px;padding:14px;background:var(--ink2);border:1px solid var(--gold);color:var(--bone);font:inherit}
+.arcana-hint{color:var(--mute);font-size:13px;margin:25px 0 20px}
+.arcana-deck{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:12px}
+.arcana-back{min-height:142px;height:158px;width:calc(100% + 10px);justify-self:center;padding:0;border:0;background:transparent;color:var(--gold);cursor:pointer;position:relative;perspective:900px;transition:transform .25s;overflow:visible}
+.arcana-back:hover:not(:disabled){transform:translateY(-5px)}
+.arcana-card-inner{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.arcana-back.is-flipped .arcana-card-inner{transform:rotateY(180deg)}
+.arcana-card-back,.arcana-card-front{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1px solid rgba(217,180,112,.75);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.arcana-card-back{background:radial-gradient(circle at center,rgba(217,180,112,.18),transparent 48%),repeating-linear-gradient(45deg,rgba(217,180,112,.07) 0 2px,transparent 2px 9px),#30213b}
+.arcana-card-back:before,.arcana-card-front:before{content:"";position:absolute;inset:7px;border:1px solid rgba(217,180,112,.4);pointer-events:none}
+.arcana-card-back{font-size:32px}
+.arcana-card-front{transform:rotateY(180deg);padding:0;background:#1d1424;overflow:hidden}.arcana-card-art{position:relative;display:flex;width:100%;height:100%;min-height:0;flex-direction:column;align-items:center;justify-content:space-between;overflow:hidden;padding:12px 7px 9px;background:radial-gradient(ellipse at 50% 42%,rgba(126,83,117,.32),transparent 54%),linear-gradient(155deg,#21172c,#100e1b 72%);color:#e6c98f;text-align:center}
+.arcana-card-art:before{content:"";position:absolute;inset:6px;border:1px solid rgba(217,180,112,.42);pointer-events:none}
+.arcana-art-roman{position:relative;z-index:1;font:500 12px/1 Georgia,serif;letter-spacing:.1em}
+.arcana-art-orbit{position:relative;display:grid;place-items:center;width:70%;max-width:86px;aspect-ratio:1}
+.arcana-art-orbit svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgba(217,180,112,.7);stroke-width:1.2}
+.arcana-art-orbit .art-core{fill:#d9b470;stroke:none}
+.arcana-art-glyph{position:relative;color:#f0d49a;font:400 35px/1 Georgia,serif;text-shadow:0 0 12px rgba(217,180,112,.35)}
+.arcana-art-name{position:relative;z-index:1;max-width:100%;color:#f3ece0;font:500 11px/1.05 Georgia,serif}
+
+
+.arcana-back.is-reversed .arcana-card-front{transform:rotateY(180deg)}
+.arcana-back:disabled{cursor:default}
+.arcana-back.selected{filter:drop-shadow(0 5px 12px rgba(217,180,112,.25))}
+.arcana-back.selected:after{content:"✓";position:absolute;right:5px;top:3px;z-index:3;color:var(--gold);font-size:13px;text-shadow:0 1px 4px #1d1424}
+.arcana-deck.shuffling .arcana-back{animation:arcanaShuffle .65s ease both}
+@media(max-width:520px){.arcana-deck{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.arcana-back{height:132px;min-height:132px}.arcana-card-symbol{font-size:34px}.arcana-card-name{font-size:14px}}
+.arcana-deck.shuffling .arcana-back{animation:arcanaShuffle .65s ease both}
+@keyframes arcanaShuffle{0%{transform:translateY(0) rotate(0)}30%{transform:translateY(-15px) rotate(-4deg)}65%{transform:translateY(7px) rotate(3deg)}100%{transform:translateY(0) rotate(0)}}
+.arcana-finish{display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap;margin-top:28px;color:var(--gold);font-size:12px}
+
+.arcana-finish button:disabled{opacity:.4;cursor:not-allowed}.arcana-library{padding-top:36px;border-top:1px solid var(--line)}
+.arcana-library h3{font:500 36px var(--serif);margin:0 0 8px}
+@media(max-width:600px){.arcana-draw{padding:18px 12px}.arcana-controls{align-items:stretch}.arcana-controls label,.arcana-controls select,.arcana-controls .btn{width:100%;min-width:0}.arcana-deck{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.arcana-back{min-height:112px}}
+/* Arcanos */
+.arcana-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.arc{background:var(--ink);border:1px solid var(--line);padding:18px 16px;text-align:left;color:var(--bone);cursor:pointer;min-height:182px;display:flex;flex-direction:column;justify-content:space-between;font:inherit;transition:border-color .2s}
+.arc:hover{border-color:var(--gold)}
+.arc .rom{font:500 11px var(--sans);letter-spacing:.2em;color:var(--mute)}
+.arc .gl{font-size:30px;color:var(--gold);line-height:1}
+.arc .nm{font:500 23px/1.05 var(--serif)}
+.modal{position:fixed;inset:0;background:rgba(10,6,14,.8);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal[hidden]{display:none}
+.modal-card{background:var(--ink2);border:1px solid var(--gold);max-width:780px;width:100%;max-height:90vh;overflow:auto;padding:52px 48px;position:relative}
+.modal-close{position:absolute;top:10px;right:16px;background:none;border:0;color:var(--bone);font-size:34px;cursor:pointer;line-height:1}
+.m-rom{font:500 12px var(--sans);letter-spacing:.3em;color:var(--gold)}
+.modal h3{font-size:clamp(44px,6vw,64px);margin:10px 0 0}
+.m-glyph{font-size:28px;color:var(--gold);margin-top:6px}
+.modal-cols{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:30px}
+.modal-cols h4{font:500 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.modal-cols .kw{font:500 26px/1.1 var(--serif);margin-bottom:8px}
+.modal-cols p{color:var(--mute);font-size:15px}
+
+/* Signos */
+.signs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.sign{min-width:0;background:var(--ink);border:1px solid var(--line);padding:10px 8px;color:var(--bone);cursor:pointer;text-align:center;transition:border-color .2s,background .2s,transform .2s}
+.sign:hover,.sign:focus-visible{border-color:var(--gold);background:var(--ink2);transform:translateY(-2px);outline:none}
+.sign .gl{display:block;font-size:26px;color:var(--gold);line-height:1.1}
+.sign h3{font:500 19px/1.1 var(--serif);margin:4px 0 0;color:var(--bone)}
+.sign .meta,.sign .kw,.sign p{display:none}
+.sign-horoscope{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.sign-horoscope h4{font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+.sign-horoscope p{color:var(--mute);font-size:15px;line-height:1.8;white-space:pre-line}
+.sign-credit-line{margin:10px 0 0;color:var(--mute);font:400 10px var(--sans);letter-spacing:.1em;text-align:right}.sign-credit-line a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.sign-credit{display:inline-block;margin-top:14px;color:var(--ink)!important;font:500 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px}
+.sign-editorial-intro{color:var(--bone);font:italic 400 22px/1.55 var(--serif);margin:0 0 18px}.sign-editorial-note{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}.sign-personality-note{background:transparent!important;box-shadow:none!important}.sign-editorial-note h4{font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}.sign-editorial-note p{color:var(--mute);font-size:14px;line-height:1.8}.sign-editorial-note .sign-question{margin-top:12px}.sign-editorial-note .sign-question strong{color:var(--bone)}.sign-credit{font-size:9px;letter-spacing:.04em;text-transform:none;opacity:.75}
+.sign-loading{color:var(--mute);font-size:14px;margin-top:22px}
+@media(max-width:760px){.signs{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.sign{padding:9px 5px}.sign .gl{font-size:25px}.sign h3{font-size:18px}}
+@media(max-width:420px){.signs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.sign{padding:8px 4px}.sign .gl{font-size:23px}.sign h3{font-size:17px}}
+
+
+/* Bienestar */
+.rituals{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.ritual{border-top:2px solid;padding-top:26px}
+.ritual .el{font:500 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.ritual h3{font-size:32px;margin-bottom:12px}
+.ritual p{color:var(--mute);font-size:15px}
+.el-fuego{border-color:#e39a86}
+.el-tierra{border-color:#a9b98a}
+.el-aire{border-color:#cfc4e0}
+.el-agua{border-color:#8fb3b0}
+.breath{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:110px}
+.breath-stage{height:380px;display:flex;align-items:center;justify-content:center;position:relative}
+.breath-circle{width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(217,180,112,.55),rgba(217,180,112,.08) 70%);border:1px solid var(--gold);transform:scale(.7);transition:transform .8s ease-in-out}
+.breath-label{position:absolute;bottom:0;font:500 32px var(--serif);color:var(--gold)}
+.breath h3{font-size:clamp(40px,4.4vw,60px);margin-bottom:16px}
+.breath p{color:var(--mute);margin-bottom:28px;max-width:32em}
+.prompts{list-style:none;padding:0;margin:28px 0 0}
+.prompts li{padding:20px 0;border-bottom:1px solid var(--line);font:500 25px/1.3 var(--serif)}
+
+/* Pie */
+.foot{padding:90px 5vw 56px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
+.foot .q{font:italic 400 38px/1.2 var(--serif);max-width:22em;margin-bottom:18px}
+.foot .tag{font:500 11px var(--sans);letter-spacing:.3em;color:var(--gold)}
+.foot-contact{margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.foot-contact h3{font:500 24px var(--serif);color:var(--gold);margin:0 0 14px}
+.foot-contact p{margin:8px 0;color:var(--bone);font-size:14px}
+.foot-contact a{color:var(--bone);text-decoration:none}
+.foot-contact a:hover{color:var(--gold)}
+.foot small{display:block;color:var(--mute);font-size:12px;max-width:42em;margin-top:10px}
+
+/* Responsive */
+@media (max-width:1080px){
+  .hero{grid-template-columns:1fr;text-align:left}
+  .hero-sky{max-width:560px;width:100%;margin:0 auto}
+  .pillars{grid-template-columns:1fr}
+  .form{grid-template-columns:1fr 1fr}
+  .form .btn{grid-column:1/-1;width:100%}
+  .res-top{grid-template-columns:1fr}
+  .spreads{grid-template-columns:1fr}
+  .rituals{grid-template-columns:1fr 1fr}
+  .breath{grid-template-columns:1fr;gap:40px}
+  .foot{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+  .top{flex-wrap:wrap;padding:14px 5vw}
+  .nav{width:100%;overflow-x:auto;gap:18px;padding-bottom:2px}
+  .nav a{white-space:nowrap}
+}
+@media (max-width:600px){
+  .section{padding:84px 5vw}
+  .form{grid-template-columns:1fr;padding:24px}
+  .res-cards{grid-template-columns:1fr}
+  .lectura-carta{grid-template-columns:1fr}
+  .rituals{grid-template-columns:1fr}
+  .modal-cols{grid-template-columns:1fr;gap:26px}
+  .modal-card{padding:40px 26px}
+  .tcard{width:150px;height:250px}
+  .slot{width:150px}
+  .tirada{gap:24px 14px}
+  table{font-size:14px}
+  th,td{padding:12px 6px}
+  .tg{width:22px}
+}
+
+/* Rueda astrológica */
+.w-out{fill:none;stroke:var(--gold);stroke-width:1.5}
+.w-band{fill:var(--ink2);stroke:rgba(217,180,112,.55);stroke-width:1}
+.w-inner{fill:var(--ink);stroke:rgba(243,236,224,.18);stroke-width:1}
+.w-line{stroke:rgba(217,180,112,.5);stroke-width:1}
+.w-cusp{stroke:rgba(243,236,224,.22);stroke-width:1}
+.w-asc{stroke:var(--gold);stroke-width:2.2}
+.w-asp{stroke-width:1.1;opacity:.75}
+.w-asp.pos{stroke:#8fb3b0}
+.w-asp.neg{stroke:var(--rose)}
+.w-asp.neu{stroke:var(--gold)}
+.w-sign{font-size:26px;fill:var(--gold);font-family:var(--sans)}
+.w-pl{font-size:26px;fill:var(--bone);font-family:var(--sans)}
+.w-deg{font-size:12px;fill:var(--mute);font-family:var(--sans)}
+.w-house{font-size:13px;fill:var(--mute);font-family:var(--sans)}
+.w-axis{font:600 15px var(--sans);fill:var(--gold);letter-spacing:.06em}
+.w-pl,.w-sign,.gl,.glyph,.sym,.m-glyph,.tg{font-family:'Apple Symbols','Segoe UI Symbol','Noto Sans Symbols 2','DejaVu Sans',var(--sans),sans-serif}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.18;background:radial-gradient(circle at 14% 18%,rgba(217,180,112,.55) 0 1px,transparent 2px),radial-gradient(circle at 82% 28%,rgba(131,181,195,.55) 0 1px,transparent 2px),radial-gradient(circle at 68% 78%,rgba(217,180,112,.45) 0 1px,transparent 2px);background-size:190px 170px,260px 230px,330px 290px}
+/* Shared celestial chart motif — inspired by the supplied natal-chart artwork. */
+body{position:relative;isolation:isolate}body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(90deg,rgba(29,20,36,.88),rgba(29,20,36,.56) 50%,rgba(29,20,36,.88)),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20720%20720%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22g%22%3E%3Cstop%20stop-color%3D%22%23d9b470%22%20stop-opacity%3D%22.09%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231d1424%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%22360%22%20cy%3D%22360%22%20r%3D%22350%22%20fill%3D%22url(%23g)%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23d9b470%22%3E%3Ccircle%20cx%3D%22360%22%20cy%3D%22360%22%20r%3D%22320%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22360%22%20cy%3D%22360%22%20r%3D%22290%22%2F%3E%3Ccircle%20cx%3D%22360%22%20cy%3D%22360%22%20r%3D%22230%22%2F%3E%3Ccircle%20cx%3D%22360%22%20cy%3D%22360%22%20r%3D%22170%22%20opacity%3D%22.6%22%2F%3E%3C%2Fg%3E%3Cg%20stroke%3D%22%2383b5c3%22%20stroke-width%3D%221.5%22%20opacity%3D%22.7%22%3E%3Cpath%20d%3D%22M360%2040V680M40%20360H680M134%20134L586%20586M586%20134L134%20586M200%2063L520%20657M520%2063L200%20657M63%20200L657%20520M657%20200L63%20520%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23d9b470%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2239%22%20text-anchor%3D%22middle%22%3E%3Ctext%20x%3D%22360%22%20y%3D%2290%22%3E%E2%99%88%3C%2Ftext%3E%3Ctext%20x%3D%22495%22%20y%3D%22125%22%3E%E2%99%89%3C%2Ftext%3E%3Ctext%20x%3D%22590%22%20y%3D%22225%22%3E%E2%99%8A%3C%2Ftext%3E%3Ctext%20x%3D%22630%22%20y%3D%22375%22%3E%E2%99%8B%3C%2Ftext%3E%3Ctext%20x%3D%22570%22%20y%3D%22525%22%3E%E2%99%8C%3C%2Ftext%3E%3Ctext%20x%3D%22430%22%20y%3D%22635%22%3E%E2%99%8D%3C%2Ftext%3E%3Ctext%20x%3D%22275%22%20y%3D%22635%22%3E%E2%99%8E%3C%2Ftext%3E%3Ctext%20x%3D%22130%22%20y%3D%22525%22%3E%E2%99%8F%3C%2Ftext%3E%3Ctext%20x%3D%2290%22%20y%3D%22375%22%3E%E2%99%90%3C%2Ftext%3E%3Ctext%20x%3D%22130%22%20y%3D%22225%22%3E%E2%99%91%3C%2Ftext%3E%3Ctext%20x%3D%22225%22%20y%3D%22125%22%3E%E2%99%92%3C%2Ftext%3E%3Ctext%20x%3D%22360%22%20y%3D%22360%22%20font-size%3D%2218%22%3E%E2%9C%A6%3C%2Ftext%3E%3C%2Fg%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23d58e91%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22M205%20245L505%20470L255%20520L470%20205Z%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%2383b5c3%22%3E%3Ccircle%20cx%3D%22205%22%20cy%3D%22245%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%22505%22%20cy%3D%22470%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%22255%22%20cy%3D%22520%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%22470%22%20cy%3D%22205%22%20r%3D%225%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%2383b5c3%22%20opacity%3D%22.8%22%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22620%22%20cy%3D%22100%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22620%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%22610%22%20r%3D%223%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-position:center,center 48%;background-repeat:no-repeat;background-size:cover,min(82vw,900px) auto;opacity:.42}body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.18;background-image:radial-gradient(circle at 12% 22%,#d9b470 0 1px,transparent 2px),radial-gradient(circle at 78% 31%,#83b5c3 0 1px,transparent 2px),radial-gradient(circle at 63% 78%,#d9b470 0 1px,transparent 2px);background-size:230px 210px,310px 270px,370px 330px}
+
+/* Separación compacta entre Astrología y Bienestar: 8 cm aprox. */
+#signos{padding-bottom:40px}
+#bienestar{padding-top:40px}
+
+/* Audio ambiental Alma Cósmica */
+.alma-sound-toggle{position:fixed;right:22px;bottom:22px;z-index:90;display:flex;align-items:center;gap:9px;padding:11px 15px;border:1px solid var(--gold,#d9b470);background:rgba(29,20,36,.94);color:var(--bone,#f3ece0);font:500 10px/1.2 Montserrat, sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.28);backdrop-filter:blur(10px)}
+.alma-sound-toggle:hover{border-color:#f0d49a}.alma-sound-toggle[aria-pressed="true"]{color:var(--gold,#d9b470)}
+@media(max-width:600px){.alma-sound-toggle{right:12px;bottom:12px;padding:10px 12px;font-size:9px}}
+.alma-sound-toggle{position:fixed;right:22px;bottom:22px;z-index:1000;padding:12px 16px;border:1px solid rgba(217,180,112,.65);border-radius:999px;background:rgba(29,20,36,.96);color:#f3ece0;font:500 10px/1.2 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.35);backdrop-filter:blur(10px)}.alma-sound-toggle:hover{border-color:#f0d49a}.alma-sound-toggle[aria-pressed="true"]{color:#d9b470}@media(max-width:600px){.alma-sound-toggle{right:12px;bottom:12px;padding:11px 13px;font-size:9px}}\n/* Cartas propias del mazo Alma Cósmica */\n.back{background:url("/assets/tarot1/dorso.webp") center/cover no-repeat!important}\n.back span{display:none}\n.face{padding:0!important;overflow:hidden}\n.face-card-art{display:block;width:100%;height:100%;object-fit:cover;object-position:center;background:#071426}\n.face.rev .face-card-art{transform:rotate(180deg)}\n.arcana-card-back{background:url("/assets/tarot1/dorso.webp") center/cover no-repeat!important;font-size:0!important}\n.arcana-card-art{display:block!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center!important;background:#071426!important;padding:0!important;border:0!important}
+/* Proporción editorial original 1044×1800: marco completo sin recortes. */
+.tcard{height:auto!important;aspect-ratio:29/50!important}
+.arcana-back{height:auto!important;min-height:0!important;aspect-ratio:29/50!important}
+/* Las 22 cartas crecen 2 px sin modificar la grilla ni el encuadre. */
+.arcana-deck .arcana-back{width:calc(100% + 2px)!important;margin-left:-1px!important;margin-right:-1px!important}
+.back,.arcana-card-back{background-size:100% 100%!important}\n
+
+
+#tarot .tt-card{background:linear-gradient(155deg,#183654 0%,#0c1d33 62%,#071426 100%);border-color:rgba(217,180,112,.52);box-shadow:inset 0 0 0 1px rgba(131,181,195,.07),0 16px 38px rgba(0,0,0,.22)}
+#tarot .tt-card:hover{border-color:#d9b470;box-shadow:0 18px 42px rgba(0,0,0,.34),0 0 22px rgba(131,181,195,.1)}
+#tarot .tt-card h3{color:#e8edf1}
+#tarot .tt-card p{color:#b6c7d5}
+#tarot .tt-meta{color:#e2c17d}
+#tarot .tt-btn{border-color:#d9b470;color:#e2c17d}
+#tarot .tt-btn:hover,#tarot .tt-btn:focus-visible{background:#d9b470;color:#08172a}
+.arcana-card-back{background:radial-gradient(ellipse at 50% 45%,rgba(131,181,195,.2),transparent 52%),linear-gradient(145deg,#183654,#09172b 68%,#071426)!important;color:#d9b470!important;border-color:rgba(217,180,112,.85)!important}
+.arcana-card-back:after{border-color:rgba(217,180,112,.55)!important;outline:1px solid rgba(131,181,195,.18);outline-offset:4px}
+.arcana-card-front{background:#0b1c32!important;border-color:#d9b470!important}
+.arcana-card-art{background:radial-gradient(ellipse at 50% 42%,rgba(54,111,145,.38),transparent 56%),linear-gradient(155deg,#183654,#09172b 72%)!important;color:#e8c982!important}
+.arcana-card-art:before{border-color:rgba(217,180,112,.55)!important}
+.arcana-art-orbit svg{stroke:rgba(131,181,195,.82)!important}
+.arcana-art-glyph{color:#e2c17d!important;text-shadow:0 0 14px rgba(131,181,195,.38)!important}
+.arcana-art-name{color:#e8edf1!important}
+
+
+
+.arcana-card-back{
+  position:absolute!important;isolation:isolate;overflow:hidden;
+  background:
+    radial-gradient(ellipse at center,rgba(226,193,125,.19) 0 2%,transparent 2.8% 14%,rgba(131,181,195,.12) 14.5% 15%,transparent 15.8% 27%,rgba(226,193,125,.15) 27.5% 28%,transparent 29%),
+    repeating-conic-gradient(from 22.5deg at 50% 50%,rgba(226,193,125,.11) 0deg 1deg,transparent 1deg 15deg),
+    radial-gradient(ellipse at 50% 45%,#183654 0%,#0b1c32 66%,#071426 100%)!important;
+  border:1px solid #d9b470!important;
+  box-shadow:inset 0 0 0 3px rgba(7,20,38,.9),inset 0 0 0 4px rgba(217,180,112,.48),inset 0 0 22px rgba(131,181,195,.16);
+}
+.arcana-card-back:before{
+  content:"";position:absolute;inset:8px!important;
+  border:1px solid rgba(226,193,125,.78)!important;
+  outline:1px solid rgba(131,181,195,.3);outline-offset:3px;
+  background:
+    linear-gradient(45deg,transparent 46%,rgba(226,193,125,.5) 49%,transparent 52%) top left/12px 12px no-repeat,
+    linear-gradient(-45deg,transparent 46%,rgba(226,193,125,.5) 49%,transparent 52%) top right/12px 12px no-repeat,
+    linear-gradient(-45deg,transparent 46%,rgba(226,193,125,.5) 49%,transparent 52%) bottom left/12px 12px no-repeat,
+    linear-gradient(45deg,transparent 46%,rgba(226,193,125,.5) 49%,transparent 52%) bottom right/12px 12px no-repeat;
+  pointer-events:none;z-index:1;
+}
+.arcana-card-back:after{
+  content:"✦";position:absolute;left:50%;top:50%;
+  width:42px;height:42px;display:grid;place-items:center;
+  transform:translate(-50%,-50%);border:1px solid rgba(226,193,125,.8);
+  border-radius:50%;color:#f0d49a;font:28px/1 Georgia,serif;
+  text-shadow:0 0 12px rgba(131,181,195,.75),0 -43px 0 rgba(226,193,125,.9),0 43px 0 rgba(226,193,125,.9),43px 0 0 rgba(226,193,125,.9),-43px 0 0 rgba(226,193,125,.9);
+  box-shadow:0 0 0 5px rgba(217,180,112,.1),0 0 18px rgba(131,181,195,.25);
+  pointer-events:none;z-index:2;
+}
+@media(prefers-reduced-motion:no-preference){
+  .arcana-back:hover:not(:disabled) .arcana-card-back{filter:brightness(1.13)}
+}
+
+
+
+/* Barajado manual tipo riffle: dos mitades se cortan, se intercalan y se cuadran */
+.arcana-deck.shuffling{position:relative;isolation:isolate}
+.arcana-deck.shuffling .arcana-back{
+  z-index:2;transform-origin:50% 88%;
+  animation:almaCosmicShuffle 1.85s cubic-bezier(.22,.72,.2,1) var(--shuffle-delay,0ms) both;
+  will-change:transform,filter;
+}
+.arcana-deck.shuffling .arcana-back:nth-child(odd){z-index:3}
+@keyframes almaCosmicShuffle{
+  0%{transform:translate3d(0,0,0) rotate(0) scale(1);filter:brightness(1)}
+  14%{transform:translate3d(0,-17px,0) rotate(var(--packet-tilt)) scale(1.035);filter:brightness(1.12)}
+  34%{transform:translate3d(var(--packet-x),var(--packet-y),0) rotate(var(--packet-tilt)) scale(1.045);filter:brightness(1.18);box-shadow:0 5px 18px rgba(0,0,0,.38)}
+  48%{transform:translate3d(calc(var(--packet-x)*.72),calc(var(--packet-y)*.62),0) rotate(calc(var(--packet-tilt)*.6)) scale(1.025);filter:brightness(1.12)}
+  67%{transform:translate3d(var(--riffle-x),var(--riffle-y),0) rotate(var(--riffle-tilt)) scale(1.015);filter:brightness(1.08);box-shadow:0 3px 12px rgba(0,0,0,.28)}
+  84%{transform:translate3d(0,-5px,0) rotate(calc(var(--riffle-tilt)*.2)) scale(1.008);filter:brightness(1.04)}
+  100%{transform:translate3d(0,0,0) rotate(0) scale(1);filter:brightness(1);box-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){.arcana-deck.shuffling .arcana-back{animation:none;transform:none;filter:none}}
+/* Mazo completo: 22 cartas en dos filas en escritorio */
+.arcana-draw{width:100%;max-width:none;scroll-margin-top:110px}
+#arcanaDeck{width:100%;grid-template-columns:repeat(11,minmax(0,1fr));gap:9px}
+#arcanaDeck .arcana-back{width:100%!important;min-width:0;margin:0!important;aspect-ratio:29/50!important;height:auto!important;min-height:0!important;justify-self:stretch}
+#arcanaDeck .arcana-card-art{object-fit:cover!important}
+#arcanaDeck .arcana-back.is-reversed .arcana-card-art{transform:rotate(180deg)!important}
+@media(max-width:1100px){#arcanaDeck{grid-template-columns:repeat(8,minmax(0,1fr));gap:9px}}
+@media(max-width:760px){#arcanaDeck{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}}
+@media(max-width:520px){#arcanaDeck{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}}
+
+
+
+#vela-deseos{position:relative;isolation:isolate;overflow:hidden;scroll-margin-top:112px;padding:56px 5vw 64px;background:radial-gradient(ellipse at 50% 45%,rgba(240,196,108,.09),transparent 58%),linear-gradient(145deg,#0b0f2e,#0b0f2e)}
+#vela-deseos:before{content:"";position:absolute;inset:18px;border:1px solid rgba(240,196,108,.16);pointer-events:none}
+#vela-deseos>.kicker{margin-bottom:10px}
+#vela-deseos>h2{margin-bottom:10px}
+#vela-deseos>.intro{margin-bottom:22px}
+.vela-shell{display:grid;grid-template-columns:minmax(220px,260px) minmax(0,1fr);gap:24px;align-items:center;max-width:920px!important;margin:22px auto 0!important;padding:22px 26px;border:1px solid rgba(240,196,108,.45);background:#0b0f2e!important;box-shadow:0 16px 42px rgba(0,0,0,.2)}
+.vela-art{margin:0;display:grid;place-items:center;min-height:250px;position:relative}
+.vela-art:before,.vela-art:after{content:"";position:absolute;width:210px;height:210px;border:1px solid rgba(240,196,108,.2);border-radius:50%;pointer-events:none}
+.vela-art:after{width:240px;height:240px;border-style:dashed;opacity:.5}
+.vela-art img{position:relative;z-index:1;display:block;width:min(100%,250px);max-width:250px;height:auto;aspect-ratio:1;object-fit:cover;border:1px solid rgba(240,196,108,.24);border-radius:50%;box-shadow:0 0 30px rgba(240,196,108,.14)}
+.vela-copy{min-width:0}
+.vela-copy h3{font:italic 500 clamp(34px,4vw,46px)/.98 var(--serif);color:#f0c46c;margin:0 0 10px}
+.vela-copy .vela-intro{color:var(--mute);font-size:14px;line-height:1.65;margin:0 0 16px}
+.vela-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:11px}
+.vela-form label{display:grid;gap:6px;color:#f0c46c;font:500 10px var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.vela-form label:nth-of-type(1){grid-column:1;grid-row:1}
+.vela-form label:nth-of-type(2){grid-column:1/-1;grid-row:2}
+.vela-form label:nth-of-type(3){grid-column:2;grid-row:1}
+.vela-form input,.vela-form textarea{width:100%;border:1px solid rgba(240,196,108,.48);border-radius:2px;background:#0b0f2e;color:var(--bone);padding:10px 12px;font:400 13px/1.5 var(--sans);outline:none;transition:border-color .2s,box-shadow .2s}
+.vela-form input:focus,.vela-form textarea:focus{border-color:#f0c46c;box-shadow:0 0 0 3px rgba(240,196,108,.1)}
+.vela-form textarea{min-height:76px;height:76px;resize:vertical}
+.vela-form input::placeholder,.vela-form textarea::placeholder{color:rgba(211,200,182,.55)}
+.vela-amount-note{grid-column:1/-1;color:var(--mute);font-size:11px;line-height:1.6;margin-top:-5px}
+.vela-submit{grid-column:1/-1;width:100%;margin-top:0;border:1px solid #f0c46c;background:linear-gradient(135deg,#f4d18c,#d9a957);color:#17132d;padding:13px 18px;font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:filter .2s,transform .2s}
+.vela-submit:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.vela-submit:disabled{opacity:.65;cursor:wait;transform:none}
+.vela-status{grid-column:1/-1;min-height:18px;color:var(--mute);font-size:12px;line-height:1.6;margin-top:4px}
+.vela-status.error{color:#ffb8b0}
+.vela-pending{max-width:920px!important;margin:18px auto 0!important;padding:18px;border:1px solid rgba(240,196,108,.4);background:#0b0f2e;color:var(--bone);font-size:13px;line-height:1.7}
+.vela-pending-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.vela-pending-actions button{border:1px solid #f0c46c;padding:10px 14px;background:transparent;color:#f0c46c;font:500 10px var(--sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.vela-success{max-width:920px!important;margin:22px auto 0!important;padding:30px 24px;text-align:center;border:1px solid rgba(240,196,108,.55);background:#0b0f2e}
+.vela-success .vela-success-symbol{font-size:30px;color:#f0c46c;margin-bottom:10px}
+.vela-success h3{font:italic 500 clamp(32px,4vw,48px)/1.05 var(--serif);color:#f0c46c;margin:0 auto 10px}
+.vela-success p{color:var(--bone);font:italic 400 21px/1.45 var(--serif)}
+@media(max-width:760px){
+#vela-deseos{scroll-margin-top:92px;padding:42px 5vw 48px}
+.vela-shell{grid-template-columns:1fr;gap:12px;padding:20px 18px}
+.vela-art{min-height:210px}
+.vela-art img{max-width:210px}
+.vela-art:before{width:180px;height:180px}
+.vela-art:after{width:205px;height:205px}
+.vela-copy h3{text-align:center}
+.vela-copy .vela-intro{text-align:center;margin-bottom:14px}
+.vela-form{grid-template-columns:1fr;gap:10px}
+.vela-form label:nth-of-type(1),.vela-form label:nth-of-type(2),.vela-form label:nth-of-type(3){grid-column:1;grid-row:auto}
+.vela-amount-note,.vela-submit,.vela-status{grid-column:1}
+.vela-success{padding:26px 18px}
+}
+
+
+
+/* Unificación cromática: azul noche y azul profundo en toda la experiencia */
+:root{--ink:#061a30;--ink2:#0b2946;--ink3:#123c60;--mute:#a9c1d3;--line:rgba(131,181,195,.22);--sky:#83b5d2}
+body{background:radial-gradient(ellipse at 50% -12%,#17456b 0,transparent 50%),linear-gradient(160deg,#061a30,#081f38 55%,#06172b)!important}
+body:before{background-image:linear-gradient(90deg,rgba(5,22,41,.9),rgba(7,31,55,.62) 50%,rgba(5,22,41,.9)),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20720%20720%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22g%22%3E%3Cstop%20stop-color%3D%22%2383b5d2%22%20stop-opacity%3D%22.1%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23071f38%22%20stop-opacity%3D%220%22%2F%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle%20cx%3D%22360%22%20cy%3D%22360%22%20r%3D%22350%22%20fill%3D%22url(%23g)%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2383b5d2%22%20stroke-opacity%3D%22.13%22%3E%3Ccircle%20cx%3D%22360%22%20cy%3D%22360%22%20r%3D%22240%22/%3E%3Ccircle%20cx%3D%22360%22%20cy%3D%22360%22%20r%3D%22300%22%20stroke-dasharray%3D%222%208%22/%3E%3C/g%3E%3C/svg%3E")!important}
+.band,.pillar,.natal-option,.natal-chart-art,.tt-card,.arcana-draw,.modal,.alma-sound-toggle{background-color:#0a2440}
+.natal-option{background:linear-gradient(145deg,rgba(17,54,84,.96),rgba(7,27,49,.98))!important}
+.natal-chart-art{background:radial-gradient(ellipse at 72% 48%,rgba(58,125,169,.3),transparent 52%),linear-gradient(125deg,rgba(9,34,59,.98),rgba(17,57,88,.96))!important}
+.tt-card{background:linear-gradient(160deg,#12395d,#071b31)!important;border-color:rgba(131,181,211,.5)!important}
+.tt-card p{color:#c0d1df!important}
+.tt-btn{border-color:var(--gold)!important;color:#e2c17d!important}
+.tt-btn:hover,.tt-btn:focus-visible{background:var(--gold)!important;color:#071a30!important}
+.back{background:radial-gradient(circle at 50% 50%,rgba(131,181,211,.2) 0 14%,transparent 15%),repeating-linear-gradient(45deg,rgba(131,181,211,.08) 0 2px,transparent 2px 12px),#0c2c4a!important}
+.arcana-draw{background:rgba(5,24,43,.72)!important}
+.arcana-card-back{background:radial-gradient(circle at center,rgba(131,181,211,.2),transparent 48%),repeating-linear-gradient(45deg,rgba(131,181,211,.08) 0 2px,transparent 2px 9px),#0c2c4a!important}
+.arcana-card-front{background:#0b2540!important}
+.arcana-card-art{background:radial-gradient(ellipse at 50% 42%,rgba(54,125,169,.35),transparent 54%),linear-gradient(155deg,#12395d,#071b31 72%)!important}
+.modal{background:rgba(3,15,29,.86)!important}
+.alma-sound-toggle{background:rgba(7,28,49,.96)!important}
+#vela-deseos{background:radial-gradient(ellipse at 50% 45%,rgba(48,111,157,.25),transparent 58%),linear-gradient(145deg,rgba(8,35,61,.97),rgba(5,22,41,.99))!important}
+.vela-shell{background:linear-gradient(145deg,rgba(16,52,82,.96),rgba(7,27,49,.98))!important}
+.vela-art:before,.vela-art:after{border-color:rgba(131,181,211,.24)!important}
+.vela-pending{background:rgba(5,23,42,.72)!important}
+.vela-success{background:radial-gradient(ellipse at 50% 0,rgba(65,129,168,.2),transparent 70%),rgba(8,31,54,.96)!important}
+@media(max-width:760px){.natal-option,.tt-card,.vela-shell{background-color:#0b2946}}
+
+
+
+/* Mazo de 22 arcanos: cartas más compactas en navegación móvil */
+@media (max-width:600px){
+  .arcana-deck{
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    gap:7px!important;
+  }
+  .arcana-deck .arcana-back{
+    width:100%!important;
+    min-height:0!important;
+    height:auto!important;
+    margin:0!important;
+    aspect-ratio:29/50!important;
+  }
+  .arcana-card-back:before{inset:5px!important}
+  .arcana-card-art{padding:7px 4px 6px!important}
+  .arcana-art-roman{font-size:9px}
+  .arcana-art-orbit{width:68%}
+  .arcana-art-glyph{font-size:clamp(19px,6vw,27px)}
+  .arcana-art-name{font-size:clamp(7px,2.1vw,9px)}
+}
+
+
+
+/* Cartas natales: composición centrada e ilustraciones protagonistas */
+#carta .natal-options{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  column-gap:36px!important;
+  row-gap:28px!important;
+  position:relative!important;
+  width:min(100%,1040px)!important;
+  max-width:1040px!important;
+  margin:54px auto 12px!important;
+  padding:0 12px!important;
+  justify-content:center!important;
+  justify-items:stretch!important;
+  align-items:stretch!important;
+  text-align:center!important;
+  box-sizing:border-box!important;
+}
+@media(min-width:761px){  #carta .natal-option:first-child:after{
+    content:"";position:absolute;top:28px;bottom:28px;right:-19px;width:1px;
+    background:linear-gradient(transparent,rgba(212,175,55,.32) 18%,rgba(212,175,55,.32) 82%,transparent);
+    pointer-events:none;
+  }
+}
+#carta .natal-option{
+  display:flex!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:490px!important;
+  margin:0!important;
+  padding:0 32px 34px!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  text-align:center!important;
+  box-sizing:border-box!important;
+}
+#carta .natal-visual{
+  display:flex!important;
+  flex:0 0 250px!important;
+  width:calc(100% + 64px)!important;
+  height:250px!important;
+  margin:0 -32px 28px!important;
+  padding:12px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+  background:
+    radial-gradient(circle at 50% 48%,rgba(217,180,112,.18),transparent 48%),
+    radial-gradient(ellipse at 50% 50%,rgba(82,119,158,.24),transparent 72%),
+    linear-gradient(145deg,#101b31,#142d49 55%,#0a1c32)!important;
+  border-bottom:1px solid rgba(217,180,112,.34)!important;
+}
+#carta .natal-visual svg{
+  display:block!important;
+  width:min(100%,390px)!important;
+  height:225px!important;
+  max-width:100%!important;
+  stroke:#d4af37!important;
+  stroke-width:1.1!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+  flex:none!important;
+  overflow:visible!important;
+  filter:drop-shadow(0 0 22px rgba(217,180,112,.2))!important;
+}
+#carta .natal-option .glyph{font-size:28px!important;margin:0 0 12px!important;color:#e4c58b!important}
+#carta .natal-option h3{font-size:clamp(27px,3vw,36px)!important;margin:0 0 16px!important;text-align:center!important}
+#carta .natal-option p{max-width:39em!important;margin:0 auto!important;text-align:center!important;font-size:14px!important;line-height:1.85!important}
+#carta .natal-option .natal-link{margin-top:auto!important;padding-top:25px!important;text-align:center!important}
+@media(max-width:760px){
+  #carta .natal-options{grid-template-columns:minmax(0,1fr)!important;max-width:520px!important;gap:24px!important;margin-top:36px!important;padding:0 4px!important}
+  #carta .natal-option{min-height:0!important;padding:0 22px 28px!important}
+  #carta .natal-visual{flex-basis:245px!important;width:calc(100% + 44px)!important;height:245px!important;margin:0 -22px 24px!important}
+  #carta .natal-visual svg{height:215px!important;width:min(100%,340px)!important}
+  #carta .natal-option h3{font-size:30px!important}
+}
+
+
+
+/* Bienestar + Reflexología: composición compacta */
+#bienestar,#reflexologia{scroll-margin-top:124px;padding:28px 5vw 30px}
+#bienestar>.kicker,#reflexologia>.kicker{margin-bottom:6px}
+#bienestar>h2,#reflexologia>h2{font-size:clamp(32px,4vw,48px);margin:0 0 7px}
+#bienestar>.intro,#reflexologia>.intro{font-size:13px;line-height:1.4;margin:0 0 14px;max-width:64em}
+#bienestar .rituals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+#bienestar .ritual{min-width:0;padding:10px 11px;border:1px solid rgba(240,196,108,.38);border-top:2px solid;background:rgba(11,15,46,.7)}
+#bienestar .ritual .el{font-size:9px;margin:0 0 3px}
+#bienestar .ritual h3{font-size:23px;line-height:1;margin:0 0 4px}
+#bienestar .ritual p{font-size:11px;line-height:1.3;margin:0}
+#bienestar .breath{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:10px;align-items:stretch;max-width:1120px;margin:14px auto 0}
+#bienestar .breath-main,#bienestar .prompts-panel{min-width:0;border:1px solid rgba(240,196,108,.38);background:rgba(11,15,46,.76);padding:11px}
+#bienestar .breath-main{display:grid;grid-template-columns:116px minmax(0,1fr);align-items:center;gap:10px}
+#bienestar .breath-stage{height:142px;min-width:0;display:flex;align-items:center;justify-content:center}
+#bienestar .breath-label{top:0;bottom:auto;left:0;right:0;text-align:center;font-size:12px;line-height:1.2}
+#bienestar .breath-circle{width:88px;height:88px}
+#bienestar .breath-content .kicker{font-size:9px;margin:0 0 4px}
+#bienestar .breath-content h3{font-size:clamp(23px,2.4vw,31px);line-height:1;margin:0 0 6px}
+#bienestar .breath-content p{font-size:11px;line-height:1.35;margin:0 0 8px}
+#bienestar #breathBtn{padding:8px 14px;font-size:9px}
+#bienestar .prompts-title{font-size:25px;line-height:1;margin:0 0 7px}
+#bienestar .prompts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;list-style:none;padding:0;margin:0}
+#bienestar .prompts li{min-width:0;padding:8px 9px;border:1px solid rgba(240,196,108,.2);font:500 16px/1.25 var(--serif)}
+#reflexologia{position:relative;isolation:isolate;background:linear-gradient(145deg,rgba(18,24,65,.88),rgba(11,15,46,.98));border-top:1px solid rgba(240,196,108,.24);border-bottom:1px solid rgba(240,196,108,.24)}
+#reflexologia:before{content:"";position:absolute;inset:9px;border:1px solid rgba(240,196,108,.12);pointer-events:none;z-index:-1}
+#reflexologia>.kicker,#reflexologia>h2,#reflexologia>.intro{position:relative}
+#reflexologia>.intro{margin-bottom:12px}
+#reflexologia .reflex-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;max-width:1200px;margin:0 auto}
+#reflexologia .reflex-card{min-width:0;padding:10px 11px;border:1px solid rgba(240,196,108,.42);background:linear-gradient(145deg,rgba(20,26,69,.88),rgba(11,15,46,.94));box-shadow:inset 0 0 16px rgba(131,181,195,.035)}
+#reflexologia .reflex-number{display:block;margin:0 0 4px;color:#83b5c3;font:500 9px/1.2 var(--sans);letter-spacing:.15em}
+#reflexologia .reflex-card h3{font:500 22px/1 var(--serif);margin:0 0 6px;color:#f0c46c}
+#reflexologia .reflex-card p{font-size:10.5px;line-height:1.3;color:#d3c8b6;margin:0 0 5px}
+#reflexologia .reflex-card .reflex-zones strong{color:#f8e7c4}
+#reflexologia .reflex-card .reflex-time{margin-bottom:6px;color:#83b5c3;font-size:9px;letter-spacing:.02em}
+#reflexologia .reflex-card ol{margin:0;padding-left:15px;color:#d3c8b6;font-size:10.5px;line-height:1.3}
+#reflexologia .reflex-card li{padding:1px 0 1px 2px}
+#reflexologia .reflex-guide{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);align-items:center;gap:10px;max-width:1200px;margin:10px auto 0;padding:9px 11px;border:1px solid rgba(240,196,108,.32);background:rgba(8,13,40,.55)}
+#reflexologia .reflex-map svg{display:block;width:100%;height:auto;max-height:100px}
+#reflexologia .reflex-guide-label{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 4px;color:#f0c46c;font-size:9px;letter-spacing:.16em}
+#reflexologia .reflex-guide-label span{display:inline-block;padding:2px 6px;border:1px solid rgba(240,196,108,.38);border-radius:999px;color:#83b5c3;font-size:8px;letter-spacing:.12em}
+#reflexologia .reflex-guide-copy h3{font:500 22px/1 var(--serif);margin:0 0 5px;color:#f0c46c}
+#reflexologia .reflex-guide-copy p{font-size:10px;line-height:1.35;color:#d3c8b6;margin:0 0 5px}
+#reflexologia .reflex-guide-copy .reflex-note{padding-top:5px;border-top:1px solid rgba(240,196,108,.22);font-size:9px;line-height:1.3;color:#b9cbd3;margin:0}
+@media(max-width:980px){
+ #bienestar .rituals,#reflexologia .reflex-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #bienestar .breath{grid-template-columns:1fr}
+ #bienestar .breath-main{grid-template-columns:116px minmax(0,1fr)}
+ #reflexologia .reflex-guide{grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr)}
+}
+@media(max-width:600px){
+ #bienestar,#reflexologia{padding:24px 5vw 26px;scroll-margin-top:116px}
+ #bienestar>h2,#reflexologia>h2{font-size:32px}
+ #bienestar .rituals,#reflexologia .reflex-grid{grid-template-columns:1fr;gap:8px}
+ #bienestar .ritual{padding:10px}
+ #bienestar .breath{grid-template-columns:1fr;gap:8px;margin-top:10px}
+ #bienestar .breath-main{grid-template-columns:88px minmax(0,1fr);gap:8px;padding:9px}
+ #bienestar .breath-stage{height:116px}
+ #bienestar .breath-circle{width:68px;height:68px}
+ #bienestar .breath-label{font-size:10px}
+ #bienestar .prompts-panel{padding:10px}
+ #bienestar .prompts{gap:5px}
+ #bienestar .prompts li{font-size:15px;padding:7px}
+ #reflexologia .reflex-card{padding:10px 11px}
+ #reflexologia .reflex-guide{grid-template-columns:1fr;gap:6px;padding:9px}
+ #reflexologia .reflex-map svg{max-height:78px}
+}
+
+
+
+:root{--ink:#0b0f2e;--ink2:#141a45;--ink3:#1c2456;--bone:#f8e7c4;--mute:#d3c8b6;--gold:#f0c46c;--line:rgba(240,196,108,.5)}
+body{background:radial-gradient(ellipse at 10% 80%,rgba(130,85,150,.5),transparent 45%),radial-gradient(ellipse at 90% 20%,rgba(60,80,170,.45),transparent 45%),#0b0f2e}
+body:before{opacity:1;background:radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 70% 60%,#f0c46c,transparent);background-size:210px 190px,290px 310px}
+h1,h2,h3{color:var(--gold)}
+h2{font-style:italic}
+.top{justify-content:center;flex-wrap:wrap;padding:14px 3vw 12px;background:rgba(10,13,42,.95);border-bottom:2px solid var(--gold)}
+.am-marca{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.am-logo{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--gold)}
+.am-logo b{display:block;font:600 clamp(30px,4vw,48px)/1 var(--serif)}
+.am-logo i,.am-frase{font:italic 500 18px/1.35 var(--serif);color:var(--bone)}
+.am-frase{text-align:center}.am-frase a{color:var(--gold);text-decoration:none}.am-frase a:hover{text-decoration:underline}
+.nav{width:100%;justify-content:center;gap:10px;overflow-x:auto}
+.nav a{flex:0 0 auto;padding:9px 24px;border:1px solid var(--line);border-radius:999px;font:600 14px var(--serif);text-transform:none;letter-spacing:.03em;color:var(--bone)}
+.nav a:hover,.nav a.on{border-color:#ff9d2e;box-shadow:0 0 14px #f28a24,inset 0 0 10px rgba(242,138,36,.4)}
+.nav a[href="#vela-deseos"]{border-color:var(--gold);background:linear-gradient(135deg,rgba(240,196,108,.22),rgba(240,196,108,.08));color:var(--gold);box-shadow:0 0 12px rgba(240,196,108,.16)}
+.nav a[href="#vela-deseos"]:hover{background:var(--gold);color:#0b0f2e;box-shadow:0 0 16px rgba(240,196,108,.45)}
+.section.band{background:rgba(16,20,56,.8)}
+#tarot{padding-top:44px}
+#tarot h2{text-align:center;font-size:clamp(30px,3.6vw,48px)}
+.am-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:20px}
+.am-op,.am-panel{background:rgba(14,18,54,.92);border:2px solid var(--gold);border-radius:14px;color:var(--bone)}
+.am-op{padding:14px 8px;cursor:pointer;font:500 20px var(--serif);display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:10px}
+.am-op.on,.am-op:hover{box-shadow:0 0 20px #f28a24}
+.am-abanico{display:flex;justify-content:center;align-items:center;min-height:150px}
+.am-abanico img{width:58px;margin:0 -12px;border-radius:4px}
+.am-panel{margin-top:30px;padding:28px 18px;text-align:center}
+.am-panel h3{font:italic 500 36px var(--serif)}
+.am-cartas{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;margin:22px 0}
+.am-carta{width:170px;font:14px/1.5 var(--sans)}
+.am-carta img{width:100%;aspect-ratio:.58;border-radius:8px;border:3px solid #f1dfb4;background:#1c2456}
+.am-carta img.inv{transform:rotate(180deg)}
+.am-carta b{display:block;font:500 21px var(--serif);color:var(--gold);margin:8px 0 4px}
+.am-pago{display:inline-block;padding:15px 28px;border:1px solid #ffd58a;border-radius:10px;background:linear-gradient(#ffb448,#ec8a1c);color:#1b1030;font:600 15px var(--sans);cursor:pointer}
+.am-pago:disabled{opacity:.65;cursor:wait}
+.am-pago-status{margin:14px auto 0;color:var(--bone);font-size:13px}
+.am-pago-status.error{color:#ffb3a8}
+@media(max-width:900px){.am-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.am-op:first-child{grid-column:1/-1}.am-marca{justify-content:center;text-align:center}.am-logo{justify-content:center}.am-frase{display:block;font-size:14px;margin:4px 0 0}}
+
+
+
+:root {
+  --ink: #071324;
+  --ink2: #0c1f3a;
+  --ink3: #122c50;
+  --bone: #f2e4c4;
+  --mute: #c5b694;
+  --gold: #d9b25f;
+  --gold-bright: #f5d88b;
+  --gold-dark: #8c6927;
+  --line: rgba(217, 178, 95, 0.55);
+  --serif: 'Cinzel', Georgia, serif;
+  --display: 'Cinzel Decorative', 'Cinzel', Georgia, serif;
+  --sans: 'IM Fell English', Georgia, serif;
+}
+
+/* Fondo azul noche profundo con viñeta antigua y constelaciones */
+body {
+  background: radial-gradient(ellipse at 50% 0%, #16335b 0%, #09182e 45%, #050e1c 100%) !important;
+  color: var(--bone) !important;
+  font-family: var(--sans) !important;
+  font-size: 17px !important;
+  letter-spacing: 0.02em;
+  border: 6px double var(--gold-dark);
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.25 !important;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, #f5d88b, transparent),
+    radial-gradient(1px 1px at 34% 72%, #fff, transparent),
+    radial-gradient(2px 2px at 62% 24%, #d9b25f, transparent),
+    radial-gradient(1px 1px at 84% 58%, #f5d88b, transparent),
+    radial-gradient(1.5px 1.5px at 45% 88%, #fff, transparent),
+    radial-gradient(1px 1px at 78% 12%, #d9b25f, transparent) !important;
+  background-size: 260px 260px, 320px 320px, 410px 410px, 290px 290px, 350px 350px, 220px 220px !important;
+}
+
+/* Títulos grabados en dorado metálico */
+h1, h2, h3, h4, .am-panel h3 {
+  font-family: var(--display) !important;
+  color: var(--gold-bright) !important;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85), 0 0 18px rgba(217, 178, 95, 0.25);
+  font-style: normal !important;
+  letter-spacing: 0.06em;
+}
+
+h1 {
+  font-size: clamp(46px, 8vw, 110px) !important;
+  line-height: 1.05 !important;
+}
+
+h2 {
+  font-size: clamp(28px, 4.2vw, 52px) !important;
+  border-bottom: 1px solid var(--gold-dark);
+  padding-bottom: 12px;
+  display: inline-block;
+}
+
+.kicker, .eyebrow {
+  font-family: var(--serif) !important;
+  color: var(--gold) !important;
+  letter-spacing: 0.28em !important;
+  font-size: 11px !important;
+}
+
+/* Cabecera estilo almanaque antiguo con marco doble */
+.top {
+  background: linear-gradient(180deg, #06101f 0%, #0b1c36 100%) !important;
+  border-top: 2px solid var(--gold) !important;
+  border-bottom: 4px double var(--gold) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+  padding: 16px 4vw 14px !important;
+}
+
+.am-logo b {
+  font-family: var(--display) !important;
+  color: var(--gold-bright) !important;
+  letter-spacing: 0.08em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+}
+
+.am-logo i, .am-frase {
+  font-family: var(--sans) !important;
+  color: var(--bone) !important;
+}
+
+/* Pestañas de navegación tipo medallones dorados */
+.nav {
+  gap: 8px !important;
+  padding-top: 10px;
+  border-top: 1px solid rgba(217, 178, 95, 0.25);
+}
+
+.nav a {
+  font-family: var(--serif) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  padding: 8px 18px !important;
+  background: linear-gradient(180deg, #102544 0%, #081529 100%) !important;
+  border: 1px solid var(--gold) !important;
+  border-radius: 3px !important;
+  box-shadow: inset 0 0 0 1px rgba(245, 216, 139, 0.2), 0 3px 6px rgba(0, 0, 0, 0.5) !important;
+  color: var(--bone) !important;
+  transition: all 0.2s ease;
+}
+
+.nav a:hover, .nav a.on {
+  background: linear-gradient(180deg, #f5d88b 0%, #b88a32 100%) !important;
+  color: #071324 !important;
+  box-shadow: 0 0 14px rgba(217, 178, 95, 0.55) !important;
+}
+
+/* Botones estilo placa de latón/oro antiguo */
+.btn, .btn-primary, .tt-btn, .am-pago, .vela-submit {
+  font-family: var(--serif) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  background: linear-gradient(180deg, #e5c372 0%, #b38630 100%) !important;
+  color: #081426 !important;
+  border: 2px solid #f7e2a8 !important;
+  border-radius: 2px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 12px rgba(0, 0, 0, 0.6) !important;
+  transition: filter 0.2s, transform 0.2s !important;
+}
+
+.btn:hover, .btn-primary:hover, .tt-btn:hover, .am-pago:hover, .vela-submit:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+/* Secciones y bandas con divisor celestial */
+.section {
+  position: relative;
+  border-bottom: 1px solid rgba(217, 178, 95, 0.22);
+}
+
+.section.band {
+  background: linear-gradient(180deg, rgba(10, 25, 48, 0.92) 0%, rgba(6, 15, 30, 0.96) 100%) !important;
+  border-top: 3px double var(--gold) !important;
+  border-bottom: 3px double var(--gold) !important;
+}
+
+/* Tarjetas, paneles, tiradas y modales con marco doble ornamental */
+.pillar,
+.natal-option,
+.natal-chart-art,
+.tt-card,
+.am-op,
+.am-panel,
+.arcana-draw,
+.vela-shell,
+.vela-pending,
+.vela-success,
+#bienestar .ritual,
+#bienestar .breath-main,
+#bienestar .prompts-panel,
+#reflexologia .reflex-card,
+#reflexologia .reflex-guide,
+.modal-card {
+  background: linear-gradient(160deg, #0e2240 0%, #071428 100%) !important;
+  border: 2px solid var(--gold) !important;
+  border-radius: 4px !important;
+  box-shadow:
+    inset 0 0 0 3px #071428,
+    inset 0 0 0 4px rgba(217, 178, 95, 0.45),
+    0 12px 30px rgba(0, 0, 0, 0.55) !important;
+}
+
+.am-op {
+  font-family: var(--serif) !important;
+  color: var(--gold-bright) !important;
+}
+
+.am-op:hover, .am-op.on {
+  border-color: var(--gold-bright) !important;
+  box-shadow:
+    inset 0 0 0 3px #071428,
+    inset 0 0 0 4px var(--gold-bright),
+    0 0 22px rgba(217, 178, 95, 0.45) !important;
+}
+
+/* Signos del Zodíaco como medallones antiguos */
+.sign {
+  background: radial-gradient(circle at 50% 40%, #16335b 0%, #071428 80%) !important;
+  border: 1px solid var(--gold) !important;
+  border-radius: 6px !important;
+  box-shadow: inset 0 0 0 2px #071428, inset 0 0 0 3px rgba(217, 178, 95, 0.35) !important;
+  padding: 16px 8px !important;
+}
+
+.sign:hover {
+  border-color: var(--gold-bright) !important;
+  box-shadow: 0 0 16px rgba(217, 178, 95, 0.4) !important;
+}
+
+.sign .gl {
+  color: var(--gold-bright) !important;
+  font-size: 30px !important;
+  text-shadow: 0 0 10px rgba(245, 216, 139, 0.4);
+}
+
+.sign h3 {
+  font-family: var(--serif) !important;
+  font-size: 14px !important;
+  letter-spacing: 0.08em;
+  color: var(--bone) !important;
+}
+
+/* Formularios estilo pergamino oscuro */
+.vela-form input,
+.vela-form textarea,
+.arcana-controls select {
+  background: #06101f !important;
+  border: 1px solid var(--gold) !important;
+  color: var(--bone) !important;
+  font-family: var(--sans) !important;
+  font-size: 15px !important;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+/* Botón flotante de sonido */
+.alma-sound-toggle {
+  font-family: var(--serif) !important;
+  background: linear-gradient(180deg, #102544 0%, #071428 100%) !important;
+  border: 2px solid var(--gold) !important;
+  border-radius: 4px !important;
+  color: var(--gold-bright) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7) !important;
+}
+
+/* Pie de página */
+.foot {
+  background: #050d1a !important;
+  border-top: 4px double var(--gold) !important;
+}
+
+.foot .q {
+  font-family: var(--sans) !important;
+  color: var(--gold-bright) !important;
+}
+
+/* Rueda astrológica del inicio */
+.w-out { stroke: var(--gold-bright) !important; stroke-width: 2 !important; }
+.w-band { fill: #0a1c36 !important; stroke: var(--gold) !important; }
+.w-inner { fill: #061224 !important; stroke: rgba(217, 178, 95, 0.4) !important; }
+.w-sign, .w-axis { fill: var(--gold-bright) !important; font-family: var(--serif) !important; }
+.w-pl { fill: var(--bone) !important; }
+
+
+/* Página independiente de Reflexología: identidad visual de ALMA CÓSMICA */
+.reflex-section{padding:86px 5vw 100px;max-width:none;margin:0 auto;position:relative}
+.reflex-section> *{max-width:1280px;margin-left:auto;margin-right:auto}
+.reflex-section>.intro{margin-left:0;max-width:48em}
+.reflex-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:1280px;margin:38px auto}
+.reflex-card{padding:28px 30px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(13,41,65,.82),rgba(7,26,45,.88));box-shadow:0 14px 40px rgba(0,0,0,.16)}
+.reflex-number{display:block;color:var(--sky);font:500 10px var(--sans);letter-spacing:.2em;margin-bottom:10px}
+.reflex-card h3,.reflex-guide-copy h3{font-size:clamp(27px,3vw,38px);color:var(--gold);margin-bottom:14px}
+.reflex-zones,.reflex-time{font-size:13px;color:var(--mute);margin:0 0 10px}
 .reflex-zones strong{color:var(--bone)}
-.reflex-time{color:var(--sky)!important;font-size:10px!important}
-.reflex-card ol{margin:0;padding-left:19px;color:var(--mute);font-size:12px;line-height:1.6}
-.reflex-card li{padding:3px 0 3px 2px}
-.reflex-guide{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:22px;margin-top:18px;padding:20px;border:1px solid rgba(240,196,108,.32);background:rgba(8,13,40,.55)}
-.reflex-map svg{display:block;width:100%;height:auto;max-height:180px}
-.reflex-guide-label{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}
-.reflex-guide-label span{display:inline-block;padding:3px 8px;border:1px solid rgba(240,196,108,.38);border-radius:999px;color:var(--sky);font-size:9px;letter-spacing:.12em}
-.reflex-guide-copy h3{margin-bottom:8px}
-.reflex-guide-copy p{font-size:12px;line-height:1.55;color:var(--mute);margin:0 0 8px}
-.reflex-guide-copy .reflex-note{padding-top:9px;border-top:1px solid rgba(240,196,108,.22);font-size:10px;color:#b9cbd3;margin:0}
-@media(max-width:700px){.top{padding:16px 5vw}.reflex-section{padding:42px 5vw 54px}.reflex-grid{grid-template-columns:1fr}.reflex-guide{grid-template-columns:1fr;gap:12px}.reflex-map svg{max-height:130px}}
+.reflex-time{color:var(--sky);font-size:11px;letter-spacing:.06em}
+.reflex-card ol{margin:12px 0 0;padding-left:22px;color:var(--mute);font-size:13px;line-height:1.75}
+.reflex-card li{padding:3px 0 3px 4px}
+.reflex-guide{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:30px;max-width:1280px;margin:30px auto 0;padding:30px;border:1px solid var(--line);background:rgba(13,41,65,.62)}
+.reflex-map svg{display:block;width:100%;height:auto;max-height:230px}
+.reflex-guide-label{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 12px}
+.reflex-guide-label span{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--sky);font-size:9px;letter-spacing:.14em}
+.reflex-guide-copy p{font-size:13px;line-height:1.7;color:var(--mute);margin:0 0 12px}
+.reflex-guide-copy .reflex-note{padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:var(--mute);margin:0}
+.reflex-back{display:inline-block;margin-top:34px;padding:13px 24px;border:1px solid var(--gold);color:var(--bone);font:500 11px var(--sans);letter-spacing:.14em;text-decoration:none;text-transform:uppercase;transition:background .2s}
+.reflex-back:hover{background:rgba(201,163,107,.14)}
+@media(max-width:820px){.reflex-grid{grid-template-columns:1fr}.reflex-guide{grid-template-columns:1fr;gap:16px}.reflex-section{padding:62px 5vw 76px}.reflex-card{padding:24px}}
+@media(max-width:600px){.reflex-section{padding:48px 5vw 60px}.reflex-guide{padding:20px}.reflex-map svg{max-height:150px}}
 </style>
 </head>
 <body>
-<header class="top"><a class="brand" href="almacosmica.html">ALMA CÓSMICA</a><a class="back" href="almacosmica.html">← Volver al inicio</a></header>
+<div class="top-message">¿Tenés alguna duda? Podés consultarnos lo que quieras. Estamos para ayudarte y acompañarte en cada paso.</div>
+<header class="top">
+  <div class="am-marca">
+    <a class="am-logo" href="almacosmica.html"><svg width="70" height="52" viewBox="0 0 100 74" fill="none" stroke="#f0c46c" stroke-width="2.5" aria-hidden="true"><path d="M50 6C66 24 66 48 50 64C34 48 34 24 50 6ZM50 64C32 62 18 48 18 24C36 28 48 44 50 64ZM50 64C68 62 82 48 82 24C64 28 52 44 50 64ZM50 66C30 74 10 64 4 46C24 42 42 50 50 66ZM50 66C70 74 90 64 96 46C76 42 58 50 50 66Z"/></svg><span><b>ALMA CÓSMICA</b><i>Tarot · Luz · Guía Interior</i></span></a>
+    <p class="am-frase">Atención personalizada<br><a href="https://wa.me/542474525736" target="_blank" rel="noopener noreferrer">WhatsApp: +54 2474 525736</a></p>
+  </div>
+  <nav class="nav" aria-label="Navegación principal">
+    <a href="almacosmica.html#inicio">⌂ Inicio</a>
+    <a href="almacosmica.html#tarot">✴ Tarot</a>
+    <a href="almacosmica.html#carta">☉ Carta astral</a>
+    <a href="almacosmica.html#arcanos">❀ Arcanos</a>
+    <a href="almacosmica.html#signos">♈︎ Signos</a>
+    <a href="almacosmica.html#bienestar">☽ Meditación</a>
+    <a class="on" href="reflexologia.html">✧ Reflexología</a>
+    <a href="almacosmica.html#vela-deseos">♡ Mi pedido</a>
+    <a href="almacosmica.html#contacto">ℹ Contacto</a>
+  </nav>
+</header>
 <main>
 <section class="section reflex-section" id="reflexologia">
   <p class="kicker">Bienestar consciente · Guía complementaria</p>
@@ -128,6 +1056,7 @@ h2{font-size:clamp(38px,5vw,64px);color:var(--gold);margin-bottom:14px}
     </div>
   </div>
 </section>
+<div style="text-align:center;padding:0 5vw 70px"><a class="reflex-back" href="almacosmica.html">← Volver a ALMA CÓSMICA</a></div>
 </main>
 </body>
 </html>
