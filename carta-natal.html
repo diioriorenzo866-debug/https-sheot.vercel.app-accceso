@@ -445,6 +445,7 @@ function render(r){
    catch(error){status.textContent="No pudimos copiarlo automáticamente. Copiá la dirección de esta página desde el navegador para conservar el acceso."}
   });
  }
+ addFairies();
 }
 function addFairies(){
  const old=document.getElementById("fairy-flight-layer");
@@ -470,7 +471,6 @@ function addFairies(){
   layer.appendChild(fairy);
  });
  document.body.appendChild(layer);
- addFairies();
 }
 async function request(action,extra){
  const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","apikey":APIKEY},body:JSON.stringify(Object.assign({action:action,reference:reference},extra||{}))});
