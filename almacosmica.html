@@ -360,6 +360,26 @@ body{position:relative;isolation:isolate}body:before{content:"";position:fixed;i
  #bienestar .breath-label{font-size:21px}
 }
 
+
+/* Corrección definitiva: respiración sin elementos superpuestos */
+#bienestar .breath{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:36px!important;align-items:stretch!important;max-width:1180px!important;margin:64px auto 0!important}
+#bienestar .breath-main{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:22px!important;min-width:0!important;padding:30px!important;border:1px solid rgba(217,180,112,.45)!important;background:linear-gradient(145deg,rgba(20,13,29,.72),rgba(39,28,50,.48))!important;box-sizing:border-box!important}
+#bienestar .breath-stage{height:auto!important;min-height:0!important;display:flex!important;flex-direction:column-reverse!important;align-items:center!important;justify-content:center!important;gap:18px!important;position:static!important;padding:8px 0!important}
+#bienestar .breath-circle{flex:0 0 150px!important;width:150px!important;height:150px!important;transform:scale(.85)!important;margin:0 auto!important}
+#bienestar .breath-label{position:static!important;display:block!important;width:100%!important;text-align:center!important;white-space:normal!important;font-size:clamp(20px,2vw,27px)!important;line-height:1.25!important;margin:0!important}
+#bienestar .breath-content{width:100%!important;min-width:0!important;text-align:center!important}
+#bienestar .breath-content .kicker{margin-bottom:12px!important}
+#bienestar .breath-content h3{font-size:clamp(30px,3.2vw,44px)!important;line-height:1.12!important;margin:0 0 14px!important}
+#bienestar .breath-content p{max-width:38em!important;margin:0 auto 22px!important;line-height:1.75!important}
+#bienestar .breath-content .btn{display:inline-block!important;position:relative!important;margin:0 auto!important}
+#bienestar .prompts-panel{min-width:0!important;box-sizing:border-box!important}
+@media(max-width:760px){
+ #bienestar .breath{grid-template-columns:minmax(0,1fr)!important;gap:22px!important;margin-top:42px!important}
+ #bienestar .breath-main{padding:24px 20px!important}
+ #bienestar .breath-circle{flex-basis:132px!important;width:132px!important;height:132px!important}
+ #bienestar .breath-label{font-size:22px!important}
+}
+
 </style>
 <style id="celestial-blue-tarot">
 #tarot .tt-card{background:linear-gradient(155deg,#183654 0%,#0c1d33 62%,#071426 100%);border-color:rgba(217,180,112,.52);box-shadow:inset 0 0 0 1px rgba(131,181,195,.07),0 16px 38px rgba(0,0,0,.22)}
