@@ -141,6 +141,15 @@ td{color:#c5c9d5}
  a{color:#174f78!important;text-decoration:none}
 }
 </style>
+<style id="fairy-flight">
+/* ALMA CÓSMICA · pequeñas hadas en vuelo */
+#fairy-flight-layer{position:absolute;inset:0 0 auto;width:100%;height:100%;overflow:hidden;pointer-events:none;z-index:5}
+.flying-fairy{position:absolute;display:block;font-size:clamp(13px,1.8vw,19px);line-height:1;opacity:0;filter:drop-shadow(0 0 5px rgba(229,189,112,.7));animation:fairy-appear 2.2s ease forwards,fairy-drift var(--duration,13s) ease-in-out infinite;animation-delay:var(--delay,0s),2.2s;will-change:transform}
+@keyframes fairy-appear{to{opacity:.72}}
+@keyframes fairy-drift{0%{transform:translate3d(0,0,0) rotate(-9deg)}25%{transform:translate3d(18px,-24px,0) rotate(8deg)}50%{transform:translate3d(-8px,-48px,0) rotate(-5deg)}75%{transform:translate3d(-22px,-22px,0) rotate(9deg)}100%{transform:translate3d(0,0,0) rotate(-9deg)}}
+@media(prefers-reduced-motion:reduce){.flying-fairy{animation:none;opacity:.55;transform:none}}
+@media print{#fairy-flight-layer{display:none!important}}
+</style>
 </head>
 <body>
 <header class="top"><a class="brand" href="almacosmica.html">ALMA CÓSMICA</a><a class="back" href="almacosmica.html">Volver al inicio</a></header>
@@ -436,6 +445,32 @@ function render(r){
    catch(error){status.textContent="No pudimos copiarlo automáticamente. Copiá la dirección de esta página desde el navegador para conservar el acceso."}
   });
  }
+}
+function addFairies(){
+ const old=document.getElementById("fairy-flight-layer");
+ if(old)old.remove();
+ const layer=document.createElement("div");
+ layer.id="fairy-flight-layer";
+ layer.setAttribute("aria-hidden","true");
+ const height=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight);
+ layer.style.height=height+"px";
+ const spots=[
+  {x:7,y:.13,d:0,t:14},{x:88,y:.24,d:1.1,t:16},
+  {x:16,y:.39,d:2.2,t:13},{x:82,y:.56,d:.6,t:17},
+  {x:9,y:.73,d:1.8,t:15},{x:91,y:.86,d:2.8,t:14}
+ ];
+ spots.forEach(spot=>{
+  const fairy=document.createElement("span");
+  fairy.className="flying-fairy";
+  fairy.textContent="🧚‍♀️";
+  fairy.style.left=spot.x+"%";
+  fairy.style.top=Math.round(height*spot.y)+"px";
+  fairy.style.setProperty("--delay",spot.d+"s");
+  fairy.style.setProperty("--duration",spot.t+"s");
+  layer.appendChild(fairy);
+ });
+ document.body.appendChild(layer);
+ addFairies();
 }
 async function request(action,extra){
  const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","apikey":APIKEY},body:JSON.stringify(Object.assign({action:action,reference:reference},extra||{}))});
