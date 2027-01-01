@@ -314,7 +314,7 @@ function render(r){
  const sections=r.sections.map(s=>'<article class="section"><h2>'+esc(s.title)+'</h2><p class="lead">'+esc(s.text)+'</p></article>').join('');
  const timeNote=r.birth.unknown?'La hora no fue informada. Las posiciones planetarias se calcularon tomando el mediodía local como referencia. No se calculan Ascendente, Medio Cielo ni casas. La Luna puede cambiar de signo durante el día.':'Cálculo para la hora local indicada, usando la zona horaria '+esc(r.birth.timezone)+'. Las casas se organizan por signos enteros: cada casa comienza al inicio del signo del Ascendente.';
  const childNote=r.serviceSlug==="carta-natal-infantil"?'<div class="final-note">Esta lectura es una herramienta simbólica para acompañar, no para etiquetar ni limitar. Los rasgos descriptos no definen el futuro ni reemplazan la observación respetuosa de la singularidad de cada niño o niña.</div>':'';
- const pdfButton=r.serviceSlug==="carta-natal-pdf"?'<button class="btn" id="pdfBtn" type="button">Guardar informe en PDF</button>':'';
+ const pdfButton='<button class="btn" id="pdfBtn" type="button">Imprimir / Guardar en PDF</button>';
  app.innerHTML='<section class="cover"><div class="eyebrow">ALMA CÓSMICA · INFORME ASTROLÓGICO PERSONAL</div><h1>Tu carta natal</h1><div class="name">'+esc(r.name)+'</div><p class="meta">'+esc(dateLabel)+' · '+esc(r.birth.time)+' · '+esc(loc)+'</p></section>'+
  '<section class="section"><div class="kicker">01 · Tu mapa esencial</div><h2>Una primera mirada a tu cielo</h2><p class="lead">'+esc(r.summary)+'</p>'+triad+'</section>'+
  '<section class="section"><div class="kicker">02 · El mapa del cielo</div><h2>La rueda natal</h2><div class="wheel-wrap"><div class="wheel">'+wheel(r)+'</div><div class="legend"><div><span>Ascendente</span><strong>'+esc(ascText)+'</strong></div><div><span>Medio Cielo</span><strong>'+(r.mc===null?"No calculado":esc(fmtLong(r.mc)))+'</strong></div><div><span>Elemento dominante</span><strong>'+esc(r.dominantElement)+'</strong></div><div><span>Modalidad dominante</span><strong>'+esc(r.dominantMode)+'</strong></div><div><span>Aspectos mayores</span><strong>'+r.aspects.length+'</strong></div></div></div></section>'+
@@ -325,7 +325,7 @@ function render(r){
  sections+
  '<section class="section"><div class="kicker">Cierre · ALMA CÓSMICA</div><h2>Una carta para seguir descubriéndote</h2><p class="lead">'+esc(r.focusText)+'</p><div class="final-note">'+esc(timeNote)+'</div>'+childNote+'<p style="margin-top:18px;font-size:10px">La astrología se presenta aquí como lenguaje simbólico y herramienta de reflexión personal. No es una disciplina científica predictiva ni determina un destino fijo.</p></section>'+
  '<div class="actions">'+pdfButton+'<a class="btn secondary" href="almacosmica.html">Volver a ALMA CÓSMICA</a></div><p class="status" id="saveStatus">Informe generado correctamente.</p>';
- if(r.serviceSlug==="carta-natal-pdf")document.getElementById("pdfBtn").addEventListener("click",()=>window.print());
+ document.getElementById("pdfBtn").addEventListener("click",()=>window.print());
 }
 async function request(action,extra){
  const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","apikey":APIKEY},body:JSON.stringify(Object.assign({action:action,reference:reference},extra||{}))});
