@@ -105,7 +105,7 @@ body.tarot-preview-global #previewStage.single-card .preview-message{font-size:1
 @media(max-width:760px){body.tarot-preview-global #previewStage{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}body.tarot-preview-global #previewStage.single-card{grid-template-columns:minmax(0,1fr);max-width:340px;}body.tarot-preview-global #previewPanel{padding:18px 14px 20px;}body.tarot-preview-global .preview-card{max-width:190px;padding:13px 9px;}body.tarot-preview-global .preview-position{font-size:8px;}body.tarot-preview-global .preview-name{font-size:19px;}body.tarot-preview-global .preview-message{font-size:9px;-webkit-line-clamp:3;}body.tarot-preview-global .wrap{padding-top:24px;}}
 @media(max-width:380px){body.tarot-preview-global #previewStage{gap:8px;}body.tarot-preview-global .preview-card{padding:11px 7px;}body.tarot-preview-global .preview-name{font-size:17px;}}
 </style><style id="tarot-deck-unification">
-.back{background:url("/assets/tarot/dorso.webp") center/100% 100% no-repeat!important;border:1px solid rgba(217,180,112,.82)!important;padding:0!important;overflow:hidden}
+.back{background:url("/assets/tarot1/dorso.webp") center/100% 100% no-repeat!important;border:1px solid rgba(217,180,112,.82)!important;padding:0!important;overflow:hidden}
 .back:after{inset:8px;border:1px solid rgba(217,180,112,.48);outline:1px solid rgba(131,181,195,.16);outline-offset:3px}
 .back .card-sigil{display:none!important}
 .front{padding:0!important;overflow:hidden;background:#071426!important;border-color:rgba(217,180,112,.82)!important}
@@ -231,7 +231,7 @@ const almaSound = (() => {
 })();;;
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const ARCANA_ART=["00-loco","01-mago","02-sacerdotisa","03-emperatriz","04-emperador","05-hierofante","06-enamorados","07-carro","08-fuerza","09-ermitano","10-rueda-fortuna","11-justicia","12-colgado","13-muerte","14-templanza","15-diablo","16-torre","17-estrella","18-luna","19-sol","20-juicio","21-mundo"].map(name=>"/assets/tarot/"+name+".webp");
+const ARCANA_ART=["/assets/tarot1/El Loco.png","/assets/tarot1/El Mago.png","/assets/tarot1/La Sacerdotisa.png","/assets/tarot1/La Emperatriz.png","/assets/tarot1/El Emperador.png","/assets/tarot1/El Hierofante (El Papa).png","/assets/tarot1/Los Enamorados.png","/assets/tarot1/El Carro.png","/assets/tarot1/La Fuerza.png","/assets/tarot1/El Ermitaño.png","/assets/tarot1/La Rueda de la Fortuna.png","/assets/tarot1/La Justicia.png","/assets/tarot1/El Colgado.png","/assets/tarot1/La Muerte.png","/assets/tarot1/La Templanza.png","/assets/tarot1/El Diablo.png","/assets/tarot1/La Torre.png","/assets/tarot1/La Estrella.png","/assets/tarot1/La Luna.png","/assets/tarot1/El Sol.png","/assets/tarot1/El Juicio.png","/assets/tarot1/El Mundo.png"];
 document.getElementById("detailIntro").textContent=cfg.intro;document.getElementById("positionList").innerHTML=cfg.positions.map(x=>"<li>"+esc(x)+"</li>").join("");document.getElementById("detailResult").textContent=cfg.result;document.getElementById("detailNote").textContent=cfg.note;document.getElementById("detailFoot").textContent=cfg.foot;document.getElementById("spreadName").textContent=cfg.title;document.getElementById("pageTitle").textContent=paid?"Tu tirada completa":cfg.title;document.getElementById("pageLead").textContent=cfg.lead;
 const QUESTION_KEY="almaTarotQuestion:"+spread;
 const savedQuestion=(()=>{try{return sessionStorage.getItem(QUESTION_KEY)||""}catch(e){return ""}})();

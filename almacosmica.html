@@ -287,7 +287,7 @@ body{position:relative;isolation:isolate}body:before{content:"";position:fixed;i
 .alma-sound-toggle{position:fixed;right:22px;bottom:22px;z-index:90;display:flex;align-items:center;gap:9px;padding:11px 15px;border:1px solid var(--gold,#d9b470);background:rgba(29,20,36,.94);color:var(--bone,#f3ece0);font:500 10px/1.2 Montserrat, sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.28);backdrop-filter:blur(10px)}
 .alma-sound-toggle:hover{border-color:#f0d49a}.alma-sound-toggle[aria-pressed="true"]{color:var(--gold,#d9b470)}
 @media(max-width:600px){.alma-sound-toggle{right:12px;bottom:12px;padding:10px 12px;font-size:9px}}
-.alma-sound-toggle{position:fixed;right:22px;bottom:22px;z-index:1000;padding:12px 16px;border:1px solid rgba(217,180,112,.65);border-radius:999px;background:rgba(29,20,36,.96);color:#f3ece0;font:500 10px/1.2 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.35);backdrop-filter:blur(10px)}.alma-sound-toggle:hover{border-color:#f0d49a}.alma-sound-toggle[aria-pressed="true"]{color:#d9b470}@media(max-width:600px){.alma-sound-toggle{right:12px;bottom:12px;padding:11px 13px;font-size:9px}}\n/* Cartas propias del mazo Alma Cósmica */\n.back{background:url("/assets/tarot/dorso.webp") center/cover no-repeat!important}\n.back span{display:none}\n.face{padding:0!important;overflow:hidden}\n.face-card-art{display:block;width:100%;height:100%;object-fit:cover;object-position:center;background:#071426}\n.face.rev .face-card-art{transform:rotate(180deg)}\n.arcana-card-back{background:url("/assets/tarot/dorso.webp") center/cover no-repeat!important;font-size:0!important}\n.arcana-card-art{display:block!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center!important;background:#071426!important;padding:0!important;border:0!important}
+.alma-sound-toggle{position:fixed;right:22px;bottom:22px;z-index:1000;padding:12px 16px;border:1px solid rgba(217,180,112,.65);border-radius:999px;background:rgba(29,20,36,.96);color:#f3ece0;font:500 10px/1.2 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.35);backdrop-filter:blur(10px)}.alma-sound-toggle:hover{border-color:#f0d49a}.alma-sound-toggle[aria-pressed="true"]{color:#d9b470}@media(max-width:600px){.alma-sound-toggle{right:12px;bottom:12px;padding:11px 13px;font-size:9px}}\n/* Cartas propias del mazo Alma Cósmica */\n.back{background:url("/assets/tarot1/dorso.webp") center/cover no-repeat!important}\n.back span{display:none}\n.face{padding:0!important;overflow:hidden}\n.face-card-art{display:block;width:100%;height:100%;object-fit:cover;object-position:center;background:#071426}\n.face.rev .face-card-art{transform:rotate(180deg)}\n.arcana-card-back{background:url("/assets/tarot1/dorso.webp") center/cover no-repeat!important;font-size:0!important}\n.arcana-card-art{display:block!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center!important;background:#071426!important;padding:0!important;border:0!important}
 /* Proporción editorial original 1044×1800: marco completo sin recortes. */
 .tcard{height:auto!important;aspect-ratio:29/50!important}
 .arcana-back{height:auto!important;min-height:0!important;aspect-ratio:29/50!important}
@@ -1221,28 +1221,28 @@ const RAD_ = Math.PI / 180;
 const ROMAN = ["0", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI"];
 // Ilustraciones originales Rider-Waite-Smith de Pamela Colman Smith.
 const ARCANA_ART = [
-  "/assets/tarot/00-loco.webp",
-  "/assets/tarot/01-mago.webp",
-  "/assets/tarot/02-sacerdotisa.webp",
-  "/assets/tarot/03-emperatriz.webp",
-  "/assets/tarot/04-emperador.webp",
-  "/assets/tarot/05-hierofante.webp",
-  "/assets/tarot/06-enamorados.webp",
-  "/assets/tarot/07-carro.webp",
-  "/assets/tarot/08-fuerza.webp",
-  "/assets/tarot/09-ermitano.webp",
-  "/assets/tarot/10-rueda-fortuna.webp",
-  "/assets/tarot/11-justicia.webp",
-  "/assets/tarot/12-colgado.webp",
-  "/assets/tarot/13-muerte.webp",
-  "/assets/tarot/14-templanza.webp",
-  "/assets/tarot/15-diablo.webp",
-  "/assets/tarot/16-torre.webp",
-  "/assets/tarot/17-estrella.webp",
-  "/assets/tarot/18-luna.webp",
-  "/assets/tarot/19-sol.webp",
-  "/assets/tarot/20-juicio.webp",
-  "/assets/tarot/21-mundo.webp"
+  "/assets/tarot1/El Loco.png",
+  "/assets/tarot1/El Mago.png",
+  "/assets/tarot1/La Sacerdotisa.png",
+  "/assets/tarot1/La Emperatriz.png",
+  "/assets/tarot1/El Emperador.png",
+  "/assets/tarot1/El Hierofante (El Papa).png",
+  "/assets/tarot1/Los Enamorados.png",
+  "/assets/tarot1/El Carro.png",
+  "/assets/tarot1/La Fuerza.png",
+  "/assets/tarot1/El Ermitaño.png",
+  "/assets/tarot1/La Rueda de la Fortuna.png",
+  "/assets/tarot1/La Justicia.png",
+  "/assets/tarot1/El Colgado.png",
+  "/assets/tarot1/La Muerte.png",
+  "/assets/tarot1/La Templanza.png",
+  "/assets/tarot1/El Diablo.png",
+  "/assets/tarot1/La Torre.png",
+  "/assets/tarot1/La Estrella.png",
+  "/assets/tarot1/La Luna.png",
+  "/assets/tarot1/El Sol.png",
+  "/assets/tarot1/El Juicio.png",
+  "/assets/tarot1/El Mundo.png"
 ];
 
 const signAt = lon => SIGNS[Math.floor(norm(lon) / 30)];
