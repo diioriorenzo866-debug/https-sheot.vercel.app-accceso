@@ -497,8 +497,7 @@ body:before{background-image:linear-gradient(90deg,rgba(5,22,41,.9),rgba(7,31,55
   text-align:center!important;
   box-sizing:border-box!important;
 }
-@media(min-width:761px){
-  #carta .natal-option:first-child:after{
+@media(min-width:761px){  #carta .natal-option:first-child:after{
     content:"";position:absolute;top:28px;bottom:28px;right:-19px;width:1px;
     background:linear-gradient(transparent,rgba(212,175,55,.32) 18%,rgba(212,175,55,.32) 82%,transparent);
     pointer-events:none;
@@ -947,6 +946,7 @@ body:before{background-image:linear-gradient(90deg,rgba(5,22,41,.9),rgba(7,31,55
       <h3>Atención personalizada</h3>
       <p>Email: <a href="mailto:virginialiendro87@gmail.com">virginialiendro87@gmail.com</a></p>
       <p>WhatsApp: <a href="https://wa.me/542474525736" target="_blank" rel="noopener noreferrer">+54 2474 525736</a></p>
+      <p>¿Tenés alguna duda? Podés consultarnos lo que quieras. Estamos para ayudarte y acompañarte en cada paso.</p>
     </div>
   </div>
   <small>Contenido con fines reflexivos y de entretenimiento. No reemplaza consejo médico, psicológico, legal ni financiero. Los cálculos astronómicos son aproximados.</small>
@@ -997,8 +997,7 @@ const HOUSES = [
   "Transformación e intimidad",
   "Viajes, estudio y sentido",
   "Carrera y reconocimiento",
-  "Amistades y proyectos",
-  "Inconsciente, retiro y sanación"
+  "Amistades y proyectos",  "Inconsciente, retiro y sanación"
 ];
 
 const ASPECTS = [
@@ -1497,8 +1496,7 @@ const BREATH = [
   { t: "Exhalá", ms: 8000, s: 0.7 }
 ];
 let breathTimer = null, breathIdx = 0;
-function breathStep() {
-  const p = BREATH[breathIdx];
+function breathStep() {  const p = BREATH[breathIdx];
   const circle = $("#breathCircle");
   circle.style.transition = `transform ${p.ms}ms ease-in-out`;
   circle.style.transform = `scale(${p.s})`;
