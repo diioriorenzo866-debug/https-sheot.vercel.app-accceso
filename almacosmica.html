@@ -397,6 +397,18 @@ body{position:relative;isolation:isolate}body:before{content:"";position:fixed;i
  #bienestar .breath-circle{flex-basis:150px!important;width:150px!important;height:150px!important}
 }
 
+
+/* Animación sincronizada del ejercicio 4·7·8 */
+@keyframes almaBreathCycle{
+  0%,100%{transform:scale(.72)}
+  21.0526%{transform:scale(1.32)}
+  57.8947%{transform:scale(1.32)}
+}
+#bienestar #breathCircle.is-breathing{
+  animation:almaBreathCycle 19s ease-in-out infinite!important;
+  will-change:transform;
+}
+
 </style>
 <style id="celestial-blue-tarot">
 #tarot .tt-card{background:linear-gradient(155deg,#183654 0%,#0c1d33 62%,#071426 100%);border-color:rgba(217,180,112,.52);box-shadow:inset 0 0 0 1px rgba(131,181,195,.07),0 16px 38px rgba(0,0,0,.22)}
@@ -1518,27 +1530,37 @@ function renderWellness() {
 }
 
 const BREATH = [
-  { t: "Inhalá", ms: 4000, s: 1.35 },
-  { t: "Retené", ms: 7000, s: 1.35 },
-  { t: "Exhalá", ms: 8000, s: 0.7 }
+  { t: "Inhalá", ms: 4000 },
+  { t: "Retené", ms: 7000 },
+  { t: "Exhalá", ms: 8000 }
 ];
 let breathTimer = null, breathIdx = 0;
-function breathStep() {  const p = BREATH[breathIdx];
-  const circle = $("#breathCircle");
-  circle.style.transition = `transform ${p.ms}ms ease-in-out`;
-  circle.style.transform = `scale(${p.s})`;
-  $("#breathLabel").textContent = p.t;
-  breathTimer = setTimeout(() => { breathIdx = (breathIdx + 1) % BREATH.length; breathStep(); }, p.ms);
+function breathStep() {
+  const p = BREATH[breathIdx];
+  const label = $("#breathLabel");
+  if (label) label.textContent = p.t;
+  breathTimer = setTimeout(() => {
+    breathIdx = (breathIdx + 1) % BREATH.length;
+    breathStep();
+  }, p.ms);
 }
 function breathToggle() {
   const btn = $("#breathBtn");
-  if (breathTimer) {
-    clearTimeout(breathTimer); breathTimer = null; breathIdx = 0;
-    $("#breathCircle").style.transition = "transform .8s ease-in-out";
-    $("#breathCircle").style.transform = "scale(.7)";
-    $("#breathLabel").textContent = "Listo cuando quieras";
+  const circle = $("#breathCircle");
+  const label = $("#breathLabel");
+  if (!btn || !circle || !label) return;
+  if (breathTimer !== null) {
+    clearTimeout(breathTimer);
+    breathTimer = null;
+    breathIdx = 0;
+    circle.classList.remove("is-breathing");
+    label.textContent = "Listo cuando quieras";
     btn.textContent = "Empezar";
   } else {
+    breathIdx = 0;
+    circle.classList.remove("is-breathing");
+    void circle.offsetWidth;
+    circle.classList.add("is-breathing");
     btn.textContent = "Pausar";
     breathStep();
   }
