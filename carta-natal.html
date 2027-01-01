@@ -287,9 +287,19 @@ function calc(data){
  report.sections=buildSections(report);
  return report;
 }
+function childAgeInfo(date){
+ const born=new Date(date+"T12:00:00");
+ if(!Number.isFinite(born.getTime())||born>new Date())return{age:null,stage:"",guidance:"La edad no pudo determinarse con la fecha indicada; esta lectura no asigna una etapa etaria."};
+ const now=new Date();let age=now.getFullYear()-born.getFullYear();
+ if(now.getMonth()<born.getMonth()||(now.getMonth()===born.getMonth()&&now.getDate()<born.getDate()))age--;
+ if(age<=5)return{age:age,stage:"Primera infancia · 0 a 5 años",guidance:"Priorizar el juego libre, la exploración acompañada, las rutinas previsibles y la seguridad afectiva. La carta no evalúa el desarrollo ni permite anticipar capacidades."};
+ if(age<=11)return{age:age,stage:"Infancia escolar · 6 a 11 años",guidance:"Acompañar la curiosidad, el aprendizaje, la creatividad y la autonomía progresiva, sin comparar al niño o la niña con otras personas ni fijar expectativas por su carta."};
+ if(age<=17)return{age:age,stage:"Adolescencia · 12 a 17 años",guidance:"Respetar la identidad en construcción, la privacidad, el diálogo y la autonomía creciente. La carta nunca debe utilizarse para imponer decisiones, limitar intereses o definir quién es."};
+ return{age:age,stage:"Persona mayor de edad",guidance:"La fecha corresponde a una persona adulta; esta lectura infantil no debe utilizarse como evaluación ni como sustituto de una lectura adulta elegida libremente."};
+}
 function buildSummary(r){
  const sun=r.planets.find(p=>p.key==="Sun"),moon=r.planets.find(p=>p.key==="Moon"),mercury=r.planets.find(p=>p.key==="Mercury"),venus=r.planets.find(p=>p.key==="Venus"),mars=r.planets.find(p=>p.key==="Mars");
- if(r.serviceSlug==="carta-natal-infantil")return "Esta lectura propone un lenguaje simbólico para que las personas adultas acompañen con curiosidad y respeto. El Sol en "+SIGNS[sun.sign].name+" puede inspirar preguntas sobre aquello que despierta su entusiasmo; la Luna en "+(r.moonRange?SIGNS[r.moonRange[0]].name+" o "+SIGNS[r.moonRange[1]].name+" (posición a confirmar)":SIGNS[moon.sign].name)+" invita a observar qué le brinda calma; Mercurio en "+SIGNS[mercury.sign].name+" abre preguntas sobre sus modos de aprender y comunicar. Ninguna posición define quién es ni quién llegará a ser.";
+ if(r.serviceSlug==="carta-natal-infantil"){const age=childAgeInfo(r.birth.date);return "Lectura simbólica para acompañar con curiosidad y respeto. Etapa orientativa: "+age.stage+". El Sol en "+SIGNS[sun.sign].name+" puede inspirar preguntas sobre aquello que despierta su entusiasmo; la Luna en "+(r.moonRange?SIGNS[r.moonRange[0]].name+" o "+SIGNS[r.moonRange[1]].name+" (posición a confirmar)":SIGNS[moon.sign].name)+" invita a observar qué le brinda calma; Mercurio en "+SIGNS[mercury.sign].name+" abre preguntas sobre sus modos de aprender y comunicar. "+age.guidance+" Ninguna posición define quién es ni quién llegará a ser."; }
  const asc=r.ascendant===null?"La hora de nacimiento no está disponible, por eso no se determina el Ascendente.":"El Ascendente en "+SIGNS[r.ascSign].name+" aporta una primera forma de acercarte a las experiencias: "+SIGNS[r.ascSign].quality+".";
  let text="El Sol en "+SIGNS[sun.sign].name+" describe una identidad que busca expresarse mediante "+SIGNS[sun.sign].quality+". ";
  if(r.moonRange)text+="La Luna requiere confirmar la hora: durante ese día pudo pasar de "+SIGNS[r.moonRange[0]].name+" a "+SIGNS[r.moonRange[1]].name+". ";
@@ -299,6 +309,19 @@ function buildSummary(r){
  return text;
 }
 function buildSections(r){
+ if(r.serviceSlug==="carta-natal-infantil"){
+  const age=childAgeInfo(r.birth.date);
+  const sun=r.planets.find(p=>p.key==="Sun"),moon=r.planets.find(p=>p.key==="Moon"),mercury=r.planets.find(p=>p.key==="Mercury");
+  const sections=[
+   {title:"Etapa de crecimiento y acompañamiento",text:"Edad orientativa al generar este informe: "+(age.age===null?"no determinada":age.age+" años")+" · "+age.stage+". "+age.guidance+" La edad solo adapta el lenguaje de acompañamiento; no cambia ni determina la interpretación astrológica."},
+   {title:"Expresión, emociones y aprendizaje",text:"El Sol en "+sign(sun).name+" puede abrir una conversación sobre actividades que despiertan entusiasmo, sin esperar que el niño o la niña encaje en una descripción. La Luna en "+(r.moonRange?sign({sign:r.moonRange[0]}).name+" o "+sign({sign:r.moonRange[1]}).name+" (a confirmar)":sign(moon).name)+" invita a observar qué brinda calma y seguridad. Mercurio en "+sign(mercury).name+" propone prestar atención a sus preguntas, formas de jugar y maneras propias de comunicar. Escuchar sus preferencias reales importa más que cualquier símbolo."},
+   {title:"Acompañar sin etiquetar",text:"Ofrecé opciones y oportunidades variadas, respetá sus tiempos, reconocé sus esfuerzos y evitá comparaciones. No uses esta carta para asignar talentos, dificultades, diagnósticos, roles familiares ni expectativas académicas o profesionales. Sus intereses pueden cambiar y merece descubrirlos con libertad."},
+   {title:"Preguntas abiertas para compartir",text:"¿Qué actividad disfruta hoy? ¿Qué le ayuda a recuperar tranquilidad? ¿Qué le gustaría aprender o probar? ¿Cómo podemos acompañar sin adelantarnos a sus respuestas? Estas preguntas son invitaciones al diálogo, no pruebas ni objetivos que deba cumplir."}
+  ];
+  if(r.customerNotes)sections.push({title:"La inquietud de la familia",text:"Compartiste esta inquietud: “"+r.customerNotes+"”. La usamos como punto de partida para conversar con sensibilidad, sin atribuirle al niño o la niña emociones, motivos o conductas que no hayan sido observadas."});
+  return sections;
+ }
+
  const get=k=>r.planets.find(p=>p.key===k),sign=p=>SIGNS[p.sign];
  const sun=get("Sun"),moon=get("Moon"),mercury=get("Mercury"),venus=get("Venus"),mars=get("Mars"),jupiter=get("Jupiter"),saturn=get("Saturn");
  if(r.serviceSlug==="carta-natal-infantil"){
