@@ -24,6 +24,8 @@ p{margin:0}
 
 /* Cabecera */
 .top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 5vw;background:var(--ink);border-bottom:1px solid var(--line)}
+.top-message{padding:12px 5vw;text-align:center;color:var(--gold);font:400 14px/1.5 var(--serif);letter-spacing:.025em;background:linear-gradient(90deg,rgba(13,41,65,.96),rgba(7,26,45,.98));border-bottom:1px solid var(--line)}
+@media(max-width:600px){.top-message{padding:10px 5vw;font-size:13px}}
 .brand{font:600 13px var(--sans);letter-spacing:.24em;text-decoration:none;color:var(--gold)}
 .nav{display:flex;gap:24px}
 .nav a{text-decoration:none;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
@@ -561,6 +563,7 @@ body:before{background-image:linear-gradient(90deg,rgba(5,22,41,.9),rgba(7,31,55
 </head>
 <body><button class="alma-sound-toggle" id="almaSoundToggle" type="button" aria-pressed="false" aria-label="Activar música ambiental">♫ <span>Activar sonido</span></button>
 
+<div class="top-message">¿Tenés alguna duda? Podés consultarnos lo que quieras. Estamos para ayudarte y acompañarte en cada paso.</div>
 <header class="top">
   <a class="brand" href="#inicio">ALMA CÓSMICA</a>
   <nav class="nav" aria-label="Secciones">
@@ -946,7 +949,6 @@ body:before{background-image:linear-gradient(90deg,rgba(5,22,41,.9),rgba(7,31,55
       <h3>Atención personalizada</h3>
       <p>Email: <a href="mailto:virginialiendro87@gmail.com">virginialiendro87@gmail.com</a></p>
       <p>WhatsApp: <a href="https://wa.me/542474525736" target="_blank" rel="noopener noreferrer">+54 2474 525736</a></p>
-      <p>¿Tenés alguna duda? Podés consultarnos lo que quieras. Estamos para ayudarte y acompañarte en cada paso.</p>
     </div>
   </div>
   <small>Contenido con fines reflexivos y de entretenimiento. No reemplaza consejo médico, psicológico, legal ni financiero. Los cálculos astronómicos son aproximados.</small>
