@@ -453,7 +453,7 @@ async function init(){
    const raw=sessionStorage.getItem("alma_natal_direct");
    if(!raw)throw new Error("No encontramos los datos del formulario. Volvé a completar el proceso desde la página del servicio.");
    const data=JSON.parse(raw);
-   if(["carta-natal-completa","carta-natal-infantil"].includes(data.service_slug))throw new Error("Esta carta requiere una compra aprobada. Si ya pagaste, ingresá desde el enlace privado de tu pedido.");
+   if(data.service_slug!=="tarot-carta-natal")throw new Error("Esta carta requiere una compra aprobada. Si ya pagaste, ingresá desde el enlace privado de tu pedido.");
    if(!data.birth_date||!data.birth_city||!data.birth_country)throw new Error("Faltan datos de nacimiento. Volvé al formulario y completalos.");
    if(!data.birth_time_unknown&&(!Number.isFinite(Number(data.birth_latitude))||!Number.isFinite(Number(data.birth_longitude))))throw new Error("Faltan las coordenadas del lugar de nacimiento.");
    const report=calc(data);
