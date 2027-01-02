@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100c25">
+<title>La Orácula | Alma Cósmica</title>
+<meta name="description" content="Conversá con La Orácula de Alma Cósmica: una guía virtual para explorar tus preguntas a través del tarot y la simbología espiritual.">
+<link rel="canonical" href="https://almacosmica.vercel.app/oracula.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--night:#100c25;--panel:#1b1533;--panel2:#241a3c;--gold:#d9b470;--cream:#f5eddf;--muted:#c1b4c9;--line:rgba(217,180,112,.25);--serif:'Cormorant Garamond',Georgia,serif;--sans:Montserrat,system-ui,sans-serif}
+*{box-sizing:border-box}html{min-height:100%;background:var(--night)}body{margin:0;min-height:100vh;color:var(--cream);font:300 15px/1.7 var(--sans);background:radial-gradient(ellipse at 50% -10%,#49305b 0,transparent 43%),radial-gradient(ellipse at 10% 80%,rgba(69,45,105,.25),transparent 38%),var(--night)}
+button,input{font:inherit}.top{height:72px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(16,12,37,.78);backdrop-filter:blur(12px)}.brand{font:500 12px var(--sans);letter-spacing:.25em;color:var(--gold);text-decoration:none}.back{color:var(--muted);font-size:11px;text-decoration:none;letter-spacing:.1em}.back:hover{color:var(--gold)}
+main{width:min(1200px,92vw);margin:auto;padding:38px 0 70px}.intro{text-align:center;margin-bottom:26px}.eyebrow{font:500 10px var(--sans);letter-spacing:.32em;color:var(--gold);text-transform:uppercase}.intro h1{font:500 clamp(43px,7vw,72px)/.98 var(--serif);margin:8px 0;color:var(--gold)}.intro p{max-width:650px;margin:0 auto;color:var(--muted);font-size:13px}
+.layout{display:grid;grid-template-columns:minmax(290px,.88fr) minmax(0,1.12fr);gap:24px;align-items:stretch}.oracle-stage{position:relative;min-height:590px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 34%,rgba(117,77,130,.55),transparent 44%),linear-gradient(155deg,#251b3d,#100d24 75%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:20px 18px 26px}.oracle-stage:before,.oracle-stage:after{content:"";position:absolute;border:1px solid rgba(217,180,112,.16);border-radius:50%;pointer-events:none}.oracle-stage:before{width:420px;height:420px;top:35px}.oracle-stage:after{width:340px;height:340px;top:75px;box-shadow:0 0 0 34px rgba(217,180,112,.025),0 0 0 68px rgba(217,180,112,.018)}
+.stars{position:absolute;inset:0;opacity:.7;background-image:radial-gradient(1px 1px at 14% 22%,#f9e6bb 99%,transparent),radial-gradient(1px 1px at 79% 18%,#f9e6bb 99%,transparent),radial-gradient(1.5px 1.5px at 84% 52%,#e5c48b 99%,transparent),radial-gradient(1px 1px at 20% 63%,#f9e6bb 99%,transparent),radial-gradient(1px 1px at 67% 76%,#f9e6bb 99%,transparent);background-size:100% 100%;pointer-events:none}
+.orb{position:absolute;top:70px;width:54px;height:54px;border:1px solid rgba(217,180,112,.55);border-radius:50%;box-shadow:0 0 25px rgba(217,180,112,.2),inset 0 0 20px rgba(217,180,112,.12)}.orb:after{content:"✦";position:absolute;inset:0;display:grid;place-items:center;color:var(--gold);font-size:23px}
+.figure{position:relative;z-index:1;width:min(100%,410px);height:auto;max-height:490px;overflow:visible;filter:drop-shadow(0 16px 25px rgba(0,0,0,.38));animation:float 5.8s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-.35deg)}50%{transform:translateY(-7px) rotate(.45deg)}}
+.hair-back{transform-origin:50% 25%;animation:hair 7s ease-in-out infinite}@keyframes hair{0%,100%{transform:rotate(0)}50%{transform:rotate(1deg)}}
+.head{transform-origin:205px 170px;animation:head 8s ease-in-out infinite}@keyframes head{0%,100%{transform:rotate(0)}45%{transform:rotate(-1.2deg)}70%{transform:rotate(.8deg)}}
+.eye-blink{transform-origin:center;animation:blink 5.2s infinite}@keyframes blink{0%,45%,48%,100%{transform:scaleY(1)}46.5%{transform:scaleY(.08)}}
+.mouth{transform-origin:center;transition:transform .12s}.oracle-stage.speaking .mouth{animation:talk .22s ease-in-out infinite alternate}@keyframes talk{from{transform:scaleY(.5)}to{transform:scaleY(1.7)}}
+.shoulders{transform-origin:205px 380px;animation:breathe 4.5s ease-in-out infinite}@keyframes breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.012)}}
+.nameplate{position:relative;z-index:2;text-align:center;margin-top:-2px}.nameplate strong{display:block;font:500 24px var(--serif);letter-spacing:.19em;color:var(--gold)}.nameplate span{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.presence{position:absolute;z-index:3;top:17px;left:17px;display:flex;gap:8px;align-items:center;color:#d7c8df;font-size:9px;letter-spacing:.14em;text-transform:uppercase}.dot{width:6px;height:6px;border-radius:50%;background:#91c7a4;box-shadow:0 0 10px #91c7a4}
+.chat{min-height:590px;display:flex;flex-direction:column;border:1px solid var(--line);background:linear-gradient(155deg,rgba(35,26,58,.96),rgba(22,16,40,.98));}
+.chat-head{padding:19px 22px;border-bottom:1px solid var(--line)}.chat-head strong{display:block;font:500 23px var(--serif);color:var(--gold)}.chat-head span{font-size:10px;color:var(--muted)}
+.messages{flex:1;min-height:320px;max-height:470px;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:15px;scroll-behavior:smooth}.msg{max-width:88%;padding:13px 16px;border:1px solid rgba(217,180,112,.17);font-size:13px;line-height:1.8;white-space:pre-wrap}.msg.oracle{align-self:flex-start;background:rgba(76,52,88,.42);border-radius:2px 13px 13px 13px}.msg.user{align-self:flex-end;background:rgba(217,180,112,.12);border-color:rgba(217,180,112,.3);border-radius:13px 2px 13px 13px}.msg small{display:block;margin-bottom:4px;color:var(--gold);font-size:9px;letter-spacing:.13em;text-transform:uppercase}.typing{color:var(--gold);font:italic 17px var(--serif);padding:4px 2px}
+.suggestions{padding:0 18px 13px;display:flex;gap:8px;flex-wrap:wrap}.suggestions button{border:1px solid rgba(217,180,112,.3);background:transparent;color:#dfd1e0;padding:8px 11px;border-radius:30px;font-size:10px;cursor:pointer}.suggestions button:hover{border-color:var(--gold);color:var(--gold)}
+.composer{padding:15px 18px 17px;border-top:1px solid var(--line)}.entry{display:flex;gap:9px}.entry input{min-width:0;flex:1;padding:14px 15px;border:1px solid rgba(217,180,112,.35);background:#120e27;color:var(--cream);outline:none;font-size:12px}.entry input:focus{border-color:var(--gold)}.send{width:49px;border:1px solid var(--gold);background:var(--gold);color:#1b1428;font-size:20px;cursor:pointer}.send:disabled{opacity:.45;cursor:wait}.tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:11px}.voice{border:0;background:none;color:var(--gold);font-size:10px;cursor:pointer;padding:5px 0}.voice[aria-pressed=true]{color:#fff0c7}.privacy{font-size:9px;color:#a99bb1;text-align:right}
+.notice{margin:24px auto 0;max-width:900px;text-align:center;color:#a99bb1;font-size:10px;line-height:1.7}.notice strong{color:#d9b470;font-weight:500}
+@media(max-width:800px){main{padding-top:27px}.layout{grid-template-columns:1fr}.oracle-stage{min-height:420px;max-height:480px}.figure{max-height:345px;width:min(100%,320px)}.oracle-stage:before{width:310px;height:310px;top:30px}.oracle-stage:after{width:250px;height:250px;top:60px}.orb{top:50px;width:42px;height:42px}.chat{min-height:540px}.messages{max-height:390px}}
+@media(max-width:420px){.top{height:62px;padding:0 4vw}.brand{font-size:10px}.back{font-size:9px}.intro p{font-size:12px}.oracle-stage{min-height:380px}.figure{max-height:310px}.chat-head{padding:16px}.messages{padding:16px}.composer{padding:12px}.suggestions{padding:0 12px 12px}.privacy{font-size:8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">ALMA CÓSMICA</a><a class="back" href="/">← VOLVER AL UNIVERSO</a></header>
+<main>
+<section class="intro"><div class="eyebrow">Una conversación más allá de las cartas</div><h1>La Orácula</h1><p>Un espacio para poner en palabras lo que te inquieta. Preguntá con libertad; juntas exploraremos los símbolos, las posibilidades y aquello que tu intuición quiere decirte.</p></section>
+<section class="layout" aria-label="Conversación con La Orácula">
+<div class="oracle-stage" id="oracleStage">
+<div class="presence"><i class="dot"></i> Presente para escucharte</div><div class="stars"></div><div class="orb"></div>
+<svg class="figure" viewBox="0 0 410 500" role="img" aria-label="Retrato ilustrado de La Orácula">
+<defs>
+<linearGradient id="cloak" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#745078"/><stop offset=".48" stop-color="#30213f"/><stop offset="1" stop-color="#171329"/></linearGradient>
+<linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1c9a8"/><stop offset="1" stop-color="#b97972"/></linearGradient>
+<linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#21172e"/><stop offset=".5" stop-color="#4a2e4b"/><stop offset="1" stop-color="#171222"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4d99a"/><stop offset="1" stop-color="#a87839"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#d9b470" stop-opacity=".2"/><stop offset="1" stop-color="#d9b470" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="205" cy="260" rx="175" ry="220" fill="url(#halo)"/>
+<g class="shoulders">
+<path d="M52 500 Q55 405 120 372 Q151 356 205 355 Q265 355 293 375 Q360 410 362 500Z" fill="url(#cloak)" stroke="#b78d5b" stroke-opacity=".55" stroke-width="2"/>
+<path d="M119 389 Q153 420 205 435 Q257 420 291 389 L318 500 H91Z" fill="#21172f" stroke="#d9b470" stroke-opacity=".4"/>
+<path d="M151 369 Q169 400 205 430 Q241 400 259 369" fill="none" stroke="url(#gold)" stroke-width="2"/>
+<path d="M205 430 L205 500" stroke="#d9b470" stroke-opacity=".35"/>
+<path d="M91 500 Q122 444 164 423 M319 500 Q288 444 246 423" fill="none" stroke="#b58c58" stroke-opacity=".5"/>
+</g>
+<g class="hair-back">
+<path d="M104 205 Q76 75 155 50 Q235 12 294 78 Q342 127 305 286 Q292 352 265 383 L123 380 Q87 328 91 270Z" fill="url(#hair)" stroke="#9c6b75" stroke-width="2"/>
+<path d="M115 185 Q76 275 121 384 M291 151 Q338 270 275 389" fill="none" stroke="#8b5b70" stroke-width="10" stroke-linecap="round" opacity=".55"/>
+</g>
+<g class="head">
+<path d="M145 119 Q205 70 266 119 L274 220 Q267 294 205 315 Q143 294 136 220Z" fill="url(#skin)" stroke="#a76f68" stroke-width="1.2"/>
+<path d="M135 170 Q119 65 205 61 Q293 60 278 174 Q263 127 237 116 Q196 147 142 134Z" fill="url(#hair)"/>
+<path d="M139 137 Q110 180 129 264 Q105 244 103 195 Q98 104 155 65" fill="url(#hair)"/>
+<path d="M271 132 Q305 182 281 272 Q306 247 308 190 Q306 111 253 67" fill="url(#hair)"/>
+<path d="M156 193 Q174 182 190 193" fill="none" stroke="#593b45" stroke-width="3" stroke-linecap="round"/>
+<path d="M220 193 Q238 182 254 193" fill="none" stroke="#593b45" stroke-width="3" stroke-linecap="round"/>
+<g class="eye-blink" fill="#49303a"><ellipse cx="174" cy="205" rx="8" ry="3.5"/><ellipse cx="237" cy="205" rx="8" ry="3.5"/></g>
+<path d="M205 205 Q196 233 205 237" fill="none" stroke="#b87972" stroke-width="2" stroke-linecap="round"/>
+<path class="mouth" d="M190 258 Q205 266 220 258" fill="none" stroke="#914f5a" stroke-width="2.7" stroke-linecap="round"/>
+<path d="M187 273 Q205 281 223 273" fill="none" stroke="#e7b39d" stroke-width="2" opacity=".6"/>
+<path d="M147 229 Q154 244 169 246 M263 229 Q256 244 241 246" fill="none" stroke="#c98c80" stroke-opacity=".5"/>
+<path d="M137 155 Q151 130 173 126 M273 155 Q259 130 237 126" fill="none" stroke="#7b4d64" stroke-width="8" stroke-linecap="round"/>
+<path d="M205 72 L205 107" stroke="#d9b470" stroke-width="2"/>
+<path d="M205 94 l-8 12 8 12 8-12Z" fill="none" stroke="#e6c27d" stroke-width="2"/>
+</g>
+<path d="M205 316 L195 346 L205 365 L215 346Z" fill="none" stroke="url(#gold)" stroke-width="2"/>
+<circle cx="205" cy="350" r="5" fill="#e9c67e"/>
+<path d="M141 378 Q205 410 269 378" fill="none" stroke="#d9b470" stroke-width="2"/>
+</svg>
+<div class="nameplate"><strong>LA ORÁCULA</strong><span>Sabiduría simbólica · escucha consciente</span></div>
+</div>
+<div class="chat">
+<div class="chat-head"><strong>Hablemos, alma viajera</strong><span>Podés preguntarme lo que quieras, con tus propias palabras.</span></div>
+<div class="messages" id="messages" aria-live="polite">
+<div class="msg oracle"><small>La Orácula</small>Hola, alma viajera… ✨ Me alegra que hayas llegado. Este es un espacio para hablar sin apuro. Contame, ¿qué pregunta te acompaña hoy?</div>
+</div>
+<div class="suggestions" id="suggestions">
+<button type="button">¿Qué se mueve en el amor?</button><button type="button">Necesito claridad en mi trabajo</button><button type="button">¿Qué mensaje tiene el tarot para mí?</button>
+</div>
+<form class="composer" id="composer">
+<div class="entry"><input id="question" maxlength="1200" autocomplete="off" placeholder="Escribile a La Orácula…" aria-label="Tu pregunta" required><button class="send" id="send" aria-label="Enviar mensaje" type="submit">✧</button></div>
+<div class="tools"><button class="voice" id="voice" type="button" aria-pressed="false">♫ Activar voz de lectura</button><span class="privacy">Conversación no guardada en este dispositivo.</span></div>
+</form>
+</div>
+</section>
+<p class="notice"><strong>Una experiencia de inteligencia artificial.</strong> La Orácula ofrece interpretaciones simbólicas y acompañamiento reflexivo; no posee poderes sobrenaturales ni reemplaza asesoramiento médico, legal o financiero.</p>
+</main>
+<script>
+(function(){
+const form=document.getElementById('composer'),input=document.getElementById('question'),send=document.getElementById('send'),messages=document.getElementById('messages'),stage=document.getElementById('oracleStage'),voice=document.getElementById('voice'),suggestions=document.getElementById('suggestions');
+let history=[],voiceOn=false,busy=false;
+function addMessage(role,text){const el=document.createElement('div');el.className='msg '+role;const label=document.createElement('small');label.textContent=role==='user'?'Vos':'La Orácula';el.appendChild(label);el.appendChild(document.createTextNode(text));messages.appendChild(el);messages.scrollTop=messages.scrollHeight;return el}
+function speak(text){if(!voiceOn||!('speechSynthesis'in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='es-AR';u.rate=.91;u.pitch=1.02;u.onstart=()=>stage.classList.add('speaking');u.onend=()=>stage.classList.remove('speaking');u.onerror=()=>stage.classList.remove('speaking');const voices=window.speechSynthesis.getVoices();const chosen=voices.find(v=>/^es-AR/i.test(v.lang))||voices.find(v=>/^es/i.test(v.lang));if(chosen)u.voice=chosen;window.speechSynthesis.speak(u)}
+voice.addEventListener('click',()=>{voiceOn=!voiceOn;voice.setAttribute('aria-pressed',String(voiceOn));voice.textContent=voiceOn?'♫ Voz activada · silenciar':'♫ Activar voz de lectura';if(!voiceOn&&'speechSynthesis'in window){window.speechSynthesis.cancel();stage.classList.remove('speaking')}});
+async function ask(text){if(busy||!text.trim())return;busy=true;send.disabled=true;input.disabled=true;suggestions.hidden=true;addMessage('user',text.trim());history.push({role:'user',content:text.trim()});const typing=document.createElement('div');typing.className='typing';typing.textContent='La Orácula está escuchando…';messages.appendChild(typing);messages.scrollTop=messages.scrollHeight;
+try{const response=await fetch('/api/oraculo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-12)})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||'No pude conectar con el oráculo en este momento.');const answer=String(data.reply||'').trim();if(!answer)throw new Error('La respuesta llegó vacía. Probá nuevamente.');typing.remove();addMessage('oracle',answer);history.push({role:'assistant',content:answer});speak(answer)}catch(error){typing.remove();const msg=error.message||'Ocurrió un error inesperado.';addMessage('oracle',msg.includes('OPENAI_API_KEY')?'Mi voz todavía está despertando. Falta conectar la llave privada del servicio de inteligencia artificial en el servidor.':'Estoy teniendo una pequeña dificultad para conectar. Intentá de nuevo dentro de un momento.');console.error(error)}finally{busy=false;send.disabled=false;input.disabled=false;input.focus()}}
+form.addEventListener('submit',e=>{e.preventDefault();const text=input.value;input.value='';ask(text)});suggestions.addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent)});if('speechSynthesis'in window)window.speechSynthesis.getVoices();
+})();
+</script>
+</body>
+</html>
