@@ -95,8 +95,8 @@ Deno.serve(async (req: Request) => {
     const order = inserted?.[0];
     if (!order?.id) throw new Error("order_insert_failed");
 
-    const returnUrl = `${SITE_URL}/almacosmica.html?vela=retorno&ref=${encodeURIComponent(externalReference)}#vela-deseos`;
-    const failUrl = `${SITE_URL}/almacosmica.html?vela=fallido&ref=${encodeURIComponent(externalReference)}#vela-deseos`;
+    const returnUrl = `${SITE_URL}/deseos-enviados.html?vela=retorno&ref=${encodeURIComponent(externalReference)}#vela-deseos`;
+    const failUrl = `${SITE_URL}/deseos-enviados.html?vela=fallido&ref=${encodeURIComponent(externalReference)}#vela-deseos`;
     const checkoutResponse = await fetch(`${UALA_CHECKOUT}/checkout`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${authData.access_token}` },
