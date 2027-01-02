@@ -2211,6 +2211,93 @@ h2 {
 .foot-contact a{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
 @media(max-width:600px){.foot-contact{padding:24px 20px;margin-top:28px}.foot-contact h3{font-size:30px}.foot-contact p{font-size:17px}}
 
+
+/* Ajustes responsive generales para teléfonos — conserva la identidad visual */
+@media (max-width: 600px) {
+  body { border-width: 3px; font-size: 15px !important; }
+  .top { position: sticky; top: 0; gap: 8px; padding: 10px 12px !important; }
+  .am-marca { flex-direction: column; gap: 5px; }
+  .am-logo { gap: 8px; max-width: 100%; }
+  .am-logo svg { width: 46px; height: 38px; flex: 0 0 auto; }
+  .am-logo b { font-size: clamp(21px, 7vw, 30px) !important; letter-spacing: .04em; }
+  .am-logo i { font-size: 13px !important; }
+  .am-frase { margin: 0 !important; font-size: 12px !important; line-height: 1.35; }
+  .nav {
+    justify-content: flex-start !important;
+    gap: 7px !important;
+    padding: 8px 0 5px !important;
+    margin: 0;
+    border-top: 1px solid rgba(217,178,95,.25);
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a {
+    padding: 8px 12px !important;
+    font-size: 10px !important;
+    white-space: nowrap;
+    scroll-snap-align: start;
+  }
+  .hero { min-height: auto; padding: 54px 6vw 42px; gap: 28px; }
+  .hero h1 { font-size: clamp(43px, 13vw, 68px) !important; line-height: 1.02 !important; overflow-wrap: anywhere; }
+  .eyebrow { font-size: 10px !important; letter-spacing: .2em !important; margin-bottom: 18px; }
+  .lead { font-size: 15px; line-height: 1.6; margin: 20px 0 26px; }
+  .cta { gap: 10px; }
+  .cta .btn { width: 100%; text-align: center; padding: 13px 16px; }
+  .hero-sky { width: 100%; min-width: 0; }
+  .hero-sky svg { max-width: 100%; }
+  .section { padding: 58px 6vw; }
+  .section h2, h2 { font-size: clamp(26px, 8vw, 38px) !important; line-height: 1.16 !important; }
+  .intro { font-size: 15px; line-height: 1.6; margin-bottom: 28px; }
+  .pillars { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  .pillar { padding: 26px 22px; }
+  .pillar h3 { font-size: 29px; }
+  .natal-options { grid-template-columns: minmax(0,1fr) !important; gap: 16px; }
+  .natal-option { min-width: 0; }
+  .natal-chart-art { width: 100%; }
+  .tt-grid { grid-template-columns: minmax(0,1fr) !important; gap: 14px; }
+  .tt-card { width: 100%; min-width: 0; }
+  .am-grid { grid-template-columns: minmax(0,1fr) !important; gap: 12px; }
+  .am-op:first-child { grid-column: auto !important; }
+  .am-op { min-width: 0; padding: 15px 12px; font-size: 17px; }
+  .am-abanico { min-height: 112px; }
+  .am-abanico img { width: 49px; margin: 0 -10px; }
+  .am-panel { padding: 20px 13px; }
+  .am-panel h3 { font-size: 27px !important; }
+  .am-cartas { gap: 16px; }
+  .am-carta { width: min(42%, 145px); font-size: 12px; }
+  .am-pago { max-width: 100%; padding: 13px 16px; font-size: 12px; }
+  .arcana-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; }
+  .arc { min-width: 0; padding: 13px 11px; min-height: 150px; }
+  .arc .nm { font-size: 19px; }
+  .tirada { gap: 18px 10px; }
+  .slot { width: min(44%, 150px); }
+  .tcard { width: 100%; max-width: 150px; height: 238px; }
+  .slot-text { font-size: 12px; }
+  .form, .vela-form { grid-template-columns: minmax(0,1fr) !important; }
+  .form input, .form select, .form textarea, .vela-form input, .vela-form textarea,
+  .form button, .vela-form button { width: 100%; min-width: 0; }
+  .vela-shell { grid-template-columns: minmax(0,1fr) !important; padding: 18px 14px !important; gap: 14px; }
+  .vela-art img { max-width: 170px; margin: 0 auto; }
+  .modal { padding: 10px; }
+  .modal-card { max-height: 92dvh; padding: 42px 18px 22px; }
+  .modal-cols { grid-template-columns: minmax(0,1fr); gap: 18px; }
+  .foot { padding: 38px 6vw; }
+  .foot-contact { width: 100%; padding: 18px 14px; }
+  img, svg, video, canvas { max-width: 100%; }
+  input, select, textarea, button { max-width: 100%; }
+}
+@media (max-width: 380px) {
+  .am-logo svg { width: 38px; }
+  .am-logo b { font-size: 20px !important; }
+  .nav a { padding: 7px 10px !important; font-size: 9px !important; }
+  .section { padding-left: 5vw; padding-right: 5vw; }
+  .am-cartas { gap: 12px; }
+  .am-carta { width: 44%; }
+  .arcana-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+
 </style>
 </body>
 </html>
